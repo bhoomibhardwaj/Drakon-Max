@@ -1,0 +1,523 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Barlow Condensed", "Plus Jakarta Sans", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-obsidian-950: #0F0D09;
+  --color-obsidian-900: #14120E;
+  --color-obsidian-850: #1A1711;
+  --color-obsidian-800: #211D15;
+  --color-obsidian-700: #2C261B;
+  --color-obsidian-600: #3A3223;
+
+  --color-gold-100: #FFF5D1;
+  --color-gold-200: #FCE39A;
+  --color-gold-300: #F7D16B;
+  --color-gold-400: #E8B548;
+  --color-gold-500: #D1982A;
+  --color-gold-600: #A97419;
+  --color-gold-700: #7B5210;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #09080B;
+    color: #F5EFE2;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+}
+
+.gold-gradient-btn {
+  background: linear-gradient(180deg, #FCE391 0%, #E7B243 52%, #C98B20 100%);
+  color: #291803;
+  box-shadow: 0 4px 16px rgba(231, 178, 67, 0.25), inset 0 1px 0 rgba(255, 251, 224, 0.65);
+}
+
+.gold-gradient-btn:hover {
+  filter: brightness(1.06);
+}
+
+.gold-gradient-btn:active {
+  transform: scale(0.98);
+}
+
+.gold-text-gradient {
+  background: linear-gradient(180deg, #FFF2BD 0%, #F2C155 55%, #C88A1E 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.obsidian-card {
+  background: linear-gradient(180deg, #242017 0%, #191610 100%);
+  border: 1px solid rgba(226, 185, 97, 0.14);
+}
+
+.lottery-card-surface {
+  background: radial-gradient(circle at 80% 70%, rgba(229, 178, 75, 0.14) 0%, rgba(35, 30, 21, 0.96) 58%, #1C1811 100%);
+  border: 1px solid rgba(232, 181, 72, 0.18);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: marquee-scroll 24s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}
+
+
+/* Consistent lottery tile proportions and richer artwork presentation. */
+.lottery-game-card {
+  isolation: isolate;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 8px 22px rgba(0,0,0,.22);
+}
+.lottery-game-card::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(135deg, rgba(255,255,255,.075), transparent 42%, rgba(255,190,65,.06));
+}
+.lottery-artwork-wrap { filter: drop-shadow(0 7px 9px rgba(0,0,0,.35)); }
+.lottery-artwork-wrap svg { width: 100%; height: 100%; overflow: visible; }
+.earning-line { transition: all 900ms ease-in-out; filter: drop-shadow(0 0 4px rgba(255,198,72,.55)); }
+@media (prefers-reduced-motion: reduce) { .earning-line { transition: none; } }
+
+
+/* Premium glass arcade finish */
+:root { color-scheme: dark; }
+html { scroll-behavior: smooth; }
+body {
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(118, 73, 22, .16), transparent 34%),
+    radial-gradient(ellipse at 92% 38%, rgba(73, 43, 112, .10), transparent 32%),
+    #09080B;
+}
+
+/* Frosted surfaces with layered edge lighting */
+.obsidian-card,
+.lottery-card-surface {
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  backdrop-filter: blur(18px) saturate(145%);
+}
+.obsidian-card {
+  background: linear-gradient(145deg, rgba(54, 43, 27, .78), rgba(20, 17, 19, .88) 58%, rgba(38, 27, 20, .78));
+  border: 1px solid rgba(255, 218, 137, .22);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.10), 0 12px 28px rgba(0,0,0,.25), 0 0 22px rgba(220,159,54,.055);
+}
+.lottery-card-surface {
+  background:
+    radial-gradient(ellipse at 82% 78%, rgba(255, 187, 73, .22), transparent 48%),
+    linear-gradient(135deg, rgba(82, 61, 40, .92), rgba(37, 29, 25, .94) 55%, rgba(24, 20, 23, .96));
+  border: 1px solid rgba(255, 215, 137, .27);
+}
+.lottery-game-card {
+  isolation: isolate;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.16), inset 0 -1px 0 rgba(255,198,83,.08), 0 9px 22px rgba(0,0,0,.32), 0 0 0 1px rgba(255,255,255,.025);
+  transform: translateZ(0);
+}
+.lottery-game-card::before {
+  content: '';
+  position: absolute; inset: 0; z-index: 2; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(125deg, rgba(255,255,255,.15), transparent 24%, transparent 68%, rgba(255,191,75,.10));
+}
+.lottery-game-card::after {
+  content: ''; position: absolute; z-index: 1; inset: 1px; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,255,255,.045), transparent 42%, rgba(0,0,0,.12));
+}
+.lottery-card-title { text-shadow: 0 2px 2px rgba(0,0,0,.6), 0 0 16px rgba(255,222,155,.18); }
+.lottery-artwork-wrap {
+  z-index: 3;
+  filter: drop-shadow(0 9px 9px rgba(0,0,0,.46)) drop-shadow(0 0 12px rgba(255,190,80,.22));
+  transform-origin: 55% 75%;
+  animation: artwork-float 4.5s ease-in-out infinite;
+}
+.lottery-artwork-wrap svg { width: 100%; height: 100%; overflow: visible; }
+.lottery-card-glint {
+  z-index: 4;
+  background: linear-gradient(115deg, transparent 18%, rgba(255,255,255,.14) 42%, transparent 58%);
+  transform: translateX(-110%);
+  animation: card-glint 5.8s ease-in-out infinite;
+}
+.lottery-card-orbit {
+  z-index: 0; border: 1px solid rgba(255,211,128,.15);
+  box-shadow: 0 0 25px rgba(255,190,75,.08), inset 0 0 24px rgba(255,190,75,.06);
+}
+.lottery-game-card:hover {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 14px 30px rgba(0,0,0,.38), 0 0 24px rgba(255,194,79,.16);
+  transform: translateY(-3px);
+}
+.lottery-game-card:hover .lottery-artwork-wrap { animation-play-state: paused; }
+
+/* Color-rich game tiles */
+.group.relative.aspect-\[3\/4\] {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 10px 24px rgba(0,0,0,.32);
+  transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+}
+.group.relative.aspect-\[3\/4\]:hover {
+  box-shadow: 0 14px 30px rgba(0,0,0,.38), 0 0 22px rgba(255,194,79,.16);
+}
+
+/* Category rail gets a subtle glass tray */
+.no-scrollbar.flex.items-center {
+  padding-top: 5px;
+  padding-bottom: 8px;
+}
+
+.earning-line { transition: all 900ms ease-in-out; filter: drop-shadow(0 0 6px rgba(255,198,72,.78)); }
+@keyframes artwork-float { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-4px) rotate(1deg); } }
+@keyframes card-glint { 0%,68%,100% { transform: translateX(-110%); opacity: 0; } 74% { opacity: 1; } 88% { transform: translateX(110%); opacity: 0; } }
+@media (max-width: 380px) {
+  .lottery-game-card { min-height: 116px; padding: 10px; }
+  .lottery-artwork-wrap { width: 54%; height: 92%; right: 0; }
+  .lottery-card-title { width: 65%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lottery-artwork-wrap, .lottery-card-glint { animation: none; }
+  .earning-line { transition: none; }
+}
+
+
+/* Extra premium 3D finish for the four featured lottery games and live-demo chart. */
+.lottery-feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.lottery-game-card { min-height: 132px; aspect-ratio: 1.68 / 1; border-color: rgba(255,224,158,.34); }
+.lottery-artwork-wrap {
+  filter: drop-shadow(0 9px 7px rgba(0,0,0,.48)) drop-shadow(0 0 15px rgba(255,190,80,.32)) saturate(1.2);
+  perspective: 700px;
+}
+.lottery-artwork-wrap svg { overflow: visible; transform: translateZ(12px); }
+.lottery-game-card:hover .lottery-artwork-wrap { filter: drop-shadow(0 12px 12px rgba(0,0,0,.5)) drop-shadow(0 0 22px rgba(255,204,92,.55)) saturate(1.35); }
+.lottery-game-card:active .lottery-artwork-wrap { transform: scale(.96); }
+.lottery-game-card {
+  background-image: radial-gradient(ellipse at 78% 85%, rgba(255,196,82,.24), transparent 50%),
+    linear-gradient(135deg, rgba(255,255,255,.09), transparent 38%, rgba(255,188,73,.08));
+}
+.earning-chart-stage {
+  border-radius: 14px; padding: 8px 5px 2px;
+  background: linear-gradient(135deg, rgba(255,255,255,.035), rgba(255,190,70,.035));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06);
+}
+.earning-line { filter: drop-shadow(0 0 5px rgba(255,198,72,.9)) drop-shadow(0 0 12px rgba(255,170,45,.45)); transition: all 620ms cubic-bezier(.2,.75,.25,1); }
+.earning-current-point { filter: drop-shadow(0 0 5px rgba(255,232,150,.95)); animation: earning-point-pulse 1.15s ease-in-out infinite; }
+.earning-data-point { opacity: .88; }
+@keyframes earning-point-pulse { 0%,100% { r: 5; opacity: 1; } 50% { r: 7; opacity: .72; } }
+@media (prefers-reduced-motion: reduce) { .earning-current-point { animation: none; } }
+
+
+/* Client-presentation polish: consistent glass surfaces, dimensional game art and chart motion. */
+.arcade-game-tile {
+  isolation: isolate;
+  border-color: rgba(255, 218, 137, .24) !important;
+  background: linear-gradient(145deg, rgba(255,255,255,.10), rgba(18,14,20,.55));
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  backdrop-filter: blur(12px) saturate(150%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.24),
+    inset 0 -1px 0 rgba(255,193,77,.15),
+    0 12px 26px rgba(0,0,0,.38),
+    0 0 18px rgba(255,188,70,.07);
+  transform: translateZ(0);
+}
+.arcade-game-tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    linear-gradient(128deg, rgba(255,255,255,.22), transparent 23%, transparent 66%, rgba(255,210,117,.12)),
+    radial-gradient(circle at 50% 0%, rgba(255,255,255,.15), transparent 52%);
+  opacity: .78;
+}
+.arcade-game-tile::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: 3;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.08), inset 0 -30px 36px rgba(0,0,0,.14);
+}
+.arcade-game-tile:hover {
+  transform: translateY(-4px) scale(1.012);
+  border-color: rgba(255,224,153,.72) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.32),
+    0 17px 32px rgba(0,0,0,.46),
+    0 0 26px rgba(255,190,73,.22);
+}
+.arcade-game-tile:active { transform: scale(.975); }
+.game-artwork-visual {
+  isolation: isolate;
+  background: linear-gradient(145deg, rgba(255,255,255,.12), rgba(10,8,12,.16));
+}
+.game-artwork-visual > svg {
+  filter: saturate(1.22) contrast(1.06) drop-shadow(0 7px 10px rgba(0,0,0,.34));
+  transform: scale(1.015);
+  transition: transform .55s cubic-bezier(.2,.75,.25,1), filter .55s ease;
+}
+.arcade-game-tile:hover .game-artwork-visual > svg {
+  transform: scale(1.075) translateY(-2px);
+  filter: saturate(1.34) contrast(1.08) drop-shadow(0 10px 13px rgba(0,0,0,.42));
+}
+.game-artwork-visual::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: -40% -80%;
+  pointer-events: none;
+  background: linear-gradient(112deg, transparent 42%, rgba(255,255,255,.18) 49%, transparent 56%);
+  transform: translateX(-65%);
+  animation: artwork-glass-sweep 7s ease-in-out infinite;
+}
+.game-artwork-visual::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  width: 54%;
+  aspect-ratio: 1;
+  right: -17%;
+  top: -17%;
+  border-radius: 50%;
+  pointer-events: none;
+  border: 1px solid rgba(255,255,255,.15);
+  box-shadow: 0 0 28px rgba(255,255,255,.08), inset 0 0 22px rgba(255,255,255,.08);
+}
+.lottery-feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+.lottery-game-card {
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 1.68 / 1;
+  min-height: 126px;
+  max-height: 190px;
+}
+.lottery-game-card .lottery-card-title { min-width: 0; }
+.lottery-game-card .lottery-artwork-wrap { pointer-events: none; }
+.earning-chart-stage {
+  overflow: hidden;
+  border: 1px solid rgba(255,218,137,.13);
+  background:
+    radial-gradient(ellipse at 52% 100%, rgba(255,184,57,.12), transparent 58%),
+    linear-gradient(145deg, rgba(255,255,255,.055), rgba(12,10,14,.2));
+}
+.earning-chart-svg { overflow: visible; }
+.earning-line {
+  filter: drop-shadow(0 0 5px rgba(255,198,72,.95)) drop-shadow(0 0 14px rgba(255,170,45,.52));
+  transition: d 1.15s cubic-bezier(.22,.75,.25,1);
+}
+.earning-area { opacity: .92; transition: d 1.15s cubic-bezier(.22,.75,.25,1); }
+.earning-current-point {
+  filter: drop-shadow(0 0 5px rgba(255,232,150,.95));
+  animation: earning-point-pulse 1.35s ease-in-out infinite;
+}
+@keyframes artwork-glass-sweep {
+  0%, 62%, 100% { transform: translateX(-65%); opacity: 0; }
+  70% { opacity: .9; }
+  88% { transform: translateX(65%); opacity: 0; }
+}
+@media (max-width: 380px) {
+  .lottery-feature-grid { gap: 8px !important; }
+  .lottery-game-card { min-height: 116px; aspect-ratio: 1.58 / 1; padding: 9px; }
+  .lottery-game-card .lottery-card-title > div:first-child { font-size: 1.1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .game-artwork-visual::before { animation: none; }
+  .arcade-game-tile, .game-artwork-visual > svg { transition: none; }
+  .earning-line, .earning-area { transition: none; }
+}
+
+
+/* Rich, image-led artwork for secondary arcade categories. */
+.arcade-game-tile {
+  isolation: isolate;
+  background: linear-gradient(145deg, rgba(255,255,255,.12), rgba(15,12,22,.88));
+  border: 1px solid rgba(255,220,148,.32);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 12px 26px rgba(0,0,0,.36), 0 0 20px rgba(232,181,72,.08);
+  -webkit-backdrop-filter: blur(14px) saturate(145%);
+  backdrop-filter: blur(14px) saturate(145%);
+}
+.arcade-game-tile::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(255,255,255,.22), transparent 28%, transparent 68%, rgba(255,196,83,.16));
+  opacity: .75;
+}
+.premium-game-art {
+  transform: scale(1.015);
+  filter: saturate(1.16) contrast(1.04) drop-shadow(0 8px 12px rgba(0,0,0,.36));
+  transition: transform .55s cubic-bezier(.2,.75,.25,1), filter .55s ease;
+}
+.arcade-game-tile:hover .premium-game-art {
+  transform: scale(1.09);
+  filter: saturate(1.3) contrast(1.06) drop-shadow(0 0 18px rgba(255,205,98,.32));
+}
+.arcade-game-tile .game-artwork-visual {
+  border-radius: inherit;
+}
+.arcade-game-tile .game-artwork-visual > div:last-child {
+  z-index: 3;
+  text-shadow: 0 2px 8px rgba(0,0,0,.8);
+}
+.arcade-game-tile:hover {
+  border-color: rgba(255,225,157,.72);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.26), 0 16px 32px rgba(0,0,0,.42), 0 0 25px rgba(255,194,79,.2);
+}
+
+/* Seamless upward-moving demo leaderboard. Names rotate independently every 1.8s. */
+.leaderboard-glass-frame {
+  position: relative;
+  max-height: 452px;
+  overflow: hidden;
+  border: 1px solid rgba(255,215,137,.34);
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.075), transparent 35%),
+    linear-gradient(160deg, rgba(54,42,28,.78), rgba(17,14,18,.94));
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  backdrop-filter: blur(18px) saturate(145%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 14px 30px rgba(0,0,0,.3), 0 0 22px rgba(232,181,72,.07);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 5%, #000 95%, transparent 100%);
+}
+.leaderboard-live-track {
+  display: flex;
+  flex-direction: column;
+  animation: leaderboard-flow 28s linear infinite;
+  will-change: transform;
+}
+.leaderboard-glass-frame:hover .leaderboard-live-track {
+  animation-play-state: paused;
+}
+.leaderboard-live-row {
+  min-height: 65px;
+  flex: 0 0 65px;
+  border-bottom: 1px solid rgba(232,181,72,.11);
+  background: linear-gradient(90deg, rgba(255,255,255,.025), transparent 48%, rgba(255,196,75,.025));
+  transition: background .25s ease;
+}
+.leaderboard-live-row:nth-child(4n+1) {
+  background-color: rgba(255,255,255,.018);
+}
+.leaderboard-live-row:hover {
+  background-color: rgba(255,204,99,.09);
+}
+@keyframes leaderboard-flow {
+  from { transform: translateY(0); }
+  to { transform: translateY(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .leaderboard-live-track { animation: none; }
+  .premium-game-art { transition: none; }
+}
+
+.leaderboard-player-name {
+  animation: leaderboard-name-refresh .48s ease both;
+}
+@keyframes leaderboard-name-refresh {
+  from { opacity: .25; transform: translateY(5px); filter: blur(2px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+
+/* Poster-style game artwork: saturated 3D imagery with a clean readable title dock. */
+.premium-poster-title-overlay {
+  min-height: 43%;
+  justify-content: flex-end;
+  padding-top: 2.4rem;
+  background: linear-gradient(
+    to top,
+    rgba(7, 5, 11, .99) 0%,
+    rgba(7, 5, 11, .96) 62%,
+    rgba(7, 5, 11, .18) 100%
+  );
+  border-top: 1px solid rgba(255, 218, 139, .22);
+  box-shadow: 0 -10px 22px rgba(0, 0, 0, .18);
+}
+.premium-poster-title-overlay > span:first-child {
+  color: #FFF8E8;
+  letter-spacing: .025em;
+  text-shadow: 0 2px 0 rgba(91, 42, 0, .9), 0 0 12px rgba(255, 194, 76, .32);
+}
+.premium-game-art {
+  backface-visibility: hidden;
+}
+
+
+/* Vivid full-size arcade posters: consistent three-column symmetry. */
+.arcade-poster-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  align-items: stretch;
+}
+.arcade-poster-grid .arcade-game-tile {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  min-width: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #15101b;
+  border: 1px solid rgba(255, 211, 100, .48);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 8px 22px rgba(0,0,0,.42), 0 0 16px rgba(255,179,36,.13);
+}
+.arcade-poster-grid .premium-game-art {
+  filter: saturate(1.34) contrast(1.09) brightness(1.08);
+  transform: scale(1.015);
+  transition: transform .45s cubic-bezier(.2,.75,.25,1), filter .45s ease;
+}
+.arcade-poster-grid .arcade-game-tile:hover .premium-game-art {
+  transform: scale(1.075);
+  filter: saturate(1.42) contrast(1.1) brightness(1.1);
+}
+.arcade-poster-grid .premium-poster-title-overlay {
+  min-height: 29%;
+  justify-content: flex-end;
+  padding: 1.15rem .35rem .45rem;
+  background: linear-gradient(to top, rgba(5,4,9,.88) 0%, rgba(5,4,9,.52) 34%, rgba(5,4,9,0) 100%);
+  border-top: 0;
+  box-shadow: none;
+}
+.arcade-poster-grid .premium-poster-title-overlay > span:first-child {
+  color: #fff;
+  font-size: clamp(.72rem, 3vw, 1rem) !important;
+  line-height: .98;
+  text-shadow: 0 2px 3px rgba(0,0,0,.95), 0 0 12px rgba(255,190,55,.48);
+}
+@media (min-width: 600px) {
+  .arcade-poster-grid { gap: 14px; }
+  .arcade-poster-grid .arcade-game-tile { border-radius: 18px; }
+}
+@media (max-width: 360px) {
+  .arcade-poster-grid { gap: 8px; }
+  .arcade-poster-grid .arcade-game-tile { border-radius: 12px; }
+}

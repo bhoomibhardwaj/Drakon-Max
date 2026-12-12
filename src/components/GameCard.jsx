@@ -1,5 +1,5 @@
 import React from 'react';
-import GameArtwork from './GameArtwork.jsx';
+import GameArtwork from './LegacyGameArtwork.jsx';
 
 export default function GameCard({ game, onOpen, size = 'md' }) {
   // 3D tilt micro-interaction (pointer devices only)
@@ -29,3 +29,4 @@ export default function GameCard({ game, onOpen, size = 'md' }) {
     </button>
   );
 }
+

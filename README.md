@@ -1,6 +1,6 @@
-# Drakon Max
+# Drakon Max Arcade
 
-React + Vite demo gaming UI.
+A mobile-first arcade UI prototype with a dark plum/obsidian and gold visual theme.
 
 ## Run locally
 
@@ -9,10 +9,10 @@ npm install
 npm run dev
 ```
 
-## Activity updates
-- Invitation Bonus includes a 13-level demo reward ladder.
-- Betting Rebate includes 15 selectable game categories, summary and history empty state.
-- Super Jackpot has a themed event overview and sample countdown display.
-- Invite Wheel includes a gold animated wheel and demo spin result.
+Open http://localhost:3000.
 
-All reward amounts and event figures in these screens are illustrative UI demo content only. No payment, wagering, cash-out, or real-money backend is connected.
+## Notes
+
+- Account, Activity, Promotion, Wheel and game sections are front-end demo interactions.
+- Wallet values and rewards are virtual credits only; there is no real payment, deposit, withdrawal or cash-prize processing.
+- Configure your own community and support links before publishing.

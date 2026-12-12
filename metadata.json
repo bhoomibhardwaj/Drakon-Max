@@ -1,0 +1,6 @@
+{
+  "name": "Drakon Max Gaming Lobby",
+  "description": "Dark obsidian and gold mobile-first arcade gaming lobby featuring Win Go, K3, Crash, Mines, Slots, Daily Spin, VIP privileges, and live leaderboards.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

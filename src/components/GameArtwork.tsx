@@ -1,0 +1,551 @@
+import React from 'react';
+import { GameItem } from '../types/game';
+
+export const DrakonMaxLogo: React.FC<{ compact?: boolean }> = ({ compact }) => (
+  <div className="flex items-center gap-1.5 shrink-0 select-none">
+    <svg width={compact ? 26 : 30} height={compact ? 26 : 30} viewBox="0 0 36 36" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="bcGold" x1="4" y1="3" x2="32" y2="33" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#FFF099" />
+          <stop offset="50%" stopColor="#E9B23C" />
+          <stop offset="100%" stopColor="#B87314" />
+        </linearGradient>
+        <linearGradient id="brandGold" x1="8" y1="6" x2="28" y2="30" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#86EFAC" />
+          <stop offset="100%" stopColor="#16A34A" />
+        </linearGradient>
+      </defs>
+      <path d="M5 10L18 3L31 10V26L18 33L5 26V10Z" fill="#1D1912" stroke="url(#bcGold)" strokeWidth="2.2" />
+      <path d="M10 25C15 22 13 18 17 15C17 18 21 17 23 12C28 18 24 26 18 28C14 29 11 27 10 25Z" fill="url(#bcGold)" />
+      <path d="M17 24C19 21 20 19 20 17C23 21 21 25 17 26Z" fill="#1E160A" />
+      <path d="M24 8L29 12L25 14L24 8Z" fill="url(#brandGold)" />
+    </svg>
+    <span
+      className="font-display italic font-extrabold tracking-tight text-xl leading-none"
+      style={{
+        background: 'linear-gradient(180deg, #D9F99D 0%, #65D454 55%, #22A03D 100%)',
+        WebkitBackgroundClip: 'text',
+        WebkitTextFillColor: 'transparent',
+        filter: 'drop-shadow(0 1px 4px rgba(232, 181, 72, 0.32))',
+      }}
+    >
+      DRAKON MAX
+    </span>
+  </div>
+);
+
+export const LotteryArtwork: React.FC<{ artKey: string }> = ({ artKey }) => {
+  switch (artKey) {
+    case 'lottery-wingo':
+      return (
+        <svg viewBox="0 0 110 92" className="w-full h-full" aria-hidden="true">
+          <defs>
+            <radialGradient id="redBall" cx="35%" cy="30%" r="65%">
+              <stop offset="0%" stopColor="#FF7A90" />
+              <stop offset="55%" stopColor="#E11D48" />
+              <stop offset="100%" stopColor="#881337" />
+            </radialGradient>
+            <radialGradient id="greenBall" cx="35%" cy="30%" r="65%">
+              <stop offset="0%" stopColor="#86EFAC" />
+              <stop offset="65%" stopColor="#16A34A" />
+              <stop offset="100%" stopColor="#14532D" />
+            </radialGradient>
+            <radialGradient id="tealBall" cx="35%" cy="30%" r="65%">
+              <stop offset="0%" stopColor="#5EEAD4" />
+              <stop offset="65%" stopColor="#0D9488" />
+              <stop offset="100%" stopColor="#115E59" />
+            </radialGradient>
+          </defs>
+          {/* Crown on red 8 ball */}
+          <path d="M62 20L67 10L74 17L81 10L86 20H62Z" fill="#F8C84A" stroke="#78350F" strokeWidth="1.2" />
+          <circle cx="72" cy="48" r="27" fill="url(#redBall)" />
+          <circle cx="72" cy="48" r="12" fill="#FFF7ED" />
+          <text x="72" y="53" textAnchor="middle" fill="#9F1239" fontWeight="800" fontSize="16" fontFamily="Barlow Condensed">8</text>
+          <circle cx="42" cy="64" r="14" fill="url(#greenBall)" />
+          <text x="42" y="69" textAnchor="middle" fill="#FFFFFF" fontWeight="800" fontSize="13">5</text>
+          <circle cx="94" cy="70" r="13" fill="url(#tealBall)" />
+          <text x="94" y="75" textAnchor="middle" fill="#FFFFFF" fontWeight="800" fontSize="12">7</text>
+        </svg>
+      );
+    case 'lottery-k3':
+      return (
+        <svg viewBox="0 0 110 92" className="w-full h-full" aria-hidden="true">
+          <defs>
+            <linearGradient id="pedestal" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#F4B956" />
+              <stop offset="100%" stopColor="#B45309" />
+            </linearGradient>
+            <linearGradient id="diceFace" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#FFFDF5" />
+              <stop offset="100%" stopColor="#E6D5B8" />
+            </linearGradient>
+          </defs>
+          <ellipse cx="64" cy="78" rx="38" ry="12" fill="url(#pedestal)" opacity="0.88" />
+          <g transform="translate(42, 22) rotate(-10)">
+            <rect x="0" y="0" width="38" height="38" rx="9" fill="url(#diceFace)" stroke="#C89B54" strokeWidth="1.5" />
+            <circle cx="19" cy="19" r="5" fill="#DC2626" />
+            <circle cx="10" cy="10" r="2.8" fill="#1F2937" />
+            <circle cx="28" cy="28" r="2.8" fill="#1F2937" />
+          </g>
+          <g transform="translate(68, 34) rotate(12)">
+            <rect x="0" y="0" width="30" height="30" rx="7" fill="#FFFBEB" stroke="#D97706" strokeWidth="1.5" />
+            <circle cx="9" cy="9" r="2.8" fill="#DC2626" />
+            <circle cx="21" cy="9" r="2.8" fill="#DC2626" />
+            <circle cx="9" cy="21" r="2.8" fill="#DC2626" />
+            <circle cx="21" cy="21" r="2.8" fill="#DC2626" />
+          </g>
+        </svg>
+      );
+    case 'lottery-5d':
+      return (
+        <svg viewBox="0 0 110 92" className="w-full h-full" aria-hidden="true">
+          <defs>
+            <radialGradient id="purpleBall" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stopColor="#E9D5FF" />
+              <stop offset="48%" stopColor="#A855F7" />
+              <stop offset="100%" stopColor="#581C87" />
+            </radialGradient>
+          </defs>
+          <ellipse cx="64" cy="76" rx="36" ry="11" fill="#7E22CE" opacity="0.4" />
+          <circle cx="68" cy="46" r="27" fill="url(#purpleBall)" />
+          <text x="68" y="54" textAnchor="middle" fill="#FFFFFF" fontWeight="900" fontSize="22" fontFamily="Barlow Condensed">5D</text>
+          <circle cx="38" cy="66" r="13" fill="#22C55E" />
+          <text x="38" y="71" textAnchor="middle" fill="#FFF" fontWeight="800" fontSize="13">9</text>
+          <circle cx="92" cy="68" r="12" fill="#EF4444" />
+          <text x="92" y="73" textAnchor="middle" fill="#FFF" fontWeight="800" fontSize="12">8</text>
+        </svg>
+      );
+    case 'lottery-trx':
+      return (
+        <svg viewBox="0 0 110 92" className="w-full h-full" aria-hidden="true">
+          <defs>
+            <radialGradient id="trxBlue" cx="35%" cy="30%" r="68%">
+              <stop offset="0%" stopColor="#93C5FD" />
+              <stop offset="50%" stopColor="#3B82F6" />
+              <stop offset="100%" stopColor="#1E3A8A" />
+            </radialGradient>
+          </defs>
+          <circle cx="70" cy="48" r="26" fill="url(#trxBlue)" />
+          <text x="70" y="55" textAnchor="middle" fill="#FFFFFF" fontWeight="900" fontSize="21" fontFamily="Barlow Condensed">Trx</text>
+          <circle cx="38" cy="64" r="13" fill="#F59E0B" />
+          <path d="M38 56L45 66L38 72L31 66Z" fill="#FFFBEB" />
+          <circle cx="94" cy="68" r="12" fill="#A855F7" />
+          <text x="94" y="73" textAnchor="middle" fill="#FFF" fontWeight="800" fontSize="12">0</text>
+        </svg>
+      );
+    default:
+      return (
+        <svg viewBox="0 0 110 92" className="w-full h-full" aria-hidden="true">
+          <circle cx="66" cy="50" r="25" fill="#EA580C" />
+          <path d="M52 54L66 36L82 54H52Z" fill="#FDE047" />
+        </svg>
+      );
+  }
+};
+
+
+const PREMIUM_GAME_ART: Record<string, string> = {
+  // Vivid, full-bleed 3D poster artwork for secondary arcade games.
+  limbo: 'rocket-vivid.webp',
+  'sugar-daddy': 'joker-vivid.webp',
+  'aviafly-2': 'rocket-vivid.webp',
+  ballonix: 'plinko-vivid.webp',
+  'chicken-road': 'rabbit-vivid.webp',
+  'coin-flip': 'dice-vivid.webp',
+  'chicken-road-2': 'rabbit-vivid.webp',
+  'chicken-vegas': 'joker-vivid.webp',
+  'chicken-shoot': 'football-vivid.webp',
+  'chicken-zombies': 'mines-vivid.webp',
+  'drop-billionaire': 'plinko-vivid.webp',
+  'forest-arrow': 'aztec-vivid.webp',
+  'goblin-tower': 'aztec-vivid.webp',
+  'hamster-run': 'rabbit-vivid.webp',
+  'hot-mines': 'mines-vivid.webp',
+  'chicken-coin': 'joker-vivid.webp',
+  'chicken-royal': 'aztec-vivid.webp',
+  cryptos: 'dice-vivid.webp',
+  'fruit-love': 'plinko-vivid.webp',
+  'jokers-clash': 'joker-vivid.webp',
+  'mine-slot': 'mines-vivid.webp',
+  'mine-slot-2': 'mines-vivid.webp',
+  'fish-boom': 'fish-vivid.webp',
+  'fish-road': 'fish-vivid.webp',
+  'frog-jump': 'fish-vivid.webp',
+  'golden-shark': 'fish-vivid.webp',
+  'ocean-hunter': 'fish-vivid.webp',
+  'sports-cricket': 'football-vivid.webp',
+  'sports-football': 'football-vivid.webp',
+  'sports-moto': 'rocket-vivid.webp',
+  'avia-fly': 'rocket-vivid.webp',
+  crash: 'rocket-vivid.webp',
+  'casino-blackjack': 'joker-vivid.webp',
+  'casino-roulette': 'plinko-vivid.webp',
+  'casino-baccarat': 'dice-vivid.webp',
+  'casino-dragon': 'aztec-vivid.webp',
+};
+
+export const GameTileArtwork: React.FC<{ game: GameItem }> = ({ game }) => {
+  const { artKey, title, subtitle, provider, accentFrom, accentTo, badgeText } = game;
+  const premiumArt = PREMIUM_GAME_ART[artKey];
+  const isPremiumPoster = Boolean(premiumArt?.endsWith('-poster.webp'));
+
+  const renderIllustration = () => {
+    switch (artKey) {
+      case 'limbo':
+        return (
+          <svg viewBox="0 0 160 180" className="w-full h-full" aria-hidden="true">
+            <defs>
+              <linearGradient id="limboBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#38BDF8" />
+                <stop offset="55%" stopColor="#1D4ED8" />
+                <stop offset="100%" stopColor="#0B256B" />
+              </linearGradient>
+            </defs>
+            <rect width="160" height="180" fill="url(#limboBg)" />
+            <circle cx="128" cy="34" r="18" fill="#60A5FA" opacity="0.35" />
+            <circle cx="30" cy="48" r="10" fill="#93C5FD" opacity="0.3" />
+            {/* Jetpack flames */}
+            <path d="M62 104C56 122 65 135 80 144C95 135 104 122 98 104Z" fill="#F97316" />
+            <path d="M69 104C66 116 72 125 80 132C88 125 94 116 91 104Z" fill="#FDE047" />
+            {/* Character body in blue suit */}
+            <ellipse cx="80" cy="86" rx="22" ry="26" fill="#1E293B" stroke="#E2E8F0" strokeWidth="2.5" />
+            <circle cx="80" cy="52" r="20" fill="#FDBA74" stroke="#7C2D12" strokeWidth="2" />
+            {/* Visor sunglasses */}
+            <rect x="65" y="45" width="30" height="10" rx="5" fill="#0F172A" />
+            <rect x="69" y="48" width="9" height="4" rx="2" fill="#38BDF8" />
+            <rect x="82" y="48" width="9" height="4" rx="2" fill="#38BDF8" />
+            {/* Gold bow tie */}
+            <path d="M72 74L80 78L88 74L88 82L80 78L72 82Z" fill="#FACC15" />
+          </svg>
+        );
+      case 'sugar-daddy':
+        return (
+          <svg viewBox="0 0 160 180" className="w-full h-full" aria-hidden="true">
+            <defs>
+              <linearGradient id="sugarBg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stopColor="#F472B6" />
+                <stop offset="55%" stopColor="#9333EA" />
+                <stop offset="100%" stopColor="#3B0764" />
+              </linearGradient>
+            </defs>
+            <rect width="160" height="180" fill="url(#sugarBg)" />
+            {/* Floating lollipops & candies */}
+            <circle cx="30" cy="36" r="14" fill="#FDE047" stroke="#EC4899" strokeWidth="4" />
+            <circle cx="132" cy="40" r="12" fill="#38BDF8" stroke="#FFF" strokeWidth="3" />
+            {/* Cool character */}
+            <circle cx="80" cy="64" r="26" fill="#FED7AA" stroke="#581C87" strokeWidth="2.5" />
+            <path d="M56 54C56 36 104 36 104 54Z" fill="#F8FAFC" />
+            <rect x="58" y="56" width="20" height="11" rx="4" fill="#1E1B4B" stroke="#FACC15" strokeWidth="2" />
+            <rect x="82" y="56" width="20" height="11" rx="4" fill="#1E1B4B" stroke="#FACC15" strokeWidth="2" />
+            <path d="M68 76Q80 86 92 76" stroke="#9A3412" strokeWidth="3" fill="none" strokeLinecap="round" />
+            {/* Gold chain */}
+            <path d="M58 92Q80 112 102 92" stroke="#FACC15" strokeWidth="5" fill="none" strokeLinecap="round" />
+            <circle cx="80" cy="105" r="8" fill="#FDE047" stroke="#B45309" strokeWidth="2" />
+          </svg>
+        );
+      case 'aviafly-2':
+      case 'avia-fly':
+        return (
+          <svg viewBox="0 0 160 180" className="w-full h-full" aria-hidden="true">
+            <defs>
+              <linearGradient id="aviaBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor={artKey === 'avia-fly' ? '#38BDF8' : '#1E3A8A'} />
+                <stop offset="65%" stopColor={artKey === 'avia-fly' ? '#0284C7' : '#1E1B4B'} />
+                <stop offset="100%" stopColor={artKey === 'avia-fly' ? '#F97316' : '#0F172A'} />
+              </linearGradient>
+            </defs>
+            <rect width="160" height="180" fill="url(#aviaBg)" />
+            {/* Clouds */}
+            <ellipse cx="32" cy="108" rx="34" ry="14" fill="#FFFFFF" opacity="0.2" />
+            <ellipse cx="132" cy="96" rx="38" ry="15" fill="#FFFFFF" opacity="0.2" />
+            {/* Flight path arc */}
+            <path d="M12 124Q74 102 126 44" stroke="#FDE047" strokeWidth="3.5" strokeDasharray="6 4" fill="none" />
+            {/* Red Biplane */}
+            <g transform="translate(80, 68) rotate(-22)">
+              <rect x="-42" y="-18" width="84" height="11" rx="5" fill="#EF4444" stroke="#7F1D1D" strokeWidth="2" />
+              <ellipse cx="0" cy="4" rx="34" ry="11" fill="#DC2626" stroke="#FCA5A5" strokeWidth="1.5" />
+              <rect x="-34" y="9" width="68" height="8" rx="4" fill="#B91C1C" />
+              <circle cx="34" cy="4" r="7" fill="#FACC15" />
+              <rect x="38" y="-12" width="4" height="32" rx="2" fill="#E2E8F0" opacity="0.85" />
+              <circle cx="-4" cy="-4" r="6" fill="#38BDF8" />
+            </g>
+          </svg>
+        );
+      case 'ballonix':
+        return (
+          <svg viewBox="0 0 160 180" className="w-full h-full" aria-hidden="true">
+            <defs>
+              <linearGradient id="balBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#60A5FA" />
+                <stop offset="100%" stopColor="#1D4ED8" />
+              </linearGradient>
+            </defs>
+            <rect width="160" height="180" fill="url(#balBg)" />
+            <ellipse cx="28" cy="52" rx="24" ry="10" fill="#FFF" opacity="0.3" />
+            <ellipse cx="136" cy="84" rx="26" ry="11" fill="#FFF" opacity="0.25" />
+            {/* Hot air balloon */}
+            <ellipse cx="82" cy="64" rx="36" ry="42" fill="#EF4444" stroke="#991B1B" strokeWidth="2" />
+            <ellipse cx="82" cy="64" rx="18" ry="42" fill="#FACC15" />
+            <path d="M68 104L74 118H90L96 104Z" fill="#78350F" />
+            <rect x="72" y="116" width="20" height="14" rx="3" fill="#B45309" stroke="#FDE68A" strokeWidth="1.5" />
+          </svg>
+        );
+      case 'chicken-road':
+      case 'chicken-road-2':
+      case 'chicken-vegas':
+      case 'chicken-shoot':
+      case 'chicken-zombies':
+      case 'chicken-coin':
+      case 'chicken-royal':
+        return (
+          <svg viewBox="0 0 160 180" className="w-full h-full" aria-hidden="true">
+            <defs>
+              <linearGradient id={`chkBg-${artKey}`} x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor={accentFrom} />
+                <stop offset="100%" stopColor={accentTo} />
+              </linearGradient>
+            </defs>
+            <rect width="160" height="180" fill={`url(#chkBg-${artKey})`} />
+            {/* Flames / Coins / Road accents */}
+            <circle cx="80" cy="78" r="48" fill="#FACC15" opacity="0.16" />
+            <circle cx="30" cy="40" r="10" fill="#FACC15" stroke="#B45309" strokeWidth="2" />
+            <circle cx="132" cy="48" r="8" fill="#FDE047" stroke="#B45309" strokeWidth="2" />
+            {/* Stylized heroic chicken mascot */}
+            <ellipse cx="80" cy="92" rx="30" ry="26" fill="#FFFFFF" stroke="#1E293B" strokeWidth="2.5" />
+            <circle cx="80" cy="58" r="24" fill="#FFFFFF" stroke="#1E293B" strokeWidth="2.5" />
+            {/* Red comb */}
+            <path d="M66 36C66 24 76 24 78 33C82 22 94 24 92 36Z" fill="#EF4444" stroke="#7F1D1D" strokeWidth="1.5" />
+            {/* Eyes */}
+            <circle cx="71" cy="54" r="4.5" fill="#0F172A" />
+            <circle cx="89" cy="54" r="4.5" fill="#0F172A" />
+            <circle cx="72.5" cy="52.5" r="1.5" fill="#FFF" />
+            <circle cx="90.5" cy="52.5" r="1.5" fill="#FFF" />
+            {/* Beak */}
+            <path d="M72 62L88 62L80 74Z" fill="#F59E0B" stroke="#92400E" strokeWidth="1.5" />
+            {/* Crown for royal/coin */}
+            {(artKey === 'chicken-royal' || artKey === 'chicken-coin') && (
+              <path d="M62 34L68 18L80 28L92 18L98 34Z" fill="#FACC15" stroke="#92400E" strokeWidth="1.5" />
+            )}
+          </svg>
+        );
+      case 'coin-flip':
+        return (
+          <svg viewBox="0 0 160 180" className="w-full h-full" aria-hidden="true">
+            <defs>
+              <linearGradient id="cfBg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stopColor="#F43F5E" />
+                <stop offset="100%" stopColor="#881337" />
+              </linearGradient>
+              <radialGradient id="goldCoin" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stopColor="#FFF7C2" />
+                <stop offset="55%" stopColor="#F5B82E" />
+                <stop offset="100%" stopColor="#B45309" />
+              </radialGradient>
+            </defs>
+            <rect width="160" height="180" fill="url(#cfBg)" />
+            <circle cx="80" cy="70" r="46" fill="url(#goldCoin)" stroke="#FEF08A" strokeWidth="3.5" />
+            <circle cx="80" cy="70" r="35" fill="none" stroke="#92400E" strokeWidth="2.5" strokeDasharray="5 3" />
+            <path d="M80 42L87 60L106 60L91 71L96 89L80 78L64 89L69 71L54 60L73 60Z" fill="#FFFBEB" stroke="#B45309" strokeWidth="1.5" />
+          </svg>
+        );
+      case 'hot-mines':
+        return (
+          <svg viewBox="0 0 160 180" className="w-full h-full" aria-hidden="true">
+            <defs>
+              <linearGradient id="hmBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#FBBF24" />
+                <stop offset="100%" stopColor="#B45309" />
+              </linearGradient>
+            </defs>
+            <rect width="160" height="180" fill="url(#hmBg)" />
+            <rect x="26" y="22" width="108" height="92" rx="12" fill="#291A0D" stroke="#FDE68A" strokeWidth="2.5" />
+            {[0, 1, 2].map((r) =>
+              [0, 1, 2].map((c) => {
+                const isBomb = r === 1 && c === 1;
+                const isGem = (r === 0 && c === 2) || (r === 2 && c === 0);
+                return (
+                  <g key={`${r}-${c}`} transform={`translate(${36 + c * 31}, ${32 + r * 26})`}>
+                    <rect width="26" height="22" rx="5" fill={isBomb ? '#DC2626' : isGem ? '#15803D' : '#452A14'} />
+                    {isBomb && <circle cx="13" cy="11" r="6" fill="#18181B" stroke="#FDE047" strokeWidth="1.5" />}
+                    {isGem && <path d="M13 4L20 11L13 18L6 11Z" fill="#4ADE80" />}
+                  </g>
+                );
+              })
+            )}
+          </svg>
+        );
+      case 'crash':
+        return (
+          <svg viewBox="0 0 160 180" className="w-full h-full" aria-hidden="true">
+            <defs>
+              <linearGradient id="crashBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#38BDF8" />
+                <stop offset="100%" stopColor="#0369A1" />
+              </linearGradient>
+            </defs>
+            <rect width="160" height="180" fill="url(#crashBg)" />
+            <path d="M18 118Q72 110 128 34" stroke="#FDE047" strokeWidth="5" fill="none" strokeLinecap="round" />
+            <g transform="translate(96, 56) rotate(-36)">
+              <ellipse cx="0" cy="0" rx="28" ry="15" fill="#F8FAFC" stroke="#0F172A" strokeWidth="2.5" />
+              <path d="M18 -12L38 0L18 12Z" fill="#EF4444" />
+              <circle cx="2" cy="0" r="6" fill="#38BDF8" stroke="#0F172A" strokeWidth="2" />
+              <path d="M-28 -6L-44 0L-28 6Z" fill="#F97316" />
+            </g>
+          </svg>
+        );
+      case 'goblin-tower':
+      case 'forest-arrow':
+      case 'mine-slot':
+      case 'mine-slot-2':
+      case 'frog-jump':
+        return (
+          <svg viewBox="0 0 160 180" className="w-full h-full" aria-hidden="true">
+            <defs>
+              <linearGradient id={`natBg-${artKey}`} x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor={accentFrom} />
+                <stop offset="100%" stopColor={accentTo} />
+              </linearGradient>
+            </defs>
+            <rect width="160" height="180" fill={`url(#natBg-${artKey})`} />
+            {artKey.startsWith('mine-slot') ? (
+              <g transform="translate(80, 68) rotate(-35)">
+                <rect x="-5" y="-12" width="10" height="62" rx="4" fill="#92400E" stroke="#451A03" strokeWidth="2" />
+                <path d="M-36 -8Q0 -34 36 -8L28 4Q0 -14 -28 4Z" fill="#FACC15" stroke="#B45309" strokeWidth="2" />
+              </g>
+            ) : artKey === 'forest-arrow' ? (
+              <g>
+                <circle cx="80" cy="68" r="36" fill="#FEF3C7" stroke="#DC2626" strokeWidth="8" />
+                <circle cx="80" cy="68" r="18" fill="#DC2626" />
+                <circle cx="80" cy="68" r="7" fill="#FACC15" />
+                <line x1="30" y1="30" x2="80" y2="68" stroke="#78350F" strokeWidth="5" strokeLinecap="round" />
+                <path d="M74 68L84 68L80 58Z" fill="#FACC15" />
+              </g>
+            ) : (
+              <g>
+                <circle cx="80" cy="70" r="34" fill="#4ADE80" stroke="#14532D" strokeWidth="3" />
+                <circle cx="67" cy="54" r="9" fill="#FFF" stroke="#14532D" strokeWidth="2" />
+                <circle cx="93" cy="54" r="9" fill="#FFF" stroke="#14532D" strokeWidth="2" />
+                <circle cx="67" cy="54" r="4" fill="#0F172A" />
+                <circle cx="93" cy="54" r="4" fill="#0F172A" />
+                <path d="M64 78Q80 92 96 78" stroke="#14532D" strokeWidth="3.5" fill="none" strokeLinecap="round" />
+              </g>
+            )}
+          </svg>
+        );
+      case 'fish-boom':
+      case 'fish-road':
+      case 'golden-shark':
+      case 'ocean-hunter':
+        return (
+          <svg viewBox="0 0 160 180" className="w-full h-full" aria-hidden="true">
+            <defs>
+              <linearGradient id={`seaBg-${artKey}`} x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor={accentFrom} />
+                <stop offset="100%" stopColor={accentTo} />
+              </linearGradient>
+            </defs>
+            <rect width="160" height="180" fill={`url(#seaBg-${artKey})`} />
+            <circle cx="34" cy="34" r="7" fill="#FFF" opacity="0.35" />
+            <circle cx="128" cy="48" r="10" fill="#FFF" opacity="0.25" />
+            {/* Vibrant tropical fish */}
+            <path d="M114 70L138 50L134 90Z" fill="#F97316" />
+            <ellipse cx="76" cy="70" rx="38" ry="26" fill={artKey === 'fish-boom' ? '#A855F7' : '#FB923C'} stroke="#FFF" strokeWidth="2.5" />
+            <path d="M68 45Q76 70 68 95" stroke="#FFFFFF" strokeWidth="6" fill="none" opacity="0.85" />
+            <circle cx="56" cy="64" r="6.5" fill="#FFF" />
+            <circle cx="54" cy="64" r="3.2" fill="#0F172A" />
+          </svg>
+        );
+      case 'cryptos':
+      case 'fruit-love':
+      case 'jokers-clash':
+      case 'hamster-run':
+      case 'drop-billionaire':
+        return (
+          <svg viewBox="0 0 160 180" className="w-full h-full" aria-hidden="true">
+            <defs>
+              <linearGradient id={`arcBg-${artKey}`} x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stopColor={accentFrom} />
+                <stop offset="100%" stopColor={accentTo} />
+              </linearGradient>
+            </defs>
+            <rect width="160" height="180" fill={`url(#arcBg-${artKey})`} />
+            {artKey === 'cryptos' ? (
+              <g>
+                <path d="M80 24L116 66L80 112L44 66Z" fill="#38BDF8" stroke="#E0F2FE" strokeWidth="2.5" />
+                <circle cx="96" cy="84" r="22" fill="#F59E0B" stroke="#FEF08A" strokeWidth="2.5" />
+                <text x="96" y="92" textAnchor="middle" fill="#FFF" fontWeight="900" fontSize="22">₿</text>
+              </g>
+            ) : artKey === 'jokers-clash' ? (
+              <g>
+                <rect x="44" y="28" width="72" height="88" rx="10" fill="#18181B" stroke="#FACC15" strokeWidth="2.5" />
+                <path d="M52 54L66 36L80 54L94 36L108 54Z" fill="#EF4444" stroke="#FACC15" strokeWidth="1.5" />
+                <text x="80" y="92" textAnchor="middle" fill="#FACC15" fontWeight="900" fontSize="34">♠</text>
+              </g>
+            ) : (
+              <g>
+                <circle cx="62" cy="78" r="22" fill="#EF4444" stroke="#FFF" strokeWidth="2" />
+                <circle cx="98" cy="78" r="22" fill="#FACC15" stroke="#FFF" strokeWidth="2" />
+                <path d="M62 56Q80 26 98 56" stroke="#4ADE80" strokeWidth="4" fill="none" />
+              </g>
+            )}
+          </svg>
+        );
+      default:
+        return (
+          <svg viewBox="0 0 160 180" className="w-full h-full" aria-hidden="true">
+            <defs>
+              <linearGradient id={`defBg-${artKey}`} x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stopColor={accentFrom} />
+                <stop offset="100%" stopColor={accentTo} />
+              </linearGradient>
+            </defs>
+            <rect width="160" height="180" fill={`url(#defBg-${artKey})`} />
+            <circle cx="80" cy="68" r="34" fill="#FDE047" opacity="0.2" />
+            <circle cx="80" cy="68" r="24" fill="#FACC15" stroke="#FEF9C3" strokeWidth="2.5" />
+            <text x="80" y="77" textAnchor="middle" fill="#1E1B18" fontWeight="900" fontSize="24">★</text>
+          </svg>
+        );
+    }
+  };
+
+  return (
+    <div className="game-artwork-visual relative w-full h-full overflow-hidden rounded-xl select-none">
+      {premiumArt ? (
+        <img
+          src={`/assets/premium-games/${premiumArt}`}
+          alt={`${title} colorful 3D game artwork`}
+          className="premium-game-art absolute inset-0 w-full h-full object-cover"
+          loading="lazy"
+          draggable={false}
+        />
+      ) : renderIllustration()}
+
+      {/* Top badge (x1000 / BONUS) */}
+      {badgeText && (
+        <span className="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded-md text-[10px] font-extrabold tracking-tight bg-[#F5C542] text-[#261503] shadow">
+          {badgeText}
+        </span>
+      )}
+
+      {/* Rich title scrim keeps each card's actual catalog title readable over the poster art. */}
+      <div className={`absolute inset-x-0 bottom-0 pt-8 pb-2 px-1.5 flex flex-col items-center text-center ${isPremiumPoster ? 'premium-poster-title-overlay' : 'bg-gradient-to-t from-black/90 via-black/55 to-transparent'}`}>
+        <span
+          className="font-display font-extrabold uppercase leading-[0.95] tracking-tight text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]"
+          style={{ fontSize: title.length > 13 ? '0.88rem' : '1.05rem' }}
+        >
+          {title}
+        </span>
+        {subtitle && (
+          <span className="text-[9px] font-bold tracking-wider text-[#FDE047] uppercase mt-0.5">
+            {subtitle}
+          </span>
+        )}
+        {provider && (
+          <span className="text-[8px] font-semibold tracking-widest text-white/65 uppercase mt-0.5">
+            {provider}
+          </span>
+        )}
+      </div>
+    </div>
+  );
+};

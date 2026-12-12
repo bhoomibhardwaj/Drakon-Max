@@ -1,5 +1,5 @@
 import React from 'react';
-import GameArtwork from './GameArtwork.jsx';
+import GameArtwork from './LegacyGameArtwork.jsx';
 
 const categoryArt = {
   all: ['grid', '#bca6ff', '#4931a8'],
@@ -33,3 +33,4 @@ export default function CategoryTabs({ items, active, onChange }) {
     </nav>
   );
 }
+
