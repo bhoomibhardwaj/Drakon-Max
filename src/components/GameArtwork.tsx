@@ -145,41 +145,35 @@ export const LotteryArtwork: React.FC<{ artKey: string }> = ({ artKey }) => {
 
 
 const PREMIUM_GAME_ART: Record<string, string> = {
-  // Vivid, full-bleed 3D poster artwork for secondary arcade games.
-  limbo: 'rocket-vivid.webp',
+  // Use a distinct poster only when the artwork genuinely matches the game.
+  // Games without a matching poster use their dedicated SVG illustration below.
+  limbo: 'rocket-rush.webp',
   'sugar-daddy': 'joker-vivid.webp',
   'aviafly-2': 'rocket-vivid.webp',
-  ballonix: 'plinko-vivid.webp',
-  'chicken-road': 'rabbit-vivid.webp',
-  'coin-flip': 'dice-vivid.webp',
-  'chicken-road-2': 'rabbit-vivid.webp',
-  'chicken-vegas': 'joker-vivid.webp',
-  'chicken-shoot': 'football-vivid.webp',
-  'chicken-zombies': 'mines-vivid.webp',
-  'drop-billionaire': 'plinko-vivid.webp',
-  'forest-arrow': 'aztec-vivid.webp',
-  'goblin-tower': 'aztec-vivid.webp',
-  'hamster-run': 'rabbit-vivid.webp',
-  'hot-mines': 'mines-vivid.webp',
-  'chicken-coin': 'joker-vivid.webp',
-  'chicken-royal': 'aztec-vivid.webp',
-  cryptos: 'dice-vivid.webp',
-  'fruit-love': 'plinko-vivid.webp',
-  'jokers-clash': 'joker-vivid.webp',
+  // Ballonix uses its balloon illustration below (no unrelated poster).
+  'chicken-road': 'chicken-hero.webp',
+  // Coin Flip uses its coin illustration below.
+
+  // Mini games
+  'hot-mines': 'mines-poster.webp',
+
+  // Slots
+  'fruit-love': 'fruit-love-poster.webp',
+  'jokers-clash': 'jokers-clash-poster.webp',
   'mine-slot': 'mines-vivid.webp',
-  'mine-slot-2': 'mines-vivid.webp',
-  'fish-boom': 'fish-vivid.webp',
-  'fish-road': 'fish-vivid.webp',
-  'frog-jump': 'fish-vivid.webp',
-  'golden-shark': 'fish-vivid.webp',
-  'ocean-hunter': 'fish-vivid.webp',
-  'sports-cricket': 'football-vivid.webp',
+  'mine-slot-2': 'mines-poster.webp',
+
+  // Fishing
+  'fish-boom': 'fish-boom-poster.webp',
+  'fish-road': 'fish-road-poster.webp',
+  'frog-jump': 'frog-jump-poster.webp',
+  'golden-shark': 'golden-shark.webp',
+  'ocean-hunter': 'ice-fish-poster.webp',
+
+  // Sports / other arcade games
   'sports-football': 'football-vivid.webp',
-  'sports-moto': 'rocket-vivid.webp',
-  'avia-fly': 'rocket-vivid.webp',
-  crash: 'rocket-vivid.webp',
-  'casino-blackjack': 'joker-vivid.webp',
-  'casino-roulette': 'plinko-vivid.webp',
+  'casino-blackjack': 'joker-clash.webp',
+  'casino-roulette': 'plinko-poster.webp',
   'casino-baccarat': 'dice-vivid.webp',
   'casino-dragon': 'aztec-vivid.webp',
 };
@@ -480,6 +474,29 @@ export const GameTileArtwork: React.FC<{ game: GameItem }> = ({ game }) => {
                 <rect x="44" y="28" width="72" height="88" rx="10" fill="#18181B" stroke="#FACC15" strokeWidth="2.5" />
                 <path d="M52 54L66 36L80 54L94 36L108 54Z" fill="#EF4444" stroke="#FACC15" strokeWidth="1.5" />
                 <text x="80" y="92" textAnchor="middle" fill="#FACC15" fontWeight="900" fontSize="34">♠</text>
+              </g>
+            ) : artKey === 'drop-billionaire' ? (
+              <g>
+                <path d="M80 25L30 62Q80 86 130 62Z" fill="#F97316" stroke="#FFEDD5" strokeWidth="3" />
+                <path d="M30 62L80 130L130 62" fill="none" stroke="#FDE68A" strokeWidth="2.5" />
+                <circle cx="80" cy="113" r="19" fill="#FBBF24" stroke="#92400E" strokeWidth="3" />
+                <text x="80" y="121" textAnchor="middle" fill="#78350F" fontWeight="900" fontSize="23">$</text>
+                <circle cx="37" cy="118" r="10" fill="#FACC15" stroke="#92400E" strokeWidth="2" />
+                <circle cx="123" cy="119" r="10" fill="#FACC15" stroke="#92400E" strokeWidth="2" />
+              </g>
+            ) : artKey === 'hamster-run' ? (
+              <g>
+                <ellipse cx="80" cy="91" rx="42" ry="35" fill="#D6A06A" stroke="#78350F" strokeWidth="3" />
+                <circle cx="54" cy="51" r="17" fill="#D6A06A" stroke="#78350F" strokeWidth="3" />
+                <circle cx="106" cy="51" r="17" fill="#D6A06A" stroke="#78350F" strokeWidth="3" />
+                <circle cx="54" cy="51" r="8" fill="#FBCFE8" />
+                <circle cx="106" cy="51" r="8" fill="#FBCFE8" />
+                <ellipse cx="80" cy="83" rx="25" ry="20" fill="#FFF7ED" />
+                <circle cx="70" cy="78" r="4" fill="#1F2937" />
+                <circle cx="90" cy="78" r="4" fill="#1F2937" />
+                <ellipse cx="80" cy="90" rx="5" ry="4" fill="#F472B6" />
+                <path d="M72 99Q80 106 88 99" stroke="#78350F" strokeWidth="2.5" fill="none" strokeLinecap="round" />
+                <path d="M35 135L18 148M125 135L142 148" stroke="#FDE68A" strokeWidth="5" strokeLinecap="round" />
               </g>
             ) : (
               <g>
