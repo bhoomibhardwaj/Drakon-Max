@@ -391,7 +391,7 @@ export const ActivityHubView: React.FC<ActivityHubViewProps> = ({
   };
 
   return (
-    <div className="max-w-lg mx-auto pb-8 space-y-3.5">
+    <div className="activity-hub-view max-w-lg mx-auto pb-8 space-y-3.5">
       {/* Top Centered Drakon Max Logo + Bonus Summary Header */}
       <div className="rounded-2xl bg-[#181511] border border-[#E8B548]/14 pt-3 pb-4 px-4 text-center space-y-3">
         <div className="flex justify-center">

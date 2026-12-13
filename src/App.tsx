@@ -1,15 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import {
   Download,
-  MonitorDown,
   Volume2,
-  X,
+  Sun,
+  Moon,
 } from 'lucide-react';
 import { GAMES_CATALOG, INITIAL_WINNING_FEED } from './data/catalog';
 import { BottomTabKey, CategoryKey, GameItem, UserState, WinningFeedItem } from './types/game';
 import { formatBalance, formatINR, getTodayKey } from './utils/format';
 import { playTone } from './utils/sound';
-import { DrakonMaxLogo } from './components/GameArtwork';
 import { HeroCarousel } from './components/HeroCarousel';
 import { LobbySections } from './components/LobbySections';
 import { FloatingDock } from './components/FloatingDock';
@@ -17,6 +16,7 @@ import { GamePlayModal } from './components/GamePlayModal';
 import { ActiveModalType, FeatureModals } from './components/FeatureModals';
 import { SecondaryTabs } from './components/SecondaryTabs';
 import { BottomNavBar } from './components/BottomNavBar';
+import { DrakonMaxLogo } from './components/GameArtwork';
 
 const STORAGE_KEY = 'drakonmax_lobby_state_v1';
 
@@ -65,8 +65,43 @@ export default function App() {
   const [activeGame, setActiveGame] = useState<GameItem | null>(null);
   const [activeModal, setActiveModal] = useState<ActiveModalType>(null);
   const [winningFeed, setWinningFeed] = useState<WinningFeedItem[]>(INITIAL_WINNING_FEED);
-  const [showAddDesktop, setShowAddDesktop] = useState(true);
+  const [deferredInstallPrompt, setDeferredInstallPrompt] = useState<any>(null);
   const [toast, setToast] = useState<string | null>(null);
+  const [isDarkMode, setIsDarkMode] = useState(() => {
+    try {
+      return localStorage.getItem('drakonmax_theme') === 'dark';
+    } catch {
+      return false;
+    }
+  });
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('theme-dark', isDarkMode);
+    document.documentElement.classList.toggle('theme-light', !isDarkMode);
+    try {
+      localStorage.setItem('drakonmax_theme', isDarkMode ? 'dark' : 'light');
+    } catch {
+      // Ignore storage issues
+    }
+  }, [isDarkMode]);
+
+  useEffect(() => {
+    const handleBeforeInstallPrompt = (event: Event) => {
+      event.preventDefault();
+      setDeferredInstallPrompt(event);
+    };
+    window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
+    return () => window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
+  }, []);
+
+  const handleInstallClick = async () => {
+    if (deferredInstallPrompt) {
+      await deferredInstallPrompt.prompt();
+      setDeferredInstallPrompt(null);
+      return;
+    }
+    showToast('To install Drakon Max, open your browser menu and choose Install app / Add to Home Screen.');
+  };
 
   useEffect(() => {
     try {
@@ -253,61 +288,37 @@ export default function App() {
   };
 
   return (
-    <div className="relative mx-auto min-h-screen w-full max-w-[532px] border-x border-white/5 bg-[#12100C] text-[#F5EFE2] flex flex-col shadow-[0_0_36px_rgba(0,0,0,0.45)]">
+    <div className={`relative mx-auto min-h-screen w-full max-w-[532px] border-x border-white/5 flex flex-col shadow-[0_0_36px_rgba(0,0,0,0.12)] ${isDarkMode ? "theme-dark-shell bg-[#12100C] text-[#F5EFE2]" : "theme-light-shell bg-[#F7F5F0] text-[#29251E]"}`}>
       {/* STICKY TOP BAR */}
-      <header className="sticky top-0 z-40 h-14 bg-[#17140F]/95 backdrop-blur-md border-b border-[#E8B548]/15">
-        <div className="max-w-5xl mx-auto h-full px-3 sm:px-5 flex items-center justify-between gap-4">
-          <button
-            type="button"
-            onClick={() => {
-              setActiveTab('home');
-              setActiveCategory('lobby');
-            }}
-            className="cursor-pointer"
-          >
-            <DrakonMaxLogo />
-          </button>
-
-          {/* Desktop Center Navigation Links */}
-          <nav className="hidden md:flex items-center gap-6 text-sm font-semibold">
-            {(
-              [
-                { id: 'home', label: 'Lobby' },
-                { id: 'activity', label: 'Activity' },
-                { id: 'wheel', label: 'Get ₹500' },
-                { id: 'promotion', label: 'Promotion' },
-                { id: 'account', label: 'Account' },
-              ] as const
-            ).map((nav) => (
-              <button
-                key={nav.id}
-                type="button"
-                onClick={() => setActiveTab(nav.id)}
-                className={`whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
-                  activeTab === nav.id
-                    ? 'text-[#FCE39A]'
-                    : 'text-[#A89F8D] hover:text-[#F5EFE2]'
-                }`}
-              >
-                {nav.label}
-              </button>
-            ))}
-          </nav>
-
-          {/* Right Wallet & Quick Action */}
+      <header className={`sticky top-0 z-40 h-14 backdrop-blur-md border-b ${isDarkMode ? "bg-[#17140F]/95 border-[#E8B548]/15" : "bg-white/95 border-[#D9CBAE]"}`}>
+        <div className="max-w-5xl mx-auto h-full px-3 sm:px-4 flex items-center justify-between gap-2">
+          <div className="min-w-0 flex items-center" aria-label="Drakon Max home">
+            <DrakonMaxLogo compact />
+          </div>
+          {/* Download, theme and wallet stay inside the top navigation. */}
           <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
-              aria-label="Top up virtual credits"
-              onClick={() => setActiveModal('wallet')}
-              className="w-8 h-8 rounded-full bg-[#242017] hover:bg-[#322B1E] border border-[#E8B548]/35 text-[#F7D16B] flex items-center justify-center transition-colors cursor-pointer"
+              aria-label="Download or install Drakon Max"
+              title="Download / Install"
+              onClick={handleInstallClick}
+              className={`w-8 h-8 rounded-full border flex items-center justify-center transition-colors cursor-pointer ${isDarkMode ? "bg-[#242017] hover:bg-[#322B1E] border-[#E8B548]/35 text-[#F7D16B]" : "bg-white hover:bg-[#FFF8E8] border-[#D8C18F] text-[#8A5B13]"}`}
             >
               <Download className="w-4 h-4" />
             </button>
             <button
               type="button"
+              aria-label={isDarkMode ? "Switch to light theme" : "Switch to dark theme"}
+              title={isDarkMode ? "Light mode" : "Dark mode"}
+              onClick={() => setIsDarkMode((current) => !current)}
+              className={`w-8 h-8 rounded-full border flex items-center justify-center transition-colors cursor-pointer ${isDarkMode ? "bg-[#242017] border-[#E8B548]/35 text-[#F7D16B]" : "bg-[#FFF8E8] border-[#D8C18F] text-[#8A5B13]"}`}
+            >
+              {isDarkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            </button>
+            <button
+              type="button"
               onClick={() => setActiveModal('wallet')}
-              className="h-8 px-3 rounded-full bg-[#242017] hover:bg-[#322B1E] border border-[#E8B548]/45 flex items-center gap-1.5 text-xs font-mono font-bold text-[#FCE39A] tabular-nums whitespace-nowrap cursor-pointer"
+              className={`h-8 px-3 rounded-full border flex items-center gap-1.5 text-xs font-mono font-bold tabular-nums whitespace-nowrap cursor-pointer ${isDarkMode ? "bg-[#242017] hover:bg-[#322B1E] border-[#E8B548]/45 text-[#FCE39A]" : "bg-white hover:bg-[#FFF8E8] border-[#D8C18F] text-[#6B4A17]"}`}
             >
               <span className="text-[#E8B548]">₹</span>
               <span>{formatBalance(user.balance)}</span>
@@ -406,31 +417,6 @@ export default function App() {
           onDragon={openDragonGame}
           onSupport={() => setActiveModal('support')}
         />
-      )}
-
-      {/* ADD TO DESKTOP FLOATING PILL (Dismissible, positioned cleanly above the half-wheel) */}
-      {showAddDesktop && activeTab === 'home' && (
-        <div className="fixed bottom-[94px] left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 pl-3.5 pr-2 py-1.5 rounded-full bg-[#241E12]/95 border border-[#E8B548]/45 shadow-[0_6px_22px_rgba(0,0,0,0.65)] backdrop-blur-md">
-          <button
-            type="button"
-            onClick={() => {
-              showToast('Tip: Use your browser menu → Install / Add to Home Screen');
-              setShowAddDesktop(false);
-            }}
-            className="flex items-center gap-1.5 text-xs font-bold text-[#FCE39A] whitespace-nowrap cursor-pointer"
-          >
-            <MonitorDown className="w-3.5 h-3.5 text-[#E8B548]" />
-            Add to Desktop
-          </button>
-          <button
-            type="button"
-            aria-label="Dismiss Add to Desktop"
-            onClick={() => setShowAddDesktop(false)}
-            className="w-5 h-5 rounded-full bg-[#362C1B] text-[#C8BEA8] hover:text-white flex items-center justify-center cursor-pointer"
-          >
-            <X className="w-3 h-3" />
-          </button>
-        </div>
       )}
 
       {/* BOTTOM NAVIGATION BAR (Visible on all viewports, matching screenshot) */}

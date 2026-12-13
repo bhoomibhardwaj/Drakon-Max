@@ -220,7 +220,7 @@ export const SecondaryTabs: React.FC<SecondaryTabsProps> = ({
   };
 
   return (
-    <div className="space-y-4 pb-6 max-w-2xl mx-auto">
+    <div className="account-hub-view space-y-4 pb-6 max-w-2xl mx-auto">
       <section className="relative overflow-hidden rounded-2xl p-4 sm:p-5 border border-[#E8B548]/30 bg-gradient-to-br from-[#463116] via-[#251B16] to-[#171219]">
         <div className="absolute -right-10 -top-12 w-44 h-44 rounded-full bg-[#E8B548]/10 blur-3xl" />
         <div className="relative flex items-center justify-between gap-3">

@@ -521,3 +521,324 @@ body {
   .arcade-poster-grid { gap: 8px; }
   .arcade-poster-grid .arcade-game-tile { border-radius: 12px; }
 }
+
+
+/* Theme switching: light mode is the default; dark mode remains available from the top bar. */
+html.theme-light,
+html.theme-light body {
+  color-scheme: light;
+  background: #F7F5F0;
+  color: #29251E;
+}
+html.theme-light body {
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(214, 177, 103, .12), transparent 34%),
+    radial-gradient(ellipse at 92% 38%, rgba(180, 166, 208, .10), transparent 32%),
+    #F7F5F0;
+}
+html.theme-light .theme-light-shell {
+  background-color: #F7F5F0;
+  color: #29251E;
+  border-color: rgba(120, 100, 65, .16);
+}
+html.theme-light [class*="bg-[#12100C]"],
+html.theme-light [class*="bg-[#09080B]"],
+html.theme-light [class*="bg-[#17140F]"],
+html.theme-light [class*="bg-[#1E1A13]"],
+html.theme-light [class*="bg-[#1C1811]"],
+html.theme-light [class*="bg-[#191610]"],
+html.theme-light [class*="bg-[#242017]"],
+html.theme-light [class*="bg-[#211D15]"],
+html.theme-light [class*="bg-[#2C261B]"] {
+  background-color: #FFFFFF !important;
+}
+html.theme-light [class*="text-[#F5EFE2]"],
+html.theme-light [class*="text-[#FFF"],
+html.theme-light [class*="text-[#FCE39A]"],
+html.theme-light [class*="text-[#F7D16B]"],
+html.theme-light [class*="text-[#D7CCB5]"],
+html.theme-light [class*="text-[#A89F8D]"] {
+  color: #332D23 !important;
+}
+html.theme-light [class*="border-[#E8B548]"],
+html.theme-light [class*="border-white/5"] {
+  border-color: rgba(160, 126, 61, .25) !important;
+}
+html.theme-light .obsidian-card {
+  background: linear-gradient(145deg, rgba(255,255,255,.98), rgba(250,246,236,.98) 58%, rgba(255,255,255,.98));
+  border-color: rgba(174, 139, 72, .28);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 10px 24px rgba(92,72,35,.08);
+}
+html.theme-light .lottery-card-surface {
+  background: radial-gradient(ellipse at 82% 78%, rgba(229,178,75,.13), transparent 48%), linear-gradient(135deg, #FFFDF7, #F5EEDC 55%, #FFFFFF);
+  border-color: rgba(174,139,72,.30);
+}
+html.theme-light .leaderboard-glass-frame {
+  background: linear-gradient(145deg, rgba(255,255,255,.96), transparent 35%), linear-gradient(160deg, #FFFDF8, #F0EBDD);
+  border-color: rgba(174,139,72,.28);
+  box-shadow: 0 10px 24px rgba(92,72,35,.08);
+}
+html.theme-light .leaderboard-live-row {
+  background: rgba(255,255,255,.58);
+  border-bottom-color: rgba(174,139,72,.16);
+}
+html.theme-light .earning-chart-stage {
+  background: linear-gradient(145deg, #FFFDF8, #F1EBDD);
+  border-color: rgba(174,139,72,.22);
+}
+html.theme-light .arcade-game-tile {
+  background: linear-gradient(145deg, rgba(255,255,255,.95), rgba(239,232,217,.92));
+}
+html.theme-light .premium-poster-title-overlay {
+  background: linear-gradient(to top, rgba(7,5,11,.96) 0%, rgba(7,5,11,.78) 62%, rgba(7,5,11,.08) 100%);
+}
+html.theme-light .gold-gradient-btn { color: #291803 !important; }
+html.theme-light .lottery-card-title,
+html.theme-light .arcade-game-tile [class*="text-white"] {
+  color: #fff !important;
+}
+html.theme-dark,
+html.theme-dark body {
+  color-scheme: dark;
+}
+
+/* Readable contrast across the complete light theme. */
+html.theme-light [class*="text-[#B8A995]"],
+html.theme-light [class*="text-[#B8A5A6]"],
+html.theme-light [class*="text-[#C5A9A8]"],
+html.theme-light [class*="text-[#C8BEA8]"],
+html.theme-light [class*="text-[#A89F8D]"],
+html.theme-light [class*="text-[#9A907C]"],
+html.theme-light [class*="text-[#8E817D]"],
+html.theme-light [class*="text-[#B8B0A0]"],
+html.theme-light [class*="text-[#D7CCB5]"] {
+  color: #51483A !important;
+}
+html.theme-light [class*="text-[#E8B548]"],
+html.theme-light [class*="text-[#F7C94B]"],
+html.theme-light [class*="text-[#F7B52C]"],
+html.theme-light [class*="text-[#F7D16B]"],
+html.theme-light [class*="text-[#FCE39A]"],
+html.theme-light [class*="text-[#FFD15A]"],
+html.theme-light [class*="text-[#FFD65C]"] {
+  color: #80520D !important;
+}
+html.theme-light [class*="placeholder"]::placeholder {
+  color: #6B6255 !important;
+  opacity: 1;
+}
+html.theme-light [class*="bg-[#17130F]"],
+html.theme-light [class*="bg-[#352C34]"],
+html.theme-light [class*="bg-[#2B2316]"],
+html.theme-light [class*="bg-[#221D14]"] {
+  background-color: #FFFDF8 !important;
+}
+html.theme-light [class*="border-white/10"],
+html.theme-light [class*="border-white/5"] {
+  border-color: rgba(110, 88, 49, .2) !important;
+}
+html.theme-light .theme-light-shell header {
+  background: rgba(255, 253, 248, .96) !important;
+  border-color: rgba(160, 126, 61, .25) !important;
+}
+html.theme-light .theme-light-shell input,
+html.theme-light .theme-light-shell textarea,
+html.theme-light .theme-light-shell select {
+  color: #29251E;
+}
+html.theme-light [class*="text-[#F4EBD8]"],
+html.theme-light [class*="text-[#FFE08A]"],
+html.theme-light [class*="text-[#F5EFE2]"],
+html.theme-light [class*="text-[#F7F1E3]"],
+html.theme-light [class*="text-[#BBA77C]"],
+html.theme-light [class*="text-[#897E6A]"],
+html.theme-light [class*="text-[#9B8D70]"] {
+  color: #51432C !important;
+}
+html.theme-light .leaderboard-player-name {
+  color: #51432C !important;
+  opacity: 1 !important;
+  filter: none !important;
+}
+html.theme-light .leaderboard-live-row > span:last-child {
+  color: #80520D !important;
+}
+
+
+/* Drakon Max branded top navigation and polished light activity palette. */
+.theme-dark-shell header .font-display,
+.theme-light-shell header .font-display {
+  letter-spacing: -.045em;
+}
+.theme-dark-shell header .font-display {
+  filter: drop-shadow(0 1px 5px rgba(232,181,72,.38));
+}
+html.theme-light .theme-light-shell header {
+  background: linear-gradient(105deg, rgba(255,255,255,.99), rgba(255,250,237,.98)) !important;
+  box-shadow: 0 3px 14px rgba(111,82,31,.08);
+}
+html.theme-light .theme-light-shell header .font-display {
+  filter: drop-shadow(0 1px 3px rgba(143,96,24,.2));
+}
+html.theme-light .activity-hub-view {
+  color: #302719;
+}
+html.theme-light .activity-hub-view > div:first-child {
+  background: linear-gradient(145deg, #FFFDF7 0%, #F8F0DE 52%, #FFF9EB 100%) !important;
+  border-color: rgba(173,126,43,.32) !important;
+  box-shadow: inset 0 1px 0 #fff, 0 10px 24px rgba(105,76,28,.10);
+}
+html.theme-light .activity-hub-view > div:first-child [class*="text-[#9A9182]"],
+html.theme-light .activity-hub-view > div:first-child [class*="text-[#9A907C]"],
+html.theme-light .activity-hub-view > div:first-child [class*="text-[#C7BFA9]"],
+html.theme-light .activity-hub-view > div:first-child [class*="text-[#8E8677]"],
+html.theme-light .activity-hub-view > div:first-child [class*="text-[#6E675A]"] {
+  color: #665438 !important;
+  opacity: 1 !important;
+}
+html.theme-light .activity-hub-view > div:first-child [class*="text-[#F5EFE2]"] {
+  color: #332718 !important;
+}
+html.theme-light .activity-hub-view > div:first-child [class*="text-[#F5C542]"],
+html.theme-light .activity-hub-view > div:first-child [class*="text-[#FCE39A]"] {
+  color: #80520D !important;
+}
+html.theme-light .activity-hub-view > div:nth-child(2) button {
+  background: linear-gradient(145deg, #FFFFFF, #F7F0E2) !important;
+  border-color: rgba(160,119,48,.28) !important;
+  box-shadow: 0 5px 14px rgba(105,76,28,.07);
+}
+html.theme-light .activity-hub-view > div:nth-child(2) button [class*="text-[#F5EFE2]"] {
+  color: #342A1B !important;
+}
+html.theme-light .activity-hub-view > div:nth-child(2) button [class*="text-[#8E8677]"] {
+  color: #625744 !important;
+  opacity: 1 !important;
+}
+html.theme-light .activity-hub-view > div:nth-child(2) button:hover {
+  border-color: rgba(178,128,38,.55) !important;
+  background: #FFF9EC !important;
+}
+/* Muted copy and small labels in the activity view must remain readable. */
+html.theme-light .activity-hub-view [class*="text-[#A89F8D]"],
+html.theme-light .activity-hub-view [class*="text-[#C8BEA8]"],
+html.theme-light .activity-hub-view [class*="text-[#D7CCB5]"],
+html.theme-light .activity-hub-view [class*="text-[#B8A995]"],
+html.theme-light .activity-hub-view [class*="text-[#B8A5A6]"],
+html.theme-light .activity-hub-view [class*="text-[#C5A9A8]"],
+html.theme-light .activity-hub-view [class*="text-[#9A907C]"],
+html.theme-light .activity-hub-view [class*="text-[#8E817D]"],
+html.theme-light .activity-hub-view [class*="text-[#B8B0A0]"],
+html.theme-light .activity-hub-view [class*="text-[#6E675A]"],
+html.theme-light .activity-hub-view [class*="text-[#8E8677]"],
+html.theme-light .activity-hub-view [class*="text-[#9A9182]"],
+html.theme-light .activity-hub-view [class*="text-[#C7BFA9]"] {
+  color: #554832 !important;
+  opacity: 1 !important;
+}
+html.theme-light .activity-hub-view input,
+html.theme-light .activity-hub-view textarea {
+  background: #FFFFFF !important;
+  color: #302719 !important;
+  border-color: rgba(151,111,44,.35) !important;
+}
+html.theme-light .activity-hub-view input::placeholder,
+html.theme-light .activity-hub-view textarea::placeholder {
+  color: #75664F !important;
+  opacity: 1 !important;
+}
+html.theme-light .activity-hub-view button:focus-visible,
+html.theme-light .theme-light-shell header button:focus-visible {
+  outline: 2px solid #A66A13;
+  outline-offset: 3px;
+}
+
+
+/* Final light-theme readability pass for Activity and Account screens.
+   Scoped to light mode so the approved dark theme remains unchanged. */
+html.theme-light .theme-light-shell .activity-hub-view,
+html.theme-light .theme-light-shell .account-hub-view {
+  color: #302719 !important;
+}
+html.theme-light .theme-light-shell .activity-hub-view :is(h1,h2,h3,h4,p,b,strong,small,label,li,button,span),
+html.theme-light .theme-light-shell .account-hub-view :is(h1,h2,h3,h4,p,b,strong,small,label,li,button,span) {
+  text-shadow: none;
+}
+/* Explicitly neutralize white-on-cream text used by the original dark palette. */
+html.theme-light .theme-light-shell .activity-hub-view .text-white,
+html.theme-light .theme-light-shell .account-hub-view .text-white {
+  color: #302719 !important;
+}
+html.theme-light .theme-light-shell .activity-hub-view [class*="text-[#F5EFE2]"],
+html.theme-light .theme-light-shell .activity-hub-view [class*="text-[#F7F1E3]"],
+html.theme-light .theme-light-shell .activity-hub-view [class*="text-[#FCE39A]"],
+html.theme-light .theme-light-shell .account-hub-view [class*="text-[#F5EFE2]"],
+html.theme-light .theme-light-shell .account-hub-view [class*="text-[#F7F1E3]"],
+html.theme-light .theme-light-shell .account-hub-view [class*="text-[#FCE39A]"],
+html.theme-light .theme-light-shell .account-hub-view [class*="text-[#FFD15A]"],
+html.theme-light .theme-light-shell .account-hub-view [class*="text-[#FFE08A]"] {
+  color: #70470D !important;
+}
+html.theme-light .theme-light-shell .activity-hub-view [class*="text-[#9A9182]"],
+html.theme-light .theme-light-shell .activity-hub-view [class*="text-[#C8B7A8]"],
+html.theme-light .theme-light-shell .activity-hub-view [class*="text-[#8E8677]"],
+html.theme-light .theme-light-shell .activity-hub-view [class*="text-[#C7BFA9]"],
+html.theme-light .theme-light-shell .account-hub-view [class*="text-[#A89F8D]"],
+html.theme-light .theme-light-shell .account-hub-view [class*="text-[#B8A5A6]"],
+html.theme-light .theme-light-shell .account-hub-view [class*="text-[#C5A9A8]"],
+html.theme-light .theme-light-shell .account-hub-view [class*="text-[#C8BEA8]"],
+html.theme-light .theme-light-shell .account-hub-view [class*="text-[#B8A995]"],
+html.theme-light .theme-light-shell .account-hub-view [class*="text-[#8E817D]"],
+html.theme-light .theme-light-shell .account-hub-view [class*="text-[#8E8677]"],
+html.theme-light .theme-light-shell .account-hub-view [class*="text-[#8E817D]"] {
+  color: #62513A !important;
+  opacity: 1 !important;
+}
+/* Warm, richer surfaces replace the washed-out cream panels. */
+html.theme-light .theme-light-shell .account-hub-view > section:first-child {
+  background: linear-gradient(135deg, #FFF8E8 0%, #F4E3BF 48%, #FFFDF7 100%) !important;
+  border-color: rgba(164,111,28,.38) !important;
+  box-shadow: inset 0 1px 0 #fff, 0 10px 26px rgba(112,75,20,.13) !important;
+}
+html.theme-light .theme-light-shell .account-hub-view > section:first-child .rounded-xl.bg-white\/\[\.08\] {
+  background: rgba(255,255,255,.72) !important;
+  border-color: rgba(154,111,42,.22) !important;
+}
+html.theme-light .theme-light-shell .account-hub-view > div.grid.grid-cols-2 button,
+html.theme-light .theme-light-shell .account-hub-view > section:nth-of-type(2),
+html.theme-light .theme-light-shell .account-hub-view > section:nth-of-type(3) {
+  background: linear-gradient(145deg, #FFFEFA, #F5EBD7) !important;
+  border-color: rgba(157,112,43,.30) !important;
+  box-shadow: 0 6px 18px rgba(112,75,20,.075);
+}
+html.theme-light .theme-light-shell .account-hub-view > section:nth-of-type(2) button {
+  border-bottom-color: rgba(133,96,42,.18) !important;
+}
+html.theme-light .theme-light-shell .account-hub-view > section:nth-of-type(2) button:hover,
+html.theme-light .theme-light-shell .account-hub-view > section:nth-of-type(3) button:hover {
+  background: rgba(230,184,91,.16) !important;
+}
+html.theme-light .theme-light-shell .activity-hub-view > div:first-child {
+  background: linear-gradient(135deg, #FFF8E8 0%, #F4E3BF 52%, #FFFDF7 100%) !important;
+  border-color: rgba(164,111,28,.38) !important;
+  box-shadow: inset 0 1px 0 #fff, 0 10px 26px rgba(112,75,20,.12) !important;
+}
+html.theme-light .theme-light-shell .activity-hub-view > div:nth-child(2) button,
+html.theme-light .theme-light-shell .activity-hub-view > div:nth-child(3) button {
+  box-shadow: 0 7px 18px rgba(112,75,20,.10);
+}
+html.theme-light .theme-light-shell .account-hub-view input,
+html.theme-light .theme-light-shell .account-hub-view textarea,
+html.theme-light .theme-light-shell .activity-hub-view input,
+html.theme-light .theme-light-shell .activity-hub-view textarea {
+  color: #302719 !important;
+  background: #FFFEFA !important;
+  border-color: rgba(157,112,43,.38) !important;
+}
+html.theme-light .theme-light-shell .account-hub-view input::placeholder,
+html.theme-light .theme-light-shell .account-hub-view textarea::placeholder,
+html.theme-light .theme-light-shell .activity-hub-view input::placeholder,
+html.theme-light .theme-light-shell .activity-hub-view textarea::placeholder {
+  color: #756044 !important;
+  opacity: 1 !important;
+}
