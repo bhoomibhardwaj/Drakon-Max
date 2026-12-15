@@ -153,7 +153,7 @@ export const PromotionAgencyView: React.FC<PromotionAgencyViewProps> = ({
   ];
 
   return (
-    <div className="max-w-lg mx-auto pb-8 space-y-3.5">
+    <div className="agency-page max-w-lg mx-auto pb-8 space-y-3.5">
       {/* Top Agency Title Bar */}
       <div className="relative flex items-center justify-center py-2">
         <h1 className="text-base sm:text-lg font-bold text-[#F5EFE2] tracking-wide">Agency</h1>
@@ -169,7 +169,7 @@ export const PromotionAgencyView: React.FC<PromotionAgencyViewProps> = ({
 
       {/* Golden Radial Hero Commission & Subordinates Card */}
       <div
-        className="rounded-2xl overflow-hidden border border-[#E8B548]/22 shadow-[0_12px_32px_rgba(0,0,0,0.45)]"
+        className="agency-commission-card rounded-2xl overflow-hidden border border-[#E8B548]/22 shadow-[0_12px_32px_rgba(0,0,0,0.45)]"
         style={{
           background:
             'radial-gradient(ellipse 90% 42% at 50% 0%, rgba(218, 169, 64, 0.38) 0%, rgba(74, 57, 22, 0.35) 36%, #181511 72%)',
@@ -201,10 +201,10 @@ export const PromotionAgencyView: React.FC<PromotionAgencyViewProps> = ({
         </div>
 
         {/* Direct vs Team Subordinates Box */}
-        <div className="mx-3.5 mb-4 rounded-xl overflow-hidden bg-[#1D1A16] border border-[#E8B548]/18">
+        <div className="agency-stats-panel mx-3.5 mb-4 rounded-xl overflow-hidden bg-[#1D1A16] border border-[#E8B548]/18">
           {/* Split Golden Header */}
           <div
-            className="grid grid-cols-2 text-center py-2.5 text-xs sm:text-[13px] font-extrabold text-[#2B1A04]"
+            className="agency-stats-heading grid grid-cols-2 text-center py-2.5 text-xs sm:text-[13px] font-extrabold text-[#2B1A04]"
             style={{
               background: 'linear-gradient(180deg, #FBE18D 0%, #DFA435 100%)',
             }}

@@ -178,9 +178,21 @@ const PREMIUM_GAME_ART: Record<string, string> = {
   'casino-dragon': 'aztec-vivid.webp',
 };
 
+const GAME_ICON_ART: Record<string, string> = {
+  'chicken-road-2': 'chicken-road-2.webp',
+  'chicken-vegas': 'chicken-road-vegas.webp',
+  'chicken-shoot': 'chicken-shoot.webp',
+  'chicken-zombies': 'chicken-vs-zombies.webp',
+  'drop-billionaire': 'drop-billionaire.webp',
+  'forest-arrow': 'forest-arrow.webp',
+  'goblin-tower': 'goblin-tower.webp',
+  'hamster-run': 'hamster-run.webp',
+};
+
 export const GameTileArtwork: React.FC<{ game: GameItem }> = ({ game }) => {
   const { artKey, title, subtitle, provider, accentFrom, accentTo, badgeText } = game;
   const premiumArt = PREMIUM_GAME_ART[artKey];
+  const customGameArt = GAME_ICON_ART[artKey];
   const isPremiumPoster = Boolean(premiumArt?.endsWith('-poster.webp'));
 
   const renderIllustration = () => {
@@ -527,7 +539,15 @@ export const GameTileArtwork: React.FC<{ game: GameItem }> = ({ game }) => {
 
   return (
     <div className="game-artwork-visual relative w-full h-full overflow-hidden rounded-xl select-none">
-      {premiumArt ? (
+      {customGameArt ? (
+        <img
+          src={`/assets/game-icons-3d/${customGameArt}`}
+          alt={`${title} colorful 3D game artwork`}
+          className="premium-game-art absolute inset-0 w-full h-full object-cover"
+          loading="lazy"
+          draggable={false}
+        />
+      ) : premiumArt ? (
         <img
           src={`/assets/premium-games/${premiumArt}`}
           alt={`${title} colorful 3D game artwork`}

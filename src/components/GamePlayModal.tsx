@@ -34,11 +34,11 @@ export const GamePlayModal: React.FC<GamePlayModalProps> = ({
       onClick={onClose}
     >
       <div
-        className="w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl bg-[#191610] border border-[#E8B548]/30 shadow-2xl overflow-hidden max-h-[92vh] flex flex-col"
+        className="game-modal-shell w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl bg-[#191610] border border-[#E8B548]/30 shadow-2xl overflow-hidden max-h-[92vh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top bar */}
-        <div className="flex items-center justify-between px-4 py-3.5 bg-[#221D14] border-b border-[#E8B548]/15">
+        <div className="game-modal-header flex items-center justify-between px-4 py-3.5 bg-[#221D14] border-b border-[#E8B548]/15">
           <div>
             <h2 className="font-display text-xl font-extrabold tracking-wide text-[#FCE39A] leading-none">
               {game.title}

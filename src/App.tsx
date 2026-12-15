@@ -302,9 +302,10 @@ export default function App() {
               aria-label="Download or install Drakon Max"
               title="Download / Install"
               onClick={handleInstallClick}
-              className={`w-8 h-8 rounded-full border flex items-center justify-center transition-colors cursor-pointer ${isDarkMode ? "bg-[#242017] hover:bg-[#322B1E] border-[#E8B548]/35 text-[#F7D16B]" : "bg-white hover:bg-[#FFF8E8] border-[#D8C18F] text-[#8A5B13]"}`}
+              className={`install-glass-cta h-8 px-2.5 rounded-full border flex items-center justify-center gap-1.5 cursor-pointer ${isDarkMode ? "install-glass-cta-dark" : "install-glass-cta-light"}`}
             >
-              <Download className="w-4 h-4" />
+              <Download className="w-4 h-4 shrink-0" />
+              <span className="text-[10px] sm:text-[11px] font-extrabold tracking-tight whitespace-nowrap">Add to Desktop</span>
             </button>
             <button
               type="button"

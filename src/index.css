@@ -842,3 +842,608 @@ html.theme-light .theme-light-shell .activity-hub-view textarea::placeholder {
   color: #756044 !important;
   opacity: 1 !important;
 }
+
+
+/* ==========================================================
+   DRAKON MAX — COLORFUL LIGHT GLASS THEME + INSTALL CTA
+   Dark theme styles are intentionally left untouched.
+   ========================================================== */
+.install-glass-cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  -webkit-backdrop-filter: blur(18px) saturate(175%);
+  backdrop-filter: blur(18px) saturate(175%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.72), 0 5px 16px rgba(117,91,175,.16);
+  transition: transform .28s ease, box-shadow .28s ease, filter .28s ease;
+}
+.install-glass-cta::before {
+  content: "";
+  position: absolute;
+  inset: -80% -35%;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 38%, rgba(255,255,255,.7) 49%, transparent 60%);
+  transform: translateX(-75%) rotate(8deg);
+  animation: install-glass-shine 4.8s ease-in-out infinite;
+  pointer-events: none;
+}
+.install-glass-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.86), 0 8px 22px rgba(117,91,175,.24);
+}
+.install-glass-cta:active { transform: scale(.96); }
+.install-glass-cta-dark {
+  color: #FCE39A;
+  border-color: rgba(232,181,72,.48);
+  background: linear-gradient(120deg, rgba(67,48,24,.94), rgba(39,30,22,.92), rgba(82,54,25,.92));
+}
+.install-glass-cta-light {
+  color: #6840A4;
+  border-color: rgba(157,111,221,.42);
+  background: linear-gradient(115deg, rgba(255,255,255,.94), rgba(239,226,255,.9) 42%, rgba(222,246,255,.94));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.96), 0 5px 18px rgba(131,91,190,.19), 0 0 14px rgba(128,199,237,.14);
+}
+@keyframes install-glass-shine {
+  0%, 65%, 100% { transform: translateX(-75%) rotate(8deg); opacity: 0; }
+  72% { opacity: .95; }
+  88% { transform: translateX(75%) rotate(8deg); opacity: 0; }
+}
+html.theme-light,
+html.theme-light body {
+  color-scheme: light;
+  background: #F5F0FF;
+  color: #46336B;
+}
+html.theme-light body {
+  background:
+    radial-gradient(ellipse at 7% 4%, rgba(255,174,210,.55), transparent 34%),
+    radial-gradient(ellipse at 94% 13%, rgba(153,218,255,.56), transparent 32%),
+    radial-gradient(ellipse at 82% 72%, rgba(194,174,255,.42), transparent 38%),
+    radial-gradient(ellipse at 8% 88%, rgba(255,211,169,.44), transparent 34%),
+    linear-gradient(145deg, #F9F2FF 0%, #EFF8FF 48%, #FFF2F7 100%) !important;
+  color: #46336B !important;
+}
+html.theme-light .theme-light-shell {
+  color: #49366D !important;
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(255,211,231,.52), transparent 36%),
+    radial-gradient(ellipse at 100% 28%, rgba(194,225,255,.55), transparent 38%),
+    linear-gradient(155deg, rgba(255,250,255,.97), rgba(241,247,255,.97) 52%, rgba(255,245,249,.98)) !important;
+  border-color: rgba(160,130,207,.24) !important;
+  box-shadow: 0 0 42px rgba(143,111,198,.12) !important;
+}
+html.theme-light .theme-light-shell header {
+  background: linear-gradient(105deg, rgba(255,255,255,.96), rgba(247,235,255,.94) 48%, rgba(231,246,255,.95)) !important;
+  border-color: rgba(159,125,210,.30) !important;
+  box-shadow: 0 5px 22px rgba(117,91,175,.12) !important;
+}
+html.theme-light .theme-light-shell main {
+  color: #49366D;
+}
+html.theme-light .theme-light-shell :is(h1,h2,h3,h4,h5,h6,p,label,small,li) {
+  text-shadow: none;
+}
+html.theme-light .theme-light-shell :is(p,small,label,li) {
+  color: #665481;
+}
+html.theme-light .theme-light-shell :is(input,textarea,select) {
+  color: #49366D !important;
+  background: rgba(255,255,255,.92) !important;
+  border-color: rgba(151,119,202,.38) !important;
+}
+html.theme-light .theme-light-shell :is(input,textarea,select)::placeholder {
+  color: #8875A6 !important;
+  opacity: 1 !important;
+}
+/* Replace the original dark palette surfaces with colorful translucent glass. */
+html.theme-light .theme-light-shell [class*="bg-[#12100C]"],
+html.theme-light .theme-light-shell [class*="bg-[#09080B]"],
+html.theme-light .theme-light-shell [class*="bg-[#17140F]"],
+html.theme-light .theme-light-shell [class*="bg-[#1E1A13]"],
+html.theme-light .theme-light-shell [class*="bg-[#1C1811]"],
+html.theme-light .theme-light-shell [class*="bg-[#191610]"],
+html.theme-light .theme-light-shell [class*="bg-[#242017]"],
+html.theme-light .theme-light-shell [class*="bg-[#211D15]"],
+html.theme-light .theme-light-shell [class*="bg-[#2C261B]"],
+html.theme-light .theme-light-shell [class*="bg-[#221D15]"],
+html.theme-light .theme-light-shell [class*="bg-[#231E15]"],
+html.theme-light .theme-light-shell [class*="bg-[#15120C]"],
+html.theme-light .theme-light-shell [class*="bg-[#352C34]"],
+html.theme-light .theme-light-shell [class*="bg-[#2B2316]"],
+html.theme-light .theme-light-shell [class*="bg-[#221D14]"] {
+  background: linear-gradient(135deg, rgba(255,255,255,.94), rgba(239,230,255,.88) 48%, rgba(226,244,255,.91)) !important;
+}
+html.theme-light .theme-light-shell .obsidian-card,
+html.theme-light .theme-light-shell .lottery-card-surface,
+html.theme-light .theme-light-shell .leaderboard-glass-frame,
+html.theme-light .theme-light-shell .earning-chart-stage {
+  background:
+    linear-gradient(140deg, rgba(255,255,255,.94), rgba(239,230,255,.83) 48%, rgba(224,244,255,.88)) !important;
+  border: 1px solid rgba(155,125,207,.32) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.98), 0 10px 26px rgba(120,94,174,.12), 0 0 20px rgba(150,197,239,.10) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  backdrop-filter: blur(20px) saturate(165%);
+}
+html.theme-light .theme-light-shell .lottery-game-card,
+html.theme-light .theme-light-shell .arcade-game-tile {
+  border-color: rgba(154,119,208,.42) !important;
+  background:
+    radial-gradient(ellipse at 15% 10%, rgba(255,255,255,.82), transparent 46%),
+    linear-gradient(145deg, rgba(255,221,239,.93), rgba(226,231,255,.91) 52%, rgba(211,242,255,.94)) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.96), 0 9px 24px rgba(116,91,177,.18), 0 0 18px rgba(125,194,235,.12) !important;
+}
+html.theme-light .theme-light-shell .lottery-game-card:hover,
+html.theme-light .theme-light-shell .arcade-game-tile:hover {
+  box-shadow: inset 0 1px 0 #fff, 0 15px 30px rgba(116,91,177,.24), 0 0 24px rgba(123,187,239,.22) !important;
+}
+html.theme-light .theme-light-shell .lottery-card-title,
+html.theme-light .theme-light-shell .arcade-game-tile [class*="text-white"],
+html.theme-light .theme-light-shell .premium-poster-title-overlay {
+  color: #FFFFFF !important;
+}
+html.theme-light .theme-light-shell .lottery-card-title {
+  text-shadow: 0 2px 8px rgba(57,38,91,.55) !important;
+}
+html.theme-light .theme-light-shell [class*="text-white"] {
+  color: #65478F !important;
+}
+html.theme-light .theme-light-shell [class*="text-[#F5EFE2]"],
+html.theme-light .theme-light-shell [class*="text-[#F7F1E3]"],
+html.theme-light .theme-light-shell [class*="text-[#FCE39A]"],
+html.theme-light .theme-light-shell [class*="text-[#FFE08A]"],
+html.theme-light .theme-light-shell [class*="text-[#F4EBD8]"] {
+  color: #624487 !important;
+}
+html.theme-light .theme-light-shell [class*="text-[#A89F8D]"],
+html.theme-light .theme-light-shell [class*="text-[#C8BEA8]"],
+html.theme-light .theme-light-shell [class*="text-[#D7CCB5]"],
+html.theme-light .theme-light-shell [class*="text-[#B8A995]"],
+html.theme-light .theme-light-shell [class*="text-[#9A907C]"],
+html.theme-light .theme-light-shell [class*="text-[#8E817D]"],
+html.theme-light .theme-light-shell [class*="text-[#8E8677]"],
+html.theme-light .theme-light-shell [class*="text-[#C7BFA9]"] {
+  color: #725D91 !important;
+  opacity: 1 !important;
+}
+html.theme-light .theme-light-shell [class*="text-[#E8B548]"],
+html.theme-light .theme-light-shell [class*="text-[#F7D16B]"],
+html.theme-light .theme-light-shell [class*="text-[#FFD15A]"] {
+  color: #8A56B8 !important;
+}
+html.theme-light .theme-light-shell [class*="border-[#E8B548]"],
+html.theme-light .theme-light-shell [class*="border-white/5"],
+html.theme-light .theme-light-shell [class*="border-white/10"] {
+  border-color: rgba(150,116,204,.34) !important;
+}
+html.theme-light .theme-light-shell .activity-hub-view,
+html.theme-light .theme-light-shell .account-hub-view {
+  color: #49366D !important;
+}
+html.theme-light .theme-light-shell .activity-hub-view > div:first-child,
+html.theme-light .theme-light-shell .account-hub-view > section:first-child {
+  background: linear-gradient(135deg, rgba(255,222,239,.96), rgba(229,225,255,.94) 52%, rgba(215,241,255,.96)) !important;
+  border-color: rgba(151,112,204,.38) !important;
+  box-shadow: inset 0 1px 0 #fff, 0 12px 28px rgba(123,91,177,.15) !important;
+}
+html.theme-light .theme-light-shell .activity-hub-view button,
+html.theme-light .theme-light-shell .account-hub-view button {
+  border-color: rgba(148,112,197,.28);
+}
+html.theme-light .theme-light-shell .activity-hub-view > div:nth-child(2) button,
+html.theme-light .theme-light-shell .activity-hub-view > div:nth-child(3) button,
+html.theme-light .theme-light-shell .account-hub-view > div.grid.grid-cols-2 button,
+html.theme-light .theme-light-shell .account-hub-view > section:nth-of-type(2),
+html.theme-light .theme-light-shell .account-hub-view > section:nth-of-type(3) {
+  background: linear-gradient(140deg, rgba(255,255,255,.96), rgba(239,230,255,.88) 54%, rgba(225,244,255,.90)) !important;
+  border-color: rgba(150,116,204,.34) !important;
+  box-shadow: 0 7px 20px rgba(117,91,175,.12) !important;
+}
+html.theme-light .theme-light-shell .activity-hub-view :is(h1,h2,h3,h4,p,b,strong,small,label,li,button,span),
+html.theme-light .theme-light-shell .account-hub-view :is(h1,h2,h3,h4,p,b,strong,small,label,li,button,span) {
+  opacity: 1;
+}
+html.theme-light .theme-light-shell .activity-hub-view [class*="text-[#F5EFE2]"],
+html.theme-light .theme-light-shell .account-hub-view [class*="text-[#F5EFE2]"],
+html.theme-light .theme-light-shell .activity-hub-view [class*="text-[#F7F1E3]"],
+html.theme-light .theme-light-shell .account-hub-view [class*="text-[#F7F1E3]"] {
+  color: #563978 !important;
+}
+html.theme-light .theme-light-shell .activity-hub-view [class*="text-[#A89F8D]"],
+html.theme-light .theme-light-shell .activity-hub-view [class*="text-[#C8BEA8]"],
+html.theme-light .theme-light-shell .account-hub-view [class*="text-[#A89F8D]"],
+html.theme-light .theme-light-shell .account-hub-view [class*="text-[#C8BEA8]"] {
+  color: #715B90 !important;
+}
+html.theme-light .theme-light-shell .gold-gradient-btn {
+  background: linear-gradient(110deg, #FFD5E9, #DCCEFF 48%, #BFEAFF) !important;
+  color: #563578 !important;
+  border: 1px solid rgba(143,105,196,.38);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 7px 18px rgba(119,91,174,.18) !important;
+}
+html.theme-light .theme-light-shell .theme-light-shell header button {
+  box-shadow: 0 4px 13px rgba(123,94,175,.12);
+}
+html.theme-light .theme-light-shell button:focus-visible {
+  outline: 2px solid #9B67D0;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .install-glass-cta::before { animation: none; }
+}
+
+
+/* FINAL LIGHT THEME OVERRIDE — vivid pastel glass; absolutely no dark/black surfaces. */
+html.theme-light,
+html.theme-light body,
+html.theme-light #root {
+  color-scheme: light !important;
+  color: #49346F !important;
+  background: linear-gradient(135deg,#FFF0F8 0%,#F1E9FF 38%,#E4F7FF 72%,#FFF3E8 100%) !important;
+}
+html.theme-light body {
+  background:
+    radial-gradient(ellipse at 8% 12%, rgba(255,143,194,.34), transparent 32%),
+    radial-gradient(ellipse at 92% 18%, rgba(133,177,255,.32), transparent 34%),
+    radial-gradient(ellipse at 52% 90%, rgba(190,157,255,.26), transparent 38%),
+    linear-gradient(135deg,#FFF0F8 0%,#F1E9FF 45%,#E6F8FF 100%) !important;
+}
+html.theme-light .theme-light-shell {
+  background: transparent !important;
+  color: #49346F !important;
+}
+/* Agency hero: replace the inline near-black radial gradient from the supplied screenshot. */
+html.theme-light .agency-commission-card {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.98) 0%, rgba(255,226,242,.96) 34%, transparent 67%),
+    linear-gradient(135deg,#FCE7F3 0%,#EDE5FF 48%,#DFF5FF 100%) !important;
+  border: 1px solid rgba(165,119,214,.42) !important;
+  box-shadow: 0 16px 38px rgba(133,100,185,.20), inset 0 1px 0 rgba(255,255,255,.98) !important;
+}
+html.theme-light .agency-stats-panel {
+  background: linear-gradient(135deg,rgba(255,255,255,.94),rgba(239,232,255,.94),rgba(225,246,255,.94)) !important;
+  border: 1px solid rgba(151,119,205,.34) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.98), 0 8px 22px rgba(125,103,174,.10) !important;
+}
+html.theme-light .agency-commission-card [class*="text-[#FFF6DC]"],
+html.theme-light .agency-commission-card [class*="text-[#F5EFE2]"] {
+  color: #49346F !important;
+}
+html.theme-light .agency-commission-card [class*="text-[#C7BFA9]"],
+html.theme-light .agency-commission-card [class*="text-[#9A9182]"] {
+  color: #786493 !important;
+}
+html.theme-light .agency-commission-card .font-mono {
+  color: #593D86 !important;
+}
+html.theme-light .agency-stats-panel [class*="text-[#F5EFE2]"] {
+  color: #523A79 !important;
+}
+html.theme-light .agency-stats-panel [class*="text-[#9A9182]"] {
+  color: #76618F !important;
+}
+html.theme-light .agency-commission-card .agency-stats-heading {
+  background: linear-gradient(100deg,#FFD5E9 0%,#DCCEFF 50%,#BFEAFF 100%) !important;
+  color: #513775 !important;
+}
+html.theme-light .agency-commission-card .agency-stats-heading span {
+  color: #513775 !important;
+}
+/* Remove dark fills from all common utility-class surfaces in light mode. */
+html.theme-light [class*="bg-[#1D1A16]"],
+html.theme-light [class*="bg-[#1E1B16]"],
+html.theme-light [class*="bg-[#1E1B15]"],
+html.theme-light [class*="bg-[#221D15]"],
+html.theme-light [class*="bg-[#231E15]"],
+html.theme-light [class*="bg-[#1A1711]"],
+html.theme-light [class*="bg-[#15120C]"],
+html.theme-light [class*="bg-[#13100B]"],
+html.theme-light [class*="bg-[#262118]"],
+html.theme-light [class*="bg-[#292318]"],
+html.theme-light [class*="bg-[#2C2518]"],
+html.theme-light [class*="bg-[#2A2214]"],
+html.theme-light [class*="bg-[#2C261B]"],
+html.theme-light [class*="bg-black"] {
+  background: linear-gradient(135deg,rgba(255,255,255,.96),rgba(237,230,255,.94),rgba(226,246,255,.94)) !important;
+  color: #523A79 !important;
+  border-color: rgba(151,119,205,.32) !important;
+}
+html.theme-light [class*="text-[#F5EFE2]"],
+html.theme-light [class*="text-[#F4EEE1]"],
+html.theme-light [class*="text-[#E6DCC6]"],
+html.theme-light [class*="text-[#D7CCB5]"],
+html.theme-light [class*="text-[#C8BEA8]"],
+html.theme-light [class*="text-[#A89F8D]"],
+html.theme-light [class*="text-[#9A9182]"],
+html.theme-light [class*="text-[#8E8677]"],
+html.theme-light [class*="text-[#7D7567]"] {
+  color: #70578F !important;
+}
+/* Bottom navigation and fixed trays must also stay pastel, never charcoal. */
+html.theme-light nav,
+html.theme-light [class*="fixed"][class*="bottom-"],
+html.theme-light [class*="bottom-0"] {
+  background-color: rgba(255,244,252,.94) !important;
+  background-image: linear-gradient(110deg,rgba(255,225,241,.96),rgba(235,225,255,.96) 52%,rgba(221,245,255,.96)) !important;
+  border-color: rgba(151,119,205,.30) !important;
+  box-shadow: 0 -8px 28px rgba(122,95,171,.12) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(160%) !important;
+  backdrop-filter: blur(22px) saturate(160%) !important;
+}
+html.theme-light .gold-gradient-btn {
+  background: linear-gradient(105deg,#FFB9D8 0%,#D5BFFF 52%,#AEE7FF 100%) !important;
+  color: #49346F !important;
+  border: 1px solid rgba(143,105,196,.38) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.98),0 9px 22px rgba(139,103,191,.20) !important;
+}
+html.theme-light button,
+html.theme-light a,
+html.theme-light p,
+html.theme-light span,
+html.theme-light h1,
+html.theme-light h2,
+html.theme-light h3,
+html.theme-light label {
+  text-shadow: none;
+}
+html.theme-light :is(button,a,[role="button"]):focus-visible {
+  outline: 3px solid #A879E8 !important;
+  outline-offset: 3px;
+}
+
+
+/* ==========================================================
+   DRAGON MAX — LIGHT MODE COLOR SYSTEM (full app + all games)
+   Dark theme rules remain untouched. Light mode uses no black
+   surfaces or black typography; all text is high-contrast plum.
+   ========================================================== */
+html.theme-light {
+  color-scheme: light !important;
+  background: #F7EEFF !important;
+  --lm-ink: #503477;
+  --lm-ink-strong: #432568;
+  --lm-muted: #765D91;
+  --lm-line: rgba(137, 101, 184, .28);
+  --lm-glass: rgba(255, 255, 255, .78);
+}
+html.theme-light,
+html.theme-light body,
+html.theme-light #root {
+  color: var(--lm-ink) !important;
+  background:
+    radial-gradient(ellipse at 4% 8%, rgba(255,174,213,.38), transparent 34%),
+    radial-gradient(ellipse at 96% 16%, rgba(150,204,255,.34), transparent 36%),
+    radial-gradient(ellipse at 52% 100%, rgba(214,184,255,.34), transparent 42%),
+    linear-gradient(135deg,#FFF0F8 0%,#F2E9FF 48%,#E6F7FF 100%) !important;
+}
+html.theme-light .theme-light-shell {
+  color: var(--lm-ink) !important;
+  background: transparent !important;
+  border-color: rgba(145,112,190,.18) !important;
+  box-shadow: 0 0 36px rgba(140,105,190,.12) !important;
+}
+html.theme-light header {
+  color: var(--lm-ink) !important;
+  background: rgba(255,248,253,.88) !important;
+  border-color: var(--lm-line) !important;
+  backdrop-filter: blur(22px) saturate(160%) !important;
+}
+html.theme-light :is(h1,h2,h3,h4,h5,h6,p,span,label,strong,b,small,li,a,button) {
+  text-shadow: none !important;
+}
+html.theme-light :is(h1,h2,h3,h4,h5,h6) { color: var(--lm-ink-strong) !important; }
+html.theme-light :is(p,small,label) { color: var(--lm-muted); }
+
+/* Replace hard-coded charcoal/black Tailwind surfaces throughout the UI,
+   including activity, promotion, account, lobby and every game modal. */
+html.theme-light [class*="bg-black"],
+html.theme-light [class*="bg-[#0"],
+html.theme-light [class*="bg-[#1"],
+html.theme-light [class*="bg-[#2"],
+html.theme-light [class*="bg-[#3"] {
+  background-color: rgba(255,255,255,.78) !important;
+  background-image: linear-gradient(135deg,rgba(255,255,255,.96),rgba(255,226,242,.91) 42%,rgba(225,239,255,.94)) !important;
+  color: var(--lm-ink) !important;
+  border-color: var(--lm-line) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.98), 0 10px 26px rgba(125,91,171,.13) !important;
+}
+/* Remove dark overlay layers and dark gradient tails. */
+html.theme-light [class*="from-[#0"],
+html.theme-light [class*="from-[#1"],
+html.theme-light [class*="from-[#2"],
+html.theme-light [class*="to-[#0"],
+html.theme-light [class*="to-[#1"],
+html.theme-light [class*="to-[#2"],
+html.theme-light [class*="via-[#0"],
+html.theme-light [class*="via-[#1"],
+html.theme-light [class*="via-[#2"] {
+  --tw-gradient-from: #FFF0F8 var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: rgba(255,240,248,0) var(--tw-gradient-to-position) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), #E9E1FF, var(--tw-gradient-to) !important;
+}
+/* Legibility: replace muted beige/grey text and dark text tokens with rich plum. */
+html.theme-light [class*="text-[#A"],
+html.theme-light [class*="text-[#9"],
+html.theme-light [class*="text-[#8"],
+html.theme-light [class*="text-[#7"],
+html.theme-light [class*="text-[#6"],
+html.theme-light [class*="text-[#5"],
+html.theme-light [class*="text-[#4"],
+html.theme-light [class*="text-[#3"],
+html.theme-light [class*="text-[#2"],
+html.theme-light [class*="text-[#1"],
+html.theme-light [class*="text-[#0"],
+html.theme-light [class*="text-white"],
+html.theme-light [class*="text-gray-"] {
+  color: #634681 !important;
+}
+/* Preserve vivid semantic game colors (green/red/violet/blue/orange) but make
+   their labels readable on the colorful surfaces. */
+html.theme-light .gold-gradient-btn,
+html.theme-light .install-glass-cta-light {
+  background: linear-gradient(110deg,#FFC8E1 0%,#DCCAFF 52%,#BDEBFF 100%) !important;
+  color: #4A2D70 !important;
+  border: 1px solid rgba(137,101,184,.36) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.98),0 8px 20px rgba(135,98,184,.18) !important;
+}
+html.theme-light .obsidian-card,
+html.theme-light .lottery-card-surface,
+html.theme-light .arcade-game-tile,
+html.theme-light .lottery-game-card,
+html.theme-light .earning-chart-stage {
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(255,255,255,.98),transparent 52%),
+    linear-gradient(135deg,rgba(255,231,244,.96),rgba(235,226,255,.94) 52%,rgba(222,244,255,.96)) !important;
+  color: var(--lm-ink) !important;
+  border: 1px solid rgba(143,107,190,.34) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.98),0 12px 26px rgba(126,91,174,.16) !important;
+  backdrop-filter: blur(18px) saturate(155%) !important;
+}
+/* Agency commission card and reward caption bars. */
+html.theme-light .agency-commission-card,
+html.theme-light .agency-stats-panel {
+  background: linear-gradient(135deg,#FFE5F1,#EAE0FF 54%,#DDF4FF) !important;
+  color: #4D3273 !important;
+  border-color: rgba(143,107,190,.38) !important;
+}
+html.theme-light .agency-stats-heading {
+  background: linear-gradient(100deg,#FFBBD9,#D6C1FF 52%,#AEE6FF) !important;
+  color: #4B2D70 !important;
+}
+/* Game modal headers, result panels, mines tiles, betting controls. */
+html.theme-light [class*="rounded"][class*="border"][class*="bg-[#"] {
+  color: var(--lm-ink) !important;
+}
+html.theme-light .game-artwork-visual {
+  background: linear-gradient(145deg,#FFE2F1,#E3D8FF 52%,#D5F1FF) !important;
+}
+html.theme-light .lottery-card-title {
+  color: #543477 !important;
+  text-shadow: 0 2px 8px rgba(112,76,157,.18) !important;
+}
+html.theme-light .lottery-artwork-wrap,
+html.theme-light .game-artwork-visual > svg {
+  filter: saturate(1.3) contrast(1.04) drop-shadow(0 7px 9px rgba(115,75,159,.22)) !important;
+}
+/* All nav trays and floating docks use pastel translucent glass. */
+html.theme-light nav,
+html.theme-light [class*="fixed"][class*="bottom-"],
+html.theme-light [class*="bottom-0"],
+html.theme-light .floating-dock {
+  background: linear-gradient(110deg,rgba(255,225,241,.96),rgba(235,224,255,.96) 52%,rgba(218,244,255,.97)) !important;
+  color: #503477 !important;
+  border-color: rgba(143,107,190,.32) !important;
+  box-shadow: 0 -8px 28px rgba(120,87,166,.14) !important;
+  backdrop-filter: blur(22px) saturate(165%) !important;
+}
+/* Keep game result colors vivid while ensuring no dark tile faces. */
+html.theme-light .game-tile,
+html.theme-light [class*="mine"],
+html.theme-light [class*="cell"] {
+  border-color: rgba(139,104,185,.30);
+}
+html.theme-light :is(input,textarea,select) {
+  color: #4B3270 !important;
+  background: rgba(255,255,255,.88) !important;
+  border-color: rgba(143,107,190,.38) !important;
+}
+html.theme-light :is(input,textarea,select)::placeholder { color: #8B73A6 !important; opacity: 1; }
+html.theme-light :is(button,a,[role="button"]):focus-visible {
+  outline: 3px solid #A77AE0 !important;
+  outline-offset: 3px;
+}
+
+/* Sober premium motion: no aggressive spins/bounces/glitching on game logos.
+   Keep only a gentle 7-second float and occasional glass reflection. */
+@keyframes calm-logo-float {
+  0%,100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-2px) scale(1.012); }
+}
+@keyframes calm-glass-sweep {
+  0%,72%,100% { transform: translateX(-120%); opacity: 0; }
+  78% { opacity: .45; }
+  92% { transform: translateX(120%); opacity: 0; }
+}
+.lottery-artwork-wrap {
+  animation: calm-logo-float 7s ease-in-out infinite !important;
+}
+.lottery-game-card .lottery-card-glint,
+.game-artwork-visual::before {
+  animation: calm-glass-sweep 9s ease-in-out infinite !important;
+}
+.lottery-game-card:hover .lottery-artwork-wrap {
+  animation-play-state: paused !important;
+  transform: translateY(-2px) scale(1.035) !important;
+}
+.arcade-game-tile:hover {
+  transform: translateY(-2px) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lottery-artwork-wrap,.lottery-card-glint,.game-artwork-visual::before { animation:none !important; }
+}
+
+/* Light-mode SVG artwork: soften near-black outlines into rich violet. */
+html.theme-light svg [fill="#0F172A"],
+html.theme-light svg [fill="#1F2937"],
+html.theme-light svg [fill="#1E293B"],
+html.theme-light svg [fill="#18181B"],
+html.theme-light svg [fill="#1D1912"],
+html.theme-light svg [fill="#1E1B18"],
+html.theme-light svg [fill="#0B256B"],
+html.theme-light svg [fill="#1E1B4B"],
+html.theme-light svg [fill="#1E3A8A"],
+html.theme-light svg [fill="#291A0D"],
+html.theme-light svg [fill="#261503"],
+html.theme-light svg [fill="#2B1702"] {
+  fill: #68458E !important;
+}
+html.theme-light svg [stroke="#0F172A"],
+html.theme-light svg [stroke="#1F2937"],
+html.theme-light svg [stroke="#1E293B"],
+html.theme-light svg [stroke="#18181B"],
+html.theme-light svg [stroke="#1D1912"],
+html.theme-light svg [stroke="#1E1B18"],
+html.theme-light svg [stroke="#0B256B"],
+html.theme-light svg [stroke="#1E1B4B"],
+html.theme-light svg [stroke="#1E3A8A"],
+html.theme-light svg [stroke="#291A0D"],
+html.theme-light svg [stroke="#261503"],
+html.theme-light svg [stroke="#2B1702"] {
+  stroke: #68458E !important;
+}
+
+
+/* Focused final tweak: improve only the four featured lottery-card labels in Light Mode.
+   Card layout, colors, artwork, animation, spacing and all other UI remain unchanged. */
+html.theme-light .lottery-game-card .lottery-card-title > div:first-child {
+  color: #553078 !important;
+  -webkit-text-fill-color: #553078 !important;
+  text-shadow: 0 1px 0 rgba(255,255,255,.85), 0 2px 5px rgba(104,68,145,.16) !important;
+  filter: none !important;
+  opacity: 1 !important;
+}
+html.theme-light .lottery-game-card .lottery-card-title > div:nth-child(2) {
+  color: #79569A !important;
+  -webkit-text-fill-color: #79569A !important;
+  font-weight: 700 !important;
+  text-shadow: none !important;
+  filter: none !important;
+  opacity: 1 !important;
+}
+
+
+/* New name-matched 3D mini-game logos only — gentle, premium motion. */
+@keyframes custom-game-logo-breathe {
+  0%,100% { transform: scale(1); filter: saturate(1.08) drop-shadow(0 5px 8px rgba(91,53,145,.12)); }
+  50% { transform: scale(1.025); filter: saturate(1.2) drop-shadow(0 8px 12px rgba(91,53,145,.20)); }
+}
+.arcade-game-tile .custom-game-logo-art {
+  animation: custom-game-logo-breathe 6.5s ease-in-out infinite;
+  transform-origin: center;
+}
+.arcade-game-tile:hover .custom-game-logo-art {
+  animation-play-state: paused;
+  transform: scale(1.055);
+}
+@media (prefers-reduced-motion: reduce) {
+  .arcade-game-tile .custom-game-logo-art { animation: none !important; }
+}
