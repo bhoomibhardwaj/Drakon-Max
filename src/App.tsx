@@ -293,7 +293,7 @@ export default function App() {
       <header className={`sticky top-0 z-40 h-14 backdrop-blur-md border-b ${isDarkMode ? "bg-[#17140F]/95 border-[#E8B548]/15" : "bg-white/95 border-[#D9CBAE]"}`}>
         <div className="max-w-5xl mx-auto h-full px-3 sm:px-4 flex items-center justify-between gap-2">
           <div className="min-w-0 flex items-center" aria-label="Drakon Max home">
-            <DrakonMaxLogo compact />
+            <DrakonMaxLogo compact variant="header" />
           </div>
           {/* Download, theme and wallet stay inside the top navigation. */}
           <div className="flex items-center gap-2 shrink-0">

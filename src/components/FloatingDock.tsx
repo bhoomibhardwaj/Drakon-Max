@@ -38,7 +38,7 @@ export const FloatingDock: React.FC<FloatingDockProps> = ({
       onClick: onTelegram,
     },
     {
-      label: 'DRAGON',
+      label: 'DRAKON',
       bg: 'from-fuchsia-500 to-purple-700',
       icon: <Flame className="w-4 h-4 text-white" />,
       onClick: onDragon,

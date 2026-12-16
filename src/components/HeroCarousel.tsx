@@ -69,7 +69,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({ onAction }) => {
           {/* Left Copy */}
           <div className="max-w-[62%] sm:max-w-[58%]">
             <div className="mb-1.5 scale-90 origin-left">
-              <DrakonMaxLogo compact />
+              <DrakonMaxLogo compact variant="banner" />
             </div>
             <div className="font-display italic font-extrabold text-xl sm:text-3xl tracking-tight leading-none text-[#FFE69A] drop-shadow-[0_2px_6px_rgba(0,0,0,0.75)]">
               {slide.eyebrow}

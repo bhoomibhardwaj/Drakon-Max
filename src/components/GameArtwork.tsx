@@ -1,38 +1,104 @@
 import React from 'react';
 import { GameItem } from '../types/game';
 
-export const DrakonMaxLogo: React.FC<{ compact?: boolean }> = ({ compact }) => (
-  <div className="flex items-center gap-1.5 shrink-0 select-none">
-    <svg width={compact ? 26 : 30} height={compact ? 26 : 30} viewBox="0 0 36 36" fill="none" aria-hidden="true">
-      <defs>
-        <linearGradient id="bcGold" x1="4" y1="3" x2="32" y2="33" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#FFF099" />
-          <stop offset="50%" stopColor="#E9B23C" />
-          <stop offset="100%" stopColor="#B87314" />
-        </linearGradient>
-        <linearGradient id="brandGold" x1="8" y1="6" x2="28" y2="30" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#86EFAC" />
-          <stop offset="100%" stopColor="#16A34A" />
-        </linearGradient>
-      </defs>
-      <path d="M5 10L18 3L31 10V26L18 33L5 26V10Z" fill="#1D1912" stroke="url(#bcGold)" strokeWidth="2.2" />
-      <path d="M10 25C15 22 13 18 17 15C17 18 21 17 23 12C28 18 24 26 18 28C14 29 11 27 10 25Z" fill="url(#bcGold)" />
-      <path d="M17 24C19 21 20 19 20 17C23 21 21 25 17 26Z" fill="#1E160A" />
-      <path d="M24 8L29 12L25 14L24 8Z" fill="url(#brandGold)" />
-    </svg>
-    <span
-      className="font-display italic font-extrabold tracking-tight text-xl leading-none"
-      style={{
-        background: 'linear-gradient(180deg, #D9F99D 0%, #65D454 55%, #22A03D 100%)',
-        WebkitBackgroundClip: 'text',
-        WebkitTextFillColor: 'transparent',
-        filter: 'drop-shadow(0 1px 4px rgba(232, 181, 72, 0.32))',
-      }}
-    >
-      DRAKON MAX
-    </span>
-  </div>
-);
+export const DrakonMaxLogo: React.FC<{ compact?: boolean; variant?: 'default' | 'header' | 'banner' }> = ({
+  compact,
+  variant = 'default',
+}) => {
+  const uid = React.useId().replace(/:/g, '');
+
+  if (variant === 'header' || variant === 'banner') {
+    const isBanner = variant === 'banner';
+    return (
+      <div className={`${isBanner ? 'drakon-banner-brand' : 'drakon-header-brand'} flex items-center gap-2 shrink-0 select-none`}>
+        <span className={`${isBanner ? 'drakon-banner-emblem' : 'drakon-header-emblem'} relative flex items-center justify-center shrink-0`}>
+          <svg width={compact ? 30 : 34} height={compact ? 30 : 34} viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id={`drkHexRim-${uid}`} x1="4" y1="3" x2="36" y2="37" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#FFF4B8" />
+                <stop offset="45%" stopColor="#F5B82E" />
+                <stop offset="100%" stopColor="#D97706" />
+              </linearGradient>
+              <linearGradient id={`drkShieldBg-${uid}`} x1="6" y1="4" x2="34" y2="36" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#4C1D95" />
+                <stop offset="55%" stopColor="#7C2D92" />
+                <stop offset="100%" stopColor="#1E1038" />
+              </linearGradient>
+              <linearGradient id={`drkFlame-${uid}`} x1="11" y1="9" x2="29" y2="32" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#FFFBEB" />
+                <stop offset="35%" stopColor="#FDE047" />
+                <stop offset="72%" stopColor="#F59E0B" />
+                <stop offset="100%" stopColor="#EA580C" />
+              </linearGradient>
+              <linearGradient id={`drkGem-${uid}`} x1="23" y1="8" x2="32" y2="17" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#A5F3FC" />
+                <stop offset="55%" stopColor="#38BDF8" />
+                <stop offset="100%" stopColor="#EC4899" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M6 11L20 3.5L34 11V29L20 36.5L6 29V11Z"
+              fill={`url(#drkShieldBg-${uid})`}
+              stroke={`url(#drkHexRim-${uid})`}
+              strokeWidth="2.4"
+            />
+            <path
+              d="M9.5 13L20 7.2L30.5 13V27L20 32.8L9.5 27V13Z"
+              stroke="rgba(255,255,255,0.22)"
+              strokeWidth="1"
+            />
+            <path
+              d="M11 27.5C16.5 24 14.5 19.5 19 16C19 19.2 23.2 18 25.5 12.8C31 19 26.8 28.2 20 30.5C15.5 31.6 12.4 29.6 11 27.5Z"
+              fill={`url(#drkFlame-${uid})`}
+            />
+            <path
+              d="M18.2 26.2C20.4 23 21.6 20.6 21.8 18.4C24.8 22.6 22.8 26.8 18.2 28.2Z"
+              fill="#581C87"
+            />
+            <path d="M25.5 8.5L31.5 12.5L26.8 15.2L25.5 8.5Z" fill={`url(#drkGem-${uid})`} />
+          </svg>
+        </span>
+        <span className="drakon-header-wordmark flex items-baseline gap-1 font-display italic font-extrabold tracking-tight leading-none">
+          <span className={`${isBanner ? 'drakon-banner-word-main' : 'drakon-word-main'} text-[18px] sm:text-[20px]`}>DRAKON</span>
+          <span className={`${isBanner ? 'drakon-banner-word-max' : 'drakon-word-max'} text-[13px] sm:text-[14px]`}>MAX</span>
+        </span>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex items-center gap-1.5 shrink-0 select-none">
+      <svg width={compact ? 26 : 30} height={compact ? 26 : 30} viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="bcGold" x1="4" y1="3" x2="32" y2="33" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#FFF099" />
+            <stop offset="50%" stopColor="#E9B23C" />
+            <stop offset="100%" stopColor="#B87314" />
+          </linearGradient>
+          <linearGradient id="brandGold" x1="8" y1="6" x2="28" y2="30" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#86EFAC" />
+            <stop offset="100%" stopColor="#16A34A" />
+          </linearGradient>
+        </defs>
+        <path d="M5 10L18 3L31 10V26L18 33L5 26V10Z" fill="#1D1912" stroke="url(#bcGold)" strokeWidth="2.2" />
+        <path d="M10 25C15 22 13 18 17 15C17 18 21 17 23 12C28 18 24 26 18 28C14 29 11 27 10 25Z" fill="url(#bcGold)" />
+        <path d="M17 24C19 21 20 19 20 17C23 21 21 25 17 26Z" fill="#1E160A" />
+        <path d="M24 8L29 12L25 14L24 8Z" fill="url(#brandGold)" />
+      </svg>
+      <span
+        className="font-display italic font-extrabold tracking-tight text-xl leading-none"
+        style={{
+          background: 'linear-gradient(180deg, #D9F99D 0%, #65D454 55%, #22A03D 100%)',
+          WebkitBackgroundClip: 'text',
+          WebkitTextFillColor: 'transparent',
+          filter: 'drop-shadow(0 1px 4px rgba(232, 181, 72, 0.32))',
+        }}
+      >
+        DRAKON MAX
+      </span>
+    </div>
+  );
+};
 
 export const LotteryArtwork: React.FC<{ artKey: string }> = ({ artKey }) => {
   switch (artKey) {
@@ -189,8 +255,18 @@ const GAME_ICON_ART: Record<string, string> = {
   'hamster-run': 'hamster-run.webp',
 };
 
+const GENERATED_3D_ART: Record<string, string> = {
+  ballonix: '/src/assets/images/ballonix_3d_art_1797416475421.jpg',
+  'coin-flip': '/src/assets/images/coin_flip_3d_art_1797416475462.jpg',
+  'chicken-coin': '/src/assets/images/chicken_coin_3d_art_1797416475951.jpg',
+  'chicken-royal': '/src/assets/images/chicken_royal_3d_art_1797416476305.jpg',
+  cryptos: '/src/assets/images/cryptos_3d_art_1797416476931.jpg',
+  'sports-cricket': '/src/assets/images/cricket_pro_3d_art_1797416478342.jpg',
+};
+
 export const GameTileArtwork: React.FC<{ game: GameItem }> = ({ game }) => {
   const { artKey, title, subtitle, provider, accentFrom, accentTo, badgeText } = game;
+  const generated3dArt = GENERATED_3D_ART[artKey];
   const premiumArt = PREMIUM_GAME_ART[artKey];
   const customGameArt = GAME_ICON_ART[artKey];
   const isPremiumPoster = Boolean(premiumArt?.endsWith('-poster.webp'));
@@ -254,27 +330,53 @@ export const GameTileArtwork: React.FC<{ game: GameItem }> = ({ game }) => {
         return (
           <svg viewBox="0 0 160 180" className="w-full h-full" aria-hidden="true">
             <defs>
-              <linearGradient id="aviaBg" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor={artKey === 'avia-fly' ? '#38BDF8' : '#1E3A8A'} />
-                <stop offset="65%" stopColor={artKey === 'avia-fly' ? '#0284C7' : '#1E1B4B'} />
-                <stop offset="100%" stopColor={artKey === 'avia-fly' ? '#F97316' : '#0F172A'} />
+              <linearGradient id="aviaBg" x1="0" y1="0" x2="0.4" y2="1">
+                <stop offset="0%" stopColor="#0EA5E9" />
+                <stop offset="48%" stopColor="#6366F1" />
+                <stop offset="82%" stopColor="#EC4899" />
+                <stop offset="100%" stopColor="#F97316" />
+              </linearGradient>
+              <radialGradient id="aviaSun" cx="72%" cy="28%" r="46%">
+                <stop offset="0%" stopColor="#FEF08A" stopOpacity="0.95" />
+                <stop offset="45%" stopColor="#FBBF24" stopOpacity="0.45" />
+                <stop offset="100%" stopColor="#F97316" stopOpacity="0" />
+              </radialGradient>
+              <linearGradient id="aviaBody" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#FF8FA3" />
+                <stop offset="45%" stopColor="#E11D48" />
+                <stop offset="100%" stopColor="#881337" />
+              </linearGradient>
+              <linearGradient id="aviaWing" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stopColor="#FEF08A" />
+                <stop offset="50%" stopColor="#F59E0B" />
+                <stop offset="100%" stopColor="#B45309" />
               </linearGradient>
             </defs>
             <rect width="160" height="180" fill="url(#aviaBg)" />
-            {/* Clouds */}
-            <ellipse cx="32" cy="108" rx="34" ry="14" fill="#FFFFFF" opacity="0.2" />
-            <ellipse cx="132" cy="96" rx="38" ry="15" fill="#FFFFFF" opacity="0.2" />
-            {/* Flight path arc */}
-            <path d="M12 124Q74 102 126 44" stroke="#FDE047" strokeWidth="3.5" strokeDasharray="6 4" fill="none" />
-            {/* Red Biplane */}
-            <g transform="translate(80, 68) rotate(-22)">
-              <rect x="-42" y="-18" width="84" height="11" rx="5" fill="#EF4444" stroke="#7F1D1D" strokeWidth="2" />
-              <ellipse cx="0" cy="4" rx="34" ry="11" fill="#DC2626" stroke="#FCA5A5" strokeWidth="1.5" />
-              <rect x="-34" y="9" width="68" height="8" rx="4" fill="#B91C1C" />
-              <circle cx="34" cy="4" r="7" fill="#FACC15" />
-              <rect x="38" y="-12" width="4" height="32" rx="2" fill="#E2E8F0" opacity="0.85" />
-              <circle cx="-4" cy="-4" r="6" fill="#38BDF8" />
+            <rect width="160" height="180" fill="url(#aviaSun)" />
+            {/* Volumetric sunlit clouds */}
+            <ellipse cx="26" cy="116" rx="44" ry="18" fill="#FFFBEB" opacity="0.32" />
+            <ellipse cx="132" cy="108" rx="46" ry="20" fill="#FFE4E6" opacity="0.28" />
+            <ellipse cx="86" cy="136" rx="58" ry="18" fill="#FFFFFF" opacity="0.22" />
+            {/* Glowing golden multiplier rings & trail */}
+            <path d="M8 134Q68 112 128 38" stroke="#FEF08A" strokeWidth="4.5" strokeDasharray="7 4" fill="none" opacity="0.92" />
+            <ellipse cx="38" cy="112" rx="14" ry="22" transform="rotate(-24 38 112)" fill="none" stroke="#FDE047" strokeWidth="3.5" opacity="0.7" />
+            {/* 3D Biplane */}
+            <g transform="translate(86, 68) rotate(-22)">
+              <ellipse cx="0" cy="14" rx="34" ry="8" fill="#1E1B4B" opacity="0.28" />
+              <rect x="-46" y="-22" width="92" height="13" rx="6.5" fill="url(#aviaWing)" stroke="#FFFBEB" strokeWidth="1.5" />
+              <ellipse cx="0" cy="3" rx="38" ry="13" fill="url(#aviaBody)" stroke="#FECDD3" strokeWidth="1.6" />
+              <ellipse cx="-6" cy="-1" rx="22" ry="5" fill="#FFFFFF" opacity="0.28" />
+              <rect x="-36" y="10" width="72" height="9" rx="4.5" fill="url(#aviaWing)" stroke="#92400E" strokeWidth="1" />
+              <path d="M-40 2L-52 -12L-34 -3Z" fill="#FB7185" stroke="#FFFBEB" strokeWidth="1.2" />
+              <circle cx="38" cy="3" r="8" fill="#FDE047" stroke="#FFF" strokeWidth="1.5" />
+              <ellipse cx="43" cy="3" rx="3" ry="22" fill="#E0F2FE" opacity="0.75" />
+              <circle cx="-4" cy="-6" r="7" fill="#38BDF8" stroke="#E0F2FE" strokeWidth="1.8" />
             </g>
+            {/* Floating sparkles */}
+            <circle cx="24" cy="40" r="3" fill="#FFFBEB" />
+            <circle cx="136" cy="44" r="3.5" fill="#FDE047" />
+            <circle cx="52" cy="84" r="2.5" fill="#67E8F9" />
           </svg>
         );
       case 'ballonix':
@@ -384,18 +486,49 @@ export const GameTileArtwork: React.FC<{ game: GameItem }> = ({ game }) => {
         return (
           <svg viewBox="0 0 160 180" className="w-full h-full" aria-hidden="true">
             <defs>
-              <linearGradient id="crashBg" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#38BDF8" />
-                <stop offset="100%" stopColor="#0369A1" />
+              <linearGradient id="crashBg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stopColor="#0F172A" />
+                <stop offset="45%" stopColor="#1E3A8A" />
+                <stop offset="85%" stopColor="#7C3AED" />
+                <stop offset="100%" stopColor="#DB2777" />
+              </linearGradient>
+              <radialGradient id="crashGlow" cx="62%" cy="42%" r="48%">
+                <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.65" />
+                <stop offset="55%" stopColor="#A855F7" stopOpacity="0.25" />
+                <stop offset="100%" stopColor="#0F172A" stopOpacity="0" />
+              </radialGradient>
+              <linearGradient id="rocketHull" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#FFFFFF" />
+                <stop offset="52%" stopColor="#E0F2FE" />
+                <stop offset="100%" stopColor="#64748B" />
+              </linearGradient>
+              <linearGradient id="rocketFlame" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stopColor="#F97316" />
+                <stop offset="55%" stopColor="#FACC15" />
+                <stop offset="100%" stopColor="#FFFBEB" />
               </linearGradient>
             </defs>
             <rect width="160" height="180" fill="url(#crashBg)" />
-            <path d="M18 118Q72 110 128 34" stroke="#FDE047" strokeWidth="5" fill="none" strokeLinecap="round" />
-            <g transform="translate(96, 56) rotate(-36)">
-              <ellipse cx="0" cy="0" rx="28" ry="15" fill="#F8FAFC" stroke="#0F172A" strokeWidth="2.5" />
-              <path d="M18 -12L38 0L18 12Z" fill="#EF4444" />
-              <circle cx="2" cy="0" r="6" fill="#38BDF8" stroke="#0F172A" strokeWidth="2" />
-              <path d="M-28 -6L-44 0L-28 6Z" fill="#F97316" />
+            <rect width="160" height="180" fill="url(#crashGlow)" />
+            {/* Cosmic planet & stars */}
+            <circle cx="28" cy="36" r="16" fill="#A855F7" opacity="0.55" />
+            <ellipse cx="28" cy="36" rx="26" ry="6" transform="rotate(-22 28 36)" fill="none" stroke="#67E8F9" strokeWidth="2.5" opacity="0.85" />
+            <circle cx="132" cy="28" r="2.5" fill="#FFF" />
+            <circle cx="142" cy="86" r="3" fill="#67E8F9" />
+            <circle cx="48" cy="64" r="2" fill="#FDE047" />
+            {/* Glowing ascending multiplier curve */}
+            <path d="M12 128Q74 118 134 28" stroke="#22D3EE" strokeWidth="7" fill="none" strokeLinecap="round" opacity="0.35" />
+            <path d="M12 128Q74 118 134 28" stroke="#FDE047" strokeWidth="3.5" fill="none" strokeLinecap="round" />
+            {/* 3D Rocket */}
+            <g transform="translate(94, 58) rotate(-38)">
+              <path d="M-24 -8L-56 0L-24 8Z" fill="url(#rocketFlame)" />
+              <path d="M-24 -4L-42 0L-24 4Z" fill="#FFFBEB" />
+              <path d="M-16 -12L-26 -24L-2 -12Z" fill="#F43F5E" stroke="#FDA4AF" strokeWidth="1.2" />
+              <path d="M-16 12L-26 24L-2 12Z" fill="#F43F5E" stroke="#FDA4AF" strokeWidth="1.2" />
+              <ellipse cx="2" cy="0" rx="30" ry="15" fill="url(#rocketHull)" stroke="#BAE6FD" strokeWidth="1.8" />
+              <path d="M22 -12L44 0L22 12Z" fill="#E11D48" stroke="#FECDD3" strokeWidth="1.5" />
+              <circle cx="6" cy="0" r="7.5" fill="#0EA5E9" stroke="#E0F2FE" strokeWidth="2.2" />
+              <circle cx="4" cy="-2" r="2.5" fill="#FFFFFF" opacity="0.85" />
             </g>
           </svg>
         );
@@ -519,6 +652,59 @@ export const GameTileArtwork: React.FC<{ game: GameItem }> = ({ game }) => {
             )}
           </svg>
         );
+      case 'sports-moto':
+        return (
+          <svg viewBox="0 0 160 180" className="w-full h-full" aria-hidden="true">
+            <defs>
+              <linearGradient id="motoBg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stopColor="#FF5F1F" />
+                <stop offset="48%" stopColor="#DC2626" />
+                <stop offset="100%" stopColor="#3B0764" />
+              </linearGradient>
+              <radialGradient id="motoSpot" cx="55%" cy="46%" r="52%">
+                <stop offset="0%" stopColor="#FEF08A" stopOpacity="0.65" />
+                <stop offset="55%" stopColor="#F97316" stopOpacity="0.22" />
+                <stop offset="100%" stopColor="#3B0764" stopOpacity="0" />
+              </radialGradient>
+              <linearGradient id="motoFairing" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stopColor="#FEF08A" />
+                <stop offset="45%" stopColor="#F59E0B" />
+                <stop offset="100%" stopColor="#B91C1C" />
+              </linearGradient>
+              <radialGradient id="motoWheel" cx="38%" cy="35%" r="65%">
+                <stop offset="0%" stopColor="#64748B" />
+                <stop offset="55%" stopColor="#1E293B" />
+                <stop offset="100%" stopColor="#090D16" />
+              </radialGradient>
+            </defs>
+            <rect width="160" height="180" fill="url(#motoBg)" />
+            <rect width="160" height="180" fill="url(#motoSpot)" />
+            {/* Perspective speedway & motion streaks */}
+            <path d="M0 116L160 88L160 180L0 180Z" fill="#1E1B4B" opacity="0.55" />
+            <line x1="10" y1="54" x2="54" y2="50" stroke="#FEF08A" strokeWidth="3.5" strokeLinecap="round" opacity="0.7" />
+            <line x1="4" y1="74" x2="42" y2="70" stroke="#67E8F9" strokeWidth="3" strokeLinecap="round" opacity="0.75" />
+            <line x1="16" y1="94" x2="56" y2="90" stroke="#FDA4AF" strokeWidth="2.5" strokeLinecap="round" opacity="0.65" />
+            {/* 3D Racing Superbike */}
+            <g transform="translate(84, 78) rotate(-10)">
+              <ellipse cx="0" cy="34" rx="48" ry="9" fill="#090D16" opacity="0.55" />
+              {/* Wheels */}
+              <circle cx="-32" cy="18" r="20" fill="url(#motoWheel)" stroke="#38BDF8" strokeWidth="3" />
+              <circle cx="-32" cy="18" r="10" fill="#0F172A" stroke="#FDE047" strokeWidth="2.5" />
+              <circle cx="34" cy="14" r="19" fill="url(#motoWheel)" stroke="#38BDF8" strokeWidth="3" />
+              <circle cx="34" cy="14" r="9" fill="#0F172A" stroke="#FDE047" strokeWidth="2.5" />
+              {/* Exhaust flame */}
+              <path d="M-44 6L-66 12L-44 18Z" fill="#38BDF8" />
+              <path d="M-44 9L-58 12L-44 15Z" fill="#FFFFFF" />
+              {/* Fairing & body */}
+              <path d="M-36 8Q-10 -24 38 -8L48 10L-28 16Z" fill="url(#motoFairing)" stroke="#FFFBEB" strokeWidth="2" />
+              <path d="M12 -15L36 -18L42 -5L16 -4Z" fill="#38BDF8" stroke="#E0F2FE" strokeWidth="1.5" />
+              {/* Racer helmet */}
+              <circle cx="2" cy="-22" r="13" fill="#FFFFFF" stroke="#F43F5E" strokeWidth="2.5" />
+              <path d="M2 -27Q15 -27 14 -18L4 -18Z" fill="#0F172A" />
+              <circle cx="10" cy="-22" r="2" fill="#67E8F9" />
+            </g>
+          </svg>
+        );
       default:
         return (
           <svg viewBox="0 0 160 180" className="w-full h-full" aria-hidden="true">
@@ -539,7 +725,16 @@ export const GameTileArtwork: React.FC<{ game: GameItem }> = ({ game }) => {
 
   return (
     <div className="game-artwork-visual relative w-full h-full overflow-hidden rounded-xl select-none">
-      {customGameArt ? (
+      {generated3dArt ? (
+        <img
+          src={generated3dArt}
+          alt={`${title} colorful 3D game artwork`}
+          className="premium-game-art absolute inset-0 w-full h-full object-cover"
+          loading="lazy"
+          draggable={false}
+          referrerPolicy="no-referrer"
+        />
+      ) : customGameArt ? (
         <img
           src={`/assets/game-icons-3d/${customGameArt}`}
           alt={`${title} colorful 3D game artwork`}
