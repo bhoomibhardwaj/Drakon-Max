@@ -1448,117 +1448,216 @@ html.theme-light .lottery-game-card .lottery-card-title > div:nth-child(2) {
   .arcade-game-tile .custom-game-logo-art { animation: none !important; }
 }
 
-/* Distinct colorful palettes for the four featured lottery buttons, harmonized with the app theme. */
+/* Distinct colorful 3D glassmorphic palettes for the four featured lottery buttons. */
+.lottery-feature-grid > .lottery-game-card:nth-child(-n+4) {
+  -webkit-backdrop-filter: blur(22px) saturate(190%) !important;
+  backdrop-filter: blur(22px) saturate(190%) !important;
+  border-width: 1.5px !important;
+  transform: translateY(0) scale(1);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, filter 0.28s ease !important;
+}
+.lottery-feature-grid > .lottery-game-card:nth-child(-n+4)::before {
+  background: linear-gradient(
+    130deg,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(255, 255, 255, 0.14) 24%,
+    transparent 48%,
+    rgba(255, 255, 255, 0.16) 100%
+  ) !important;
+}
+.lottery-feature-grid > .lottery-game-card:nth-child(-n+4)::after {
+  inset: 2px !important;
+  border-radius: calc(1rem - 2px) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), inset 0 -1px 0 rgba(255, 255, 255, 0.14) !important;
+}
+.lottery-feature-grid > .lottery-game-card:nth-child(-n+4):hover {
+  transform: translateY(-4px) scale(1.015) !important;
+}
+.lottery-feature-grid > .lottery-game-card:nth-child(-n+4):active {
+  transform: translateY(2px) scale(0.985) !important;
+}
+
 .lottery-feature-grid > .lottery-game-card:nth-child(1) {
   background:
-    radial-gradient(ellipse at 80% 82%, rgba(244, 63, 94, 0.42), transparent 54%),
-    linear-gradient(135deg, rgba(159, 18, 57, 0.92) 0%, rgba(88, 14, 39, 0.95) 58%, rgba(38, 12, 24, 0.97) 100%);
-  border-color: rgba(251, 113, 133, 0.48);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 10px 24px rgba(159, 18, 57, 0.28);
+    radial-gradient(ellipse at 16% 12%, rgba(255, 196, 224, 0.34), transparent 46%),
+    radial-gradient(ellipse at 84% 84%, rgba(251, 113, 133, 0.56), transparent 56%),
+    linear-gradient(135deg, rgba(225, 29, 72, 0.86) 0%, rgba(190, 24, 93, 0.88) 48%, rgba(124, 18, 72, 0.92) 100%);
+  border-color: rgba(255, 168, 203, 0.65);
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.45),
+    inset 0 -3px 10px rgba(255, 122, 168, 0.38),
+    0 5px 0 rgba(136, 19, 55, 0.85),
+    0 14px 28px -4px rgba(225, 29, 72, 0.45);
 }
-.lottery-feature-grid > .lottery-game-card:nth-child(1) .lottery-card-title > div:nth-child(2) {
-  color: #FECDD3;
+.lottery-feature-grid > .lottery-game-card:nth-child(1):hover {
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.55),
+    inset 0 -3px 12px rgba(255, 122, 168, 0.48),
+    0 7px 0 rgba(136, 19, 55, 0.85),
+    0 20px 36px -4px rgba(244, 63, 94, 0.58);
+}
+.lottery-feature-grid > .lottery-game-card:nth-child(1) .lottery-card-orbit {
+  background: radial-gradient(circle, rgba(255, 148, 194, 0.34), transparent 70%);
+  border-color: rgba(255, 196, 224, 0.4);
 }
 
 .lottery-feature-grid > .lottery-game-card:nth-child(2) {
   background:
-    radial-gradient(ellipse at 80% 82%, rgba(245, 158, 11, 0.42), transparent 54%),
-    linear-gradient(135deg, rgba(161, 74, 14, 0.92) 0%, rgba(92, 41, 10, 0.95) 58%, rgba(40, 22, 10, 0.97) 100%);
-  border-color: rgba(251, 191, 36, 0.50);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 10px 24px rgba(180, 83, 9, 0.28);
+    radial-gradient(ellipse at 16% 12%, rgba(254, 240, 138, 0.34), transparent 46%),
+    radial-gradient(ellipse at 84% 84%, rgba(251, 191, 36, 0.54), transparent 56%),
+    linear-gradient(135deg, rgba(234, 88, 12, 0.86) 0%, rgba(217, 119, 6, 0.88) 48%, rgba(146, 64, 14, 0.92) 100%);
+  border-color: rgba(253, 224, 71, 0.65);
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.45),
+    inset 0 -3px 10px rgba(251, 191, 36, 0.38),
+    0 5px 0 rgba(146, 64, 14, 0.85),
+    0 14px 28px -4px rgba(245, 158, 11, 0.45);
 }
-.lottery-feature-grid > .lottery-game-card:nth-child(2) .lottery-card-title > div:nth-child(2) {
-  color: #FDE68A;
+.lottery-feature-grid > .lottery-game-card:nth-child(2):hover {
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.55),
+    inset 0 -3px 12px rgba(251, 191, 36, 0.48),
+    0 7px 0 rgba(146, 64, 14, 0.85),
+    0 20px 36px -4px rgba(245, 158, 11, 0.58);
+}
+.lottery-feature-grid > .lottery-game-card:nth-child(2) .lottery-card-orbit {
+  background: radial-gradient(circle, rgba(253, 224, 71, 0.32), transparent 70%);
+  border-color: rgba(254, 240, 138, 0.4);
 }
 
 .lottery-feature-grid > .lottery-game-card:nth-child(3) {
   background:
-    radial-gradient(ellipse at 80% 82%, rgba(168, 85, 247, 0.42), transparent 54%),
-    linear-gradient(135deg, rgba(107, 33, 168, 0.92) 0%, rgba(59, 19, 96, 0.95) 58%, rgba(26, 12, 44, 0.97) 100%);
-  border-color: rgba(192, 132, 252, 0.48);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 10px 24px rgba(107, 33, 168, 0.28);
+    radial-gradient(ellipse at 16% 12%, rgba(233, 213, 255, 0.34), transparent 46%),
+    radial-gradient(ellipse at 84% 84%, rgba(192, 132, 252, 0.56), transparent 56%),
+    linear-gradient(135deg, rgba(147, 51, 234, 0.86) 0%, rgba(109, 40, 217, 0.88) 48%, rgba(76, 29, 149, 0.92) 100%);
+  border-color: rgba(216, 180, 254, 0.65);
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.45),
+    inset 0 -3px 10px rgba(192, 132, 252, 0.38),
+    0 5px 0 rgba(76, 29, 149, 0.85),
+    0 14px 28px -4px rgba(147, 51, 234, 0.46);
 }
-.lottery-feature-grid > .lottery-game-card:nth-child(3) .lottery-card-title > div:nth-child(2) {
-  color: #E9D5FF;
+.lottery-feature-grid > .lottery-game-card:nth-child(3):hover {
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.55),
+    inset 0 -3px 12px rgba(192, 132, 252, 0.48),
+    0 7px 0 rgba(76, 29, 149, 0.85),
+    0 20px 36px -4px rgba(168, 85, 247, 0.58);
+}
+.lottery-feature-grid > .lottery-game-card:nth-child(3) .lottery-card-orbit {
+  background: radial-gradient(circle, rgba(216, 180, 254, 0.34), transparent 70%);
+  border-color: rgba(233, 213, 255, 0.4);
 }
 
 .lottery-feature-grid > .lottery-game-card:nth-child(4) {
   background:
-    radial-gradient(ellipse at 80% 82%, rgba(56, 189, 248, 0.40), transparent 54%),
-    linear-gradient(135deg, rgba(29, 78, 216, 0.92) 0%, rgba(20, 44, 118, 0.95) 58%, rgba(12, 22, 56, 0.97) 100%);
-  border-color: rgba(96, 165, 250, 0.48);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 10px 24px rgba(29, 78, 216, 0.28);
+    radial-gradient(ellipse at 16% 12%, rgba(186, 230, 253, 0.36), transparent 46%),
+    radial-gradient(ellipse at 84% 84%, rgba(56, 189, 248, 0.56), transparent 56%),
+    linear-gradient(135deg, rgba(14, 165, 233, 0.86) 0%, rgba(37, 99, 235, 0.88) 50%, rgba(30, 58, 138, 0.92) 100%);
+  border-color: rgba(125, 211, 252, 0.65);
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.45),
+    inset 0 -3px 10px rgba(56, 189, 248, 0.38),
+    0 5px 0 rgba(30, 58, 138, 0.85),
+    0 14px 28px -4px rgba(37, 99, 235, 0.46);
 }
-.lottery-feature-grid > .lottery-game-card:nth-child(4) .lottery-card-title > div:nth-child(2) {
-  color: #BFDBFE;
+.lottery-feature-grid > .lottery-game-card:nth-child(4):hover {
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.55),
+    inset 0 -3px 12px rgba(56, 189, 248, 0.48),
+    0 7px 0 rgba(30, 58, 138, 0.85),
+    0 20px 36px -4px rgba(14, 165, 233, 0.58);
+}
+.lottery-feature-grid > .lottery-game-card:nth-child(4) .lottery-card-orbit {
+  background: radial-gradient(circle, rgba(125, 211, 252, 0.34), transparent 70%);
+  border-color: rgba(186, 230, 253, 0.4);
+}
+
+/* Light mode: match Dark Mode's vivid, completely colorful 3D glassmorphic buttons with crisp white labels. */
+html.theme-light .lottery-feature-grid > .lottery-game-card:nth-child(-n+4) .lottery-card-title > div:first-child {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  text-shadow: 0 2px 8px rgba(15, 10, 28, 0.55), 0 1px 2px rgba(0, 0, 0, 0.45) !important;
 }
 
 html.theme-light .lottery-feature-grid > .lottery-game-card:nth-child(1) {
   background:
-    radial-gradient(ellipse at 14% 8%, rgba(255, 255, 255, 0.92), transparent 48%),
-    radial-gradient(ellipse at 84% 82%, rgba(255, 116, 168, 0.34), transparent 54%),
-    linear-gradient(135deg, #FFE5F1 0%, #FFC1DE 52%, #FFA3CE 100%) !important;
-  border-color: rgba(225, 29, 72, 0.38) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 12px 26px rgba(225, 29, 72, 0.16) !important;
+    radial-gradient(ellipse at 16% 12%, rgba(255, 206, 229, 0.42), transparent 46%),
+    radial-gradient(ellipse at 84% 84%, rgba(251, 113, 133, 0.58), transparent 56%),
+    linear-gradient(135deg, rgba(244, 63, 94, 0.90) 0%, rgba(219, 39, 119, 0.90) 48%, rgba(157, 23, 77, 0.94) 100%) !important;
+  border-color: rgba(255, 196, 224, 0.78) !important;
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.55),
+    inset 0 -3px 10px rgba(255, 122, 168, 0.40),
+    0 5px 0 rgba(157, 23, 77, 0.75),
+    0 14px 28px -4px rgba(225, 29, 72, 0.36) !important;
 }
-html.theme-light .lottery-feature-grid > .lottery-game-card:nth-child(1) .lottery-card-title > div:first-child {
-  color: #7D123A !important;
-  -webkit-text-fill-color: #7D123A !important;
-}
-html.theme-light .lottery-feature-grid > .lottery-game-card:nth-child(1) .lottery-card-title > div:nth-child(2) {
-  color: #9F1D4E !important;
-  -webkit-text-fill-color: #9F1D4E !important;
+html.theme-light .lottery-feature-grid > .lottery-game-card:nth-child(1):hover {
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.65),
+    inset 0 -3px 12px rgba(255, 122, 168, 0.48),
+    0 7px 0 rgba(157, 23, 77, 0.80),
+    0 20px 34px -4px rgba(225, 29, 72, 0.46) !important;
 }
 
 html.theme-light .lottery-feature-grid > .lottery-game-card:nth-child(2) {
   background:
-    radial-gradient(ellipse at 14% 8%, rgba(255, 255, 255, 0.92), transparent 48%),
-    radial-gradient(ellipse at 84% 82%, rgba(245, 158, 11, 0.34), transparent 54%),
-    linear-gradient(135deg, #FFF5DB 0%, #FFE09E 52%, #FFC976 100%) !important;
-  border-color: rgba(217, 119, 6, 0.40) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 12px 26px rgba(217, 119, 6, 0.16) !important;
+    radial-gradient(ellipse at 16% 12%, rgba(254, 240, 138, 0.42), transparent 46%),
+    radial-gradient(ellipse at 84% 84%, rgba(251, 191, 36, 0.56), transparent 56%),
+    linear-gradient(135deg, rgba(249, 115, 22, 0.90) 0%, rgba(217, 119, 6, 0.90) 48%, rgba(146, 64, 14, 0.94) 100%) !important;
+  border-color: rgba(254, 224, 130, 0.78) !important;
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.55),
+    inset 0 -3px 10px rgba(251, 191, 36, 0.40),
+    0 5px 0 rgba(146, 64, 14, 0.75),
+    0 14px 28px -4px rgba(234, 88, 12, 0.36) !important;
 }
-html.theme-light .lottery-feature-grid > .lottery-game-card:nth-child(2) .lottery-card-title > div:first-child {
-  color: #6B3407 !important;
-  -webkit-text-fill-color: #6B3407 !important;
-}
-html.theme-light .lottery-feature-grid > .lottery-game-card:nth-child(2) .lottery-card-title > div:nth-child(2) {
-  color: #924B0F !important;
-  -webkit-text-fill-color: #924B0F !important;
+html.theme-light .lottery-feature-grid > .lottery-game-card:nth-child(2):hover {
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.65),
+    inset 0 -3px 12px rgba(251, 191, 36, 0.48),
+    0 7px 0 rgba(146, 64, 14, 0.80),
+    0 20px 34px -4px rgba(234, 88, 12, 0.46) !important;
 }
 
 html.theme-light .lottery-feature-grid > .lottery-game-card:nth-child(3) {
   background:
-    radial-gradient(ellipse at 14% 8%, rgba(255, 255, 255, 0.92), transparent 48%),
-    radial-gradient(ellipse at 84% 82%, rgba(168, 85, 247, 0.32), transparent 54%),
-    linear-gradient(135deg, #F3EAFF 0%, #DEC3FF 52%, #C6A2FF 100%) !important;
-  border-color: rgba(147, 51, 234, 0.38) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 12px 26px rgba(147, 51, 234, 0.16) !important;
+    radial-gradient(ellipse at 16% 12%, rgba(233, 213, 255, 0.42), transparent 46%),
+    radial-gradient(ellipse at 84% 84%, rgba(192, 132, 252, 0.58), transparent 56%),
+    linear-gradient(135deg, rgba(168, 85, 247, 0.90) 0%, rgba(124, 58, 237, 0.90) 48%, rgba(76, 29, 149, 0.94) 100%) !important;
+  border-color: rgba(221, 214, 254, 0.78) !important;
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.55),
+    inset 0 -3px 10px rgba(192, 132, 252, 0.40),
+    0 5px 0 rgba(76, 29, 149, 0.75),
+    0 14px 28px -4px rgba(147, 51, 234, 0.38) !important;
 }
-html.theme-light .lottery-feature-grid > .lottery-game-card:nth-child(3) .lottery-card-title > div:first-child {
-  color: #4A1D7A !important;
-  -webkit-text-fill-color: #4A1D7A !important;
-}
-html.theme-light .lottery-feature-grid > .lottery-game-card:nth-child(3) .lottery-card-title > div:nth-child(2) {
-  color: #6B33A6 !important;
-  -webkit-text-fill-color: #6B33A6 !important;
+html.theme-light .lottery-feature-grid > .lottery-game-card:nth-child(3):hover {
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.65),
+    inset 0 -3px 12px rgba(192, 132, 252, 0.48),
+    0 7px 0 rgba(76, 29, 149, 0.80),
+    0 20px 34px -4px rgba(147, 51, 234, 0.48) !important;
 }
 
 html.theme-light .lottery-feature-grid > .lottery-game-card:nth-child(4) {
   background:
-    radial-gradient(ellipse at 14% 8%, rgba(255, 255, 255, 0.92), transparent 48%),
-    radial-gradient(ellipse at 84% 82%, rgba(56, 189, 248, 0.36), transparent 54%),
-    linear-gradient(135deg, #E7F7FF 0%, #BFE8FF 52%, #94D6FF 100%) !important;
-  border-color: rgba(37, 99, 235, 0.36) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 12px 26px rgba(37, 99, 235, 0.16) !important;
+    radial-gradient(ellipse at 16% 12%, rgba(186, 230, 253, 0.44), transparent 46%),
+    radial-gradient(ellipse at 84% 84%, rgba(56, 189, 248, 0.58), transparent 56%),
+    linear-gradient(135deg, rgba(14, 165, 233, 0.90) 0%, rgba(37, 99, 235, 0.90) 50%, rgba(30, 58, 138, 0.94) 100%) !important;
+  border-color: rgba(186, 230, 253, 0.78) !important;
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.55),
+    inset 0 -3px 10px rgba(56, 189, 248, 0.40),
+    0 5px 0 rgba(30, 58, 138, 0.75),
+    0 14px 28px -4px rgba(37, 99, 235, 0.38) !important;
 }
-html.theme-light .lottery-feature-grid > .lottery-game-card:nth-child(4) .lottery-card-title > div:first-child {
-  color: #123C73 !important;
-  -webkit-text-fill-color: #123C73 !important;
-}
-html.theme-light .lottery-feature-grid > .lottery-game-card:nth-child(4) .lottery-card-title > div:nth-child(2) {
-  color: #1D569E !important;
-  -webkit-text-fill-color: #1D569E !important;
+html.theme-light .lottery-feature-grid > .lottery-game-card:nth-child(4):hover {
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.65),
+    inset 0 -3px 12px rgba(56, 189, 248, 0.48),
+    0 7px 0 rgba(30, 58, 138, 0.80),
+    0 20px 34px -4px rgba(37, 99, 235, 0.48) !important;
 }
 
 /* Focused update: cover 100% with the artwork and render floating white title annotations on all lobby game grid buttons (Recommended, Mini Games, Slots, Fishing, Sports, Casino). */

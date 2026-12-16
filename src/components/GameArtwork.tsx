@@ -106,31 +106,43 @@ export const LotteryArtwork: React.FC<{ artKey: string }> = ({ artKey }) => {
       return (
         <svg viewBox="0 0 110 92" className="w-full h-full" aria-hidden="true">
           <defs>
-            <radialGradient id="redBall" cx="35%" cy="30%" r="65%">
-              <stop offset="0%" stopColor="#FF7A90" />
-              <stop offset="55%" stopColor="#E11D48" />
-              <stop offset="100%" stopColor="#881337" />
+            <radialGradient id="redBall" cx="32%" cy="26%" r="68%">
+              <stop offset="0%" stopColor="#FFC2CE" />
+              <stop offset="30%" stopColor="#FB3768" />
+              <stop offset="72%" stopColor="#D61348" />
+              <stop offset="100%" stopColor="#700B2B" />
             </radialGradient>
-            <radialGradient id="greenBall" cx="35%" cy="30%" r="65%">
-              <stop offset="0%" stopColor="#86EFAC" />
-              <stop offset="65%" stopColor="#16A34A" />
-              <stop offset="100%" stopColor="#14532D" />
+            <radialGradient id="greenBall" cx="32%" cy="26%" r="68%">
+              <stop offset="0%" stopColor="#DCFCE7" />
+              <stop offset="35%" stopColor="#4ADE80" />
+              <stop offset="75%" stopColor="#16A34A" />
+              <stop offset="100%" stopColor="#0E4A24" />
             </radialGradient>
-            <radialGradient id="tealBall" cx="35%" cy="30%" r="65%">
-              <stop offset="0%" stopColor="#5EEAD4" />
-              <stop offset="65%" stopColor="#0D9488" />
-              <stop offset="100%" stopColor="#115E59" />
+            <radialGradient id="tealBall" cx="32%" cy="26%" r="68%">
+              <stop offset="0%" stopColor="#CCFBF1" />
+              <stop offset="35%" stopColor="#2DD4BF" />
+              <stop offset="75%" stopColor="#0D9488" />
+              <stop offset="100%" stopColor="#0F4C47" />
             </radialGradient>
+            <linearGradient id="wingoCrown" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#FFF7B2" />
+              <stop offset="55%" stopColor="#FBBF24" />
+              <stop offset="100%" stopColor="#D97706" />
+            </linearGradient>
           </defs>
+          <ellipse cx="69" cy="81" rx="34" ry="7" fill="#4C0519" opacity="0.28" />
           {/* Crown on red 8 ball */}
-          <path d="M62 20L67 10L74 17L81 10L86 20H62Z" fill="#F8C84A" stroke="#78350F" strokeWidth="1.2" />
-          <circle cx="72" cy="48" r="27" fill="url(#redBall)" />
-          <circle cx="72" cy="48" r="12" fill="#FFF7ED" />
-          <text x="72" y="53" textAnchor="middle" fill="#9F1239" fontWeight="800" fontSize="16" fontFamily="Barlow Condensed">8</text>
-          <circle cx="42" cy="64" r="14" fill="url(#greenBall)" />
-          <text x="42" y="69" textAnchor="middle" fill="#FFFFFF" fontWeight="800" fontSize="13">5</text>
-          <circle cx="94" cy="70" r="13" fill="url(#tealBall)" />
-          <text x="94" y="75" textAnchor="middle" fill="#FFFFFF" fontWeight="800" fontSize="12">7</text>
+          <path d="M60 21L66 9L74 17L82 9L88 21Z" fill="url(#wingoCrown)" stroke="#92400E" strokeWidth="1.2" strokeLinejoin="round" />
+          <circle cx="72" cy="49" r="27" fill="url(#redBall)" />
+          <ellipse cx="62" cy="34" rx="11" ry="5" transform="rotate(-24 62 34)" fill="#FFFFFF" opacity="0.42" />
+          <circle cx="72" cy="49" r="12.5" fill="#FFFDF7" />
+          <text x="72" y="54.5" textAnchor="middle" fill="#9F1239" fontWeight="900" fontSize="17" fontFamily="Barlow Condensed">8</text>
+          <circle cx="41" cy="65" r="14.5" fill="url(#greenBall)" />
+          <ellipse cx="36" cy="57" rx="5.5" ry="2.8" transform="rotate(-24 36 57)" fill="#FFFFFF" opacity="0.5" />
+          <text x="41" y="70" textAnchor="middle" fill="#FFFFFF" fontWeight="900" fontSize="14">5</text>
+          <circle cx="94" cy="70" r="13.5" fill="url(#tealBall)" />
+          <ellipse cx="89" cy="62" rx="5" ry="2.5" transform="rotate(-24 89 62)" fill="#FFFFFF" opacity="0.5" />
+          <text x="94" y="75" textAnchor="middle" fill="#FFFFFF" fontWeight="900" fontSize="13">7</text>
         </svg>
       );
     case 'lottery-k3':
@@ -138,27 +150,34 @@ export const LotteryArtwork: React.FC<{ artKey: string }> = ({ artKey }) => {
         <svg viewBox="0 0 110 92" className="w-full h-full" aria-hidden="true">
           <defs>
             <linearGradient id="pedestal" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#F4B956" />
+              <stop offset="0%" stopColor="#FDE047" />
+              <stop offset="50%" stopColor="#F59E0B" />
               <stop offset="100%" stopColor="#B45309" />
             </linearGradient>
             <linearGradient id="diceFace" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#FFFDF5" />
-              <stop offset="100%" stopColor="#E6D5B8" />
+              <stop offset="0%" stopColor="#FFFFFF" />
+              <stop offset="60%" stopColor="#FFF3D6" />
+              <stop offset="100%" stopColor="#E6C38A" />
             </linearGradient>
           </defs>
-          <ellipse cx="64" cy="78" rx="38" ry="12" fill="url(#pedestal)" opacity="0.88" />
-          <g transform="translate(42, 22) rotate(-10)">
-            <rect x="0" y="0" width="38" height="38" rx="9" fill="url(#diceFace)" stroke="#C89B54" strokeWidth="1.5" />
-            <circle cx="19" cy="19" r="5" fill="#DC2626" />
-            <circle cx="10" cy="10" r="2.8" fill="#1F2937" />
-            <circle cx="28" cy="28" r="2.8" fill="#1F2937" />
+          <ellipse cx="64" cy="81" rx="39" ry="9" fill="#78350F" opacity="0.32" />
+          <ellipse cx="64" cy="77" rx="36" ry="11" fill="url(#pedestal)" stroke="#FFFBEB" strokeWidth="1.2" opacity="0.92" />
+          <g transform="translate(39, 19) rotate(-11)">
+            <rect x="2" y="4" width="38" height="38" rx="10" fill="#B45309" opacity="0.45" />
+            <rect x="0" y="0" width="38" height="38" rx="10" fill="url(#diceFace)" stroke="#F59E0B" strokeWidth="1.8" />
+            <path d="M5 4H33" stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round" opacity="0.85" />
+            <circle cx="19" cy="19" r="5.5" fill="#E11D48" />
+            <circle cx="10" cy="10" r="3" fill="#312E81" />
+            <circle cx="28" cy="28" r="3" fill="#312E81" />
           </g>
-          <g transform="translate(68, 34) rotate(12)">
-            <rect x="0" y="0" width="30" height="30" rx="7" fill="#FFFBEB" stroke="#D97706" strokeWidth="1.5" />
-            <circle cx="9" cy="9" r="2.8" fill="#DC2626" />
-            <circle cx="21" cy="9" r="2.8" fill="#DC2626" />
-            <circle cx="9" cy="21" r="2.8" fill="#DC2626" />
-            <circle cx="21" cy="21" r="2.8" fill="#DC2626" />
+          <g transform="translate(69, 34) rotate(13)">
+            <rect x="2" y="3" width="30" height="30" rx="8" fill="#92400E" opacity="0.4" />
+            <rect x="0" y="0" width="30" height="30" rx="8" fill="url(#diceFace)" stroke="#F59E0B" strokeWidth="1.6" />
+            <path d="M4 3.5H26" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" opacity="0.85" />
+            <circle cx="9.5" cy="9.5" r="3" fill="#E11D48" />
+            <circle cx="20.5" cy="9.5" r="3" fill="#E11D48" />
+            <circle cx="9.5" cy="20.5" r="3" fill="#E11D48" />
+            <circle cx="20.5" cy="20.5" r="3" fill="#E11D48" />
           </g>
         </svg>
       );
@@ -166,37 +185,66 @@ export const LotteryArtwork: React.FC<{ artKey: string }> = ({ artKey }) => {
       return (
         <svg viewBox="0 0 110 92" className="w-full h-full" aria-hidden="true">
           <defs>
-            <radialGradient id="purpleBall" cx="35%" cy="30%" r="70%">
-              <stop offset="0%" stopColor="#E9D5FF" />
-              <stop offset="48%" stopColor="#A855F7" />
-              <stop offset="100%" stopColor="#581C87" />
+            <radialGradient id="purpleBall" cx="32%" cy="26%" r="70%">
+              <stop offset="0%" stopColor="#FAF5FF" />
+              <stop offset="32%" stopColor="#C084FC" />
+              <stop offset="72%" stopColor="#9333EA" />
+              <stop offset="100%" stopColor="#4C1D95" />
+            </radialGradient>
+            <radialGradient id="fiveDGreen" cx="32%" cy="26%" r="68%">
+              <stop offset="0%" stopColor="#DCFCE7" />
+              <stop offset="40%" stopColor="#4ADE80" />
+              <stop offset="100%" stopColor="#15803D" />
+            </radialGradient>
+            <radialGradient id="fiveDCoral" cx="32%" cy="26%" r="68%">
+              <stop offset="0%" stopColor="#FFE4E6" />
+              <stop offset="40%" stopColor="#FB7185" />
+              <stop offset="100%" stopColor="#BE123C" />
             </radialGradient>
           </defs>
-          <ellipse cx="64" cy="76" rx="36" ry="11" fill="#7E22CE" opacity="0.4" />
-          <circle cx="68" cy="46" r="27" fill="url(#purpleBall)" />
+          <ellipse cx="66" cy="79" rx="35" ry="9" fill="#4C1D95" opacity="0.34" />
+          <circle cx="68" cy="46" r="27.5" fill="url(#purpleBall)" />
+          <ellipse cx="57" cy="31" rx="11" ry="5" transform="rotate(-24 57 31)" fill="#FFFFFF" opacity="0.45" />
           <text x="68" y="54" textAnchor="middle" fill="#FFFFFF" fontWeight="900" fontSize="22" fontFamily="Barlow Condensed">5D</text>
-          <circle cx="38" cy="66" r="13" fill="#22C55E" />
-          <text x="38" y="71" textAnchor="middle" fill="#FFF" fontWeight="800" fontSize="13">9</text>
-          <circle cx="92" cy="68" r="12" fill="#EF4444" />
-          <text x="92" y="73" textAnchor="middle" fill="#FFF" fontWeight="800" fontSize="12">8</text>
+          <circle cx="38" cy="66" r="13.5" fill="url(#fiveDGreen)" />
+          <ellipse cx="33" cy="59" rx="5" ry="2.5" transform="rotate(-24 33 59)" fill="#FFFFFF" opacity="0.5" />
+          <text x="38" y="71" textAnchor="middle" fill="#FFFFFF" fontWeight="900" fontSize="13.5">9</text>
+          <circle cx="93" cy="68" r="12.5" fill="url(#fiveDCoral)" />
+          <ellipse cx="89" cy="61" rx="4.5" ry="2.2" transform="rotate(-24 89 61)" fill="#FFFFFF" opacity="0.5" />
+          <text x="93" y="73" textAnchor="middle" fill="#FFFFFF" fontWeight="900" fontSize="12.5">8</text>
         </svg>
       );
     case 'lottery-trx':
       return (
         <svg viewBox="0 0 110 92" className="w-full h-full" aria-hidden="true">
           <defs>
-            <radialGradient id="trxBlue" cx="35%" cy="30%" r="68%">
-              <stop offset="0%" stopColor="#93C5FD" />
-              <stop offset="50%" stopColor="#3B82F6" />
+            <radialGradient id="trxBlue" cx="32%" cy="26%" r="68%">
+              <stop offset="0%" stopColor="#E0F2FE" />
+              <stop offset="32%" stopColor="#38BDF8" />
+              <stop offset="72%" stopColor="#2563EB" />
               <stop offset="100%" stopColor="#1E3A8A" />
             </radialGradient>
+            <radialGradient id="trxAmber" cx="32%" cy="26%" r="68%">
+              <stop offset="0%" stopColor="#FEF3C7" />
+              <stop offset="40%" stopColor="#FBBF24" />
+              <stop offset="100%" stopColor="#B45309" />
+            </radialGradient>
+            <radialGradient id="trxViolet" cx="32%" cy="26%" r="68%">
+              <stop offset="0%" stopColor="#F3E8FF" />
+              <stop offset="40%" stopColor="#C084FC" />
+              <stop offset="100%" stopColor="#6B21A8" />
+            </radialGradient>
           </defs>
-          <circle cx="70" cy="48" r="26" fill="url(#trxBlue)" />
+          <ellipse cx="68" cy="79" rx="34" ry="8.5" fill="#1E3A8A" opacity="0.32" />
+          <circle cx="70" cy="48" r="26.5" fill="url(#trxBlue)" />
+          <ellipse cx="59" cy="33" rx="10.5" ry="4.8" transform="rotate(-24 59 33)" fill="#FFFFFF" opacity="0.46" />
           <text x="70" y="55" textAnchor="middle" fill="#FFFFFF" fontWeight="900" fontSize="21" fontFamily="Barlow Condensed">Trx</text>
-          <circle cx="38" cy="64" r="13" fill="#F59E0B" />
-          <path d="M38 56L45 66L38 72L31 66Z" fill="#FFFBEB" />
-          <circle cx="94" cy="68" r="12" fill="#A855F7" />
-          <text x="94" y="73" textAnchor="middle" fill="#FFF" fontWeight="800" fontSize="12">0</text>
+          <circle cx="38" cy="64" r="13.5" fill="url(#trxAmber)" />
+          <ellipse cx="33" cy="57" rx="5" ry="2.4" transform="rotate(-24 33 57)" fill="#FFFFFF" opacity="0.5" />
+          <path d="M38 56L45 65L38 72L31 65Z" fill="#FFFBEB" />
+          <circle cx="94" cy="68" r="12.5" fill="url(#trxViolet)" />
+          <ellipse cx="90" cy="61" rx="4.5" ry="2.2" transform="rotate(-24 90 61)" fill="#FFFFFF" opacity="0.5" />
+          <text x="94" y="73" textAnchor="middle" fill="#FFFFFF" fontWeight="900" fontSize="12.5">0</text>
         </svg>
       );
     default:
