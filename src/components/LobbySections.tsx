@@ -289,7 +289,7 @@ export const LobbySections: React.FC<LobbySectionsProps> = ({
 
       {/* 2. RECOMMENDED GAMES */}
       {showSection('popular') && (
-        <section>
+        <section className="recommended-games-section">
           <SectionHeader
             icon={<Crown className="w-4 h-4 text-[#F5B82E]" />}
             title="Recommended Games"
