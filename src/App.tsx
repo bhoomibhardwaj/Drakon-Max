@@ -295,18 +295,8 @@ export default function App() {
           <div className="min-w-0 flex items-center" aria-label="Drakon Max home">
             <DrakonMaxLogo compact variant="header" />
           </div>
-          {/* Download, theme and wallet stay inside the top navigation. */}
+          {/* Theme and wallet stay inside the top navigation. */}
           <div className="flex items-center gap-2 shrink-0">
-            <button
-              type="button"
-              aria-label="Download or install Drakon Max"
-              title="Download / Install"
-              onClick={handleInstallClick}
-              className={`install-glass-cta h-8 px-2.5 rounded-full border flex items-center justify-center gap-1.5 cursor-pointer ${isDarkMode ? "install-glass-cta-dark" : "install-glass-cta-light"}`}
-            >
-              <Download className="w-4 h-4 shrink-0" />
-              <span className="text-[10px] sm:text-[11px] font-extrabold tracking-tight whitespace-nowrap">Add to Desktop</span>
-            </button>
             <button
               type="button"
               aria-label={isDarkMode ? "Switch to light theme" : "Switch to dark theme"}
@@ -329,7 +319,7 @@ export default function App() {
       </header>
 
       {/* MAIN CONTENT SHELL */}
-      <main className="flex-1 w-full max-w-5xl mx-auto px-3 sm:px-5 pt-3 pb-32">
+      <main className="drakon-main-glass relative flex-1 w-full max-w-5xl mx-auto px-3 sm:px-5 pt-3.5 pb-32">
         {activeTab === 'home' ? (
           <div className="space-y-3.5">
             {/* Hero Promo Banner */}
@@ -341,25 +331,37 @@ export default function App() {
               }}
             />
 
-            {/* Announcement Marquee Strip */}
-            <div className="flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-[#1E1A13] border border-[#E8B548]/20">
-              <Volume2 className="w-4 h-4 text-[#E8B548] shrink-0" />
-              <div className="flex-1 overflow-hidden text-xs text-[#D7CCB5]">
-                <div className="animate-marquee">
-                  <span className="pr-10">
-                    Welcome to Drakon Max — explore arcade games, activity rewards and your personal account dashboard. Virtual demo credits only.
-                  </span>
-                  <span className="pr-10">
-                    Welcome to Drakon Max — explore arcade games, activity rewards and your personal account dashboard. Virtual demo credits only.
-                  </span>
+            {/* Announcement Marquee Strip + Add to Desktop */}
+            <div className="flex items-center gap-2">
+              <div className="flex-1 min-w-0 flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-[#1E1A13] border border-[#E8B548]/20">
+                <Volume2 className="w-4 h-4 text-[#E8B548] shrink-0" />
+                <div className="flex-1 overflow-hidden text-xs text-[#D7CCB5]">
+                  <div className="animate-marquee">
+                    <span className="pr-10">
+                      Welcome to Drakon Max — explore arcade games, activity rewards and your personal account dashboard. Virtual demo credits only.
+                    </span>
+                    <span className="pr-10">
+                      Welcome to Drakon Max — explore arcade games, activity rewards and your personal account dashboard. Virtual demo credits only.
+                    </span>
+                  </div>
                 </div>
+                <button
+                  type="button"
+                  onClick={() => setActiveModal('announcement')}
+                  className="px-3 py-1 rounded-full text-[11px] font-extrabold gold-gradient-btn shrink-0 cursor-pointer"
+                >
+                  Detail
+                </button>
               </div>
               <button
                 type="button"
-                onClick={() => setActiveModal('announcement')}
-                className="px-3 py-1 rounded-full text-[11px] font-extrabold gold-gradient-btn shrink-0 cursor-pointer"
+                aria-label="Download or install Drakon Max"
+                title="Download / Install"
+                onClick={handleInstallClick}
+                className={`install-glass-cta h-9 px-3 rounded-full border flex items-center justify-center gap-1.5 shrink-0 cursor-pointer ${isDarkMode ? "install-glass-cta-dark" : "install-glass-cta-light"}`}
               >
-                Detail
+                <Download className="w-4 h-4 shrink-0" />
+                <span className="text-[11px] font-extrabold tracking-tight whitespace-nowrap">Add to Desktop</span>
               </button>
             </div>
 

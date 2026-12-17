@@ -137,55 +137,54 @@ const AccountIcon: React.FC<{ active: boolean }> = ({ active }) => (
 );
 
 const HalfLuckyWheel: React.FC<{ active: boolean }> = ({ active }) => (
-  <div className="relative w-[86px] h-[46px] overflow-hidden flex items-end justify-center select-none pointer-events-none">
-    <svg viewBox="0 0 116 62" className="w-[86px] h-[46px] drop-shadow-[0_-3px_10px_rgba(245,184,46,0.38)]" aria-hidden="true">
+  <div className="relative w-[92px] h-[50px] overflow-visible flex items-end justify-center select-none pointer-events-none">
+    <svg viewBox="0 0 116 62" className="bottom-wheel-svg w-[92px] h-[50px]" aria-hidden="true">
       <defs>
-        <linearGradient id="wheelRim" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#FFF29C" />
-          <stop offset="48%" stopColor="#F5B427" />
-          <stop offset="100%" stopColor="#C4740A" />
+        <linearGradient id="wheelRim" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#FFFBEB" />
+          <stop offset="35%" stopColor="#FACC15" />
+          <stop offset="72%" stopColor="#F59E0B" />
+          <stop offset="100%" stopColor="#B45309" />
         </linearGradient>
-        <radialGradient id="redHub" cx="45%" cy="30%" r="70%">
-          <stop offset="0%" stopColor="#FF7A66" />
-          <stop offset="48%" stopColor="#EF2318" />
-          <stop offset="100%" stopColor="#A30B06" />
+        <radialGradient id="redHub" cx="42%" cy="28%" r="72%">
+          <stop offset="0%" stopColor="#FF9EC4" />
+          <stop offset="36%" stopColor="#F43F5E" />
+          <stop offset="78%" stopColor="#BE123C" />
+          <stop offset="100%" stopColor="#700B2B" />
         </radialGradient>
       </defs>
 
-      {/* Outer metallic gold arch */}
-      <path d="M4 60 A54 54 0 0 1 112 60 Z" fill="url(#wheelRim)" stroke="#FFE58F" strokeWidth="1.5" />
+      {/* Outer 3D metallic gold arch */}
+      <path d="M4 60 A54 54 0 0 1 112 60 Z" fill="url(#wheelRim)" stroke="#FEF08A" strokeWidth="1.8" />
 
-      {/* Alternating sunburst pie slices inside the upper wheel */}
+      {/* Vivid multi-color jewel pie slices inside the upper wheel */}
       <g>
-        {/* Slice 1 (far left orange) */}
-        <path d="M58 60 L12 60 A46 46 0 0 1 18.2 37 Z" fill="#F98404" />
-        {/* Slice 2 (pale gold) */}
-        <path d="M58 60 L18.2 37 A46 46 0 0 1 35 20.2 Z" fill="#FFF38A" />
-        {/* Slice 3 (deep orange) */}
-        <path d="M58 60 L35 20.2 A46 46 0 0 1 58 14 Z" fill="#FF8C00" />
-        {/* Slice 4 (bright yellow) */}
-        <path d="M58 60 L58 14 A46 46 0 0 1 81 20.2 Z" fill="#FFE66D" />
-        {/* Slice 5 (warm apricot-orange) */}
-        <path d="M58 60 L81 20.2 A46 46 0 0 1 97.8 37 Z" fill="#FFA93B" />
-        {/* Slice 6 (far right pale yellow) */}
-        <path d="M58 60 L97.8 37 A46 46 0 0 1 104 60 Z" fill="#FFED78" />
+        <path d="M58 60 L12 60 A46 46 0 0 1 18.2 37 Z" fill="#F43F5E" />
+        <path d="M58 60 L18.2 37 A46 46 0 0 1 35 20.2 Z" fill="#FACC15" />
+        <path d="M58 60 L35 20.2 A46 46 0 0 1 58 14 Z" fill="#06B6D4" />
+        <path d="M58 60 L58 14 A46 46 0 0 1 81 20.2 Z" fill="#A855F7" />
+        <path d="M58 60 L81 20.2 A46 46 0 0 1 97.8 37 Z" fill="#10B981" />
+        <path d="M58 60 L97.8 37 A46 46 0 0 1 104 60 Z" fill="#FB923C" />
       </g>
 
+      {/* Specular glossy highlight arc */}
+      <path d="M18 46 A42 42 0 0 1 98 46" fill="none" stroke="#FFFFFF" strokeWidth="2" opacity="0.32" strokeLinecap="round" />
+
       {/* Inner gold rim stroke */}
-      <path d="M12 60 A46 46 0 0 1 104 60" fill="none" stroke="#C7780B" strokeWidth="1.5" />
+      <path d="M12 60 A46 46 0 0 1 104 60" fill="none" stroke="#FFFBEB" strokeWidth="1.4" opacity="0.85" />
 
-      {/* Glowing golden pearl studs around outer rim */}
-      <circle cx="11" cy="44" r="2.2" fill="#FFFBE0" stroke="#A65E06" strokeWidth="0.9" />
-      <circle cx="29" cy="21" r="2.2" fill="#FFFBE0" stroke="#A65E06" strokeWidth="0.9" />
-      <circle cx="87" cy="21" r="2.2" fill="#FFFBE0" stroke="#A65E06" strokeWidth="0.9" />
-      <circle cx="105" cy="44" r="2.2" fill="#FFFBE0" stroke="#A65E06" strokeWidth="0.9" />
-      {/* Top 12-o'clock diamond crest */}
-      <path d="M58 2 L62.5 8 L58 14 L53.5 8 Z" fill="#FFF9D1" stroke="#B45309" strokeWidth="1.2" />
+      {/* Glowing gem studs around outer rim */}
+      <circle cx="11" cy="44" r="2.5" fill="#67E8F9" stroke="#78350F" strokeWidth="0.9" />
+      <circle cx="29" cy="21" r="2.5" fill="#F472B6" stroke="#78350F" strokeWidth="0.9" />
+      <circle cx="87" cy="21" r="2.5" fill="#6EE7B7" stroke="#78350F" strokeWidth="0.9" />
+      <circle cx="105" cy="44" r="2.5" fill="#FDE047" stroke="#78350F" strokeWidth="0.9" />
+      {/* Top 12-o'clock crown pointer */}
+      <path d="M58 1.5 L63.5 8.5 L58 15.5 L52.5 8.5 Z" fill="#FFFBEB" stroke="#D97706" strokeWidth="1.3" />
 
-      {/* Center Glossy Red Dome Hub with "GO" */}
-      <circle cx="58" cy="59" r="19.5" fill="#FDE047" stroke="#B45309" strokeWidth="1.4" />
-      <circle cx="58" cy="59" r="16.5" fill="url(#redHub)" stroke="#FFF5C4" strokeWidth="1.3" />
-      <ellipse cx="58" cy="49.5" rx="9" ry="3.2" fill="#FFFFFF" opacity="0.35" />
+      {/* Center Glossy Ruby Dome Hub with "GO" */}
+      <circle cx="58" cy="59" r="20" fill="#FDE047" stroke="#92400E" strokeWidth="1.5" />
+      <circle cx="58" cy="59" r="17" fill="url(#redHub)" stroke="#FFFBEB" strokeWidth="1.4" />
+      <ellipse cx="58" cy="49" rx="9.5" ry="3.2" fill="#FFFFFF" opacity="0.45" />
       <text
         x="58"
         y="59.5"
@@ -194,13 +193,13 @@ const HalfLuckyWheel: React.FC<{ active: boolean }> = ({ active }) => (
         fontWeight="900"
         fontSize="11.5"
         fontFamily="Plus Jakarta Sans, sans-serif"
-        letterSpacing="0.5"
+        letterSpacing="0.6"
       >
         GO
       </text>
 
       {active && (
-        <path d="M4 60 A54 54 0 0 1 112 60" fill="none" stroke="#FFF7C2" strokeWidth="2" opacity="0.7" />
+        <path d="M4 60 A54 54 0 0 1 112 60" fill="none" stroke="#FFFBEB" strokeWidth="2.4" opacity="0.88" />
       )}
     </svg>
   </div>
@@ -271,7 +270,7 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({ activeTab, onSelectT
             onClick={() => onSelectTab('wheel')}
             className="relative flex flex-col items-center justify-end h-full pb-1.5 cursor-pointer group focus-visible:outline-none"
           >
-            <div className="absolute -top-[18px] left-1/2 -translate-x-1/2 transition-transform duration-150 group-hover:-translate-y-0.5 group-active:scale-95">
+            <div className="bottom-wheel-orb-wrap absolute -top-[21px] left-1/2 -translate-x-1/2 transition-transform duration-150 group-hover:-translate-y-0.5 group-active:scale-95">
               <HalfLuckyWheel active={activeTab === 'wheel'} />
             </div>
             <span className="text-[11px] font-extrabold text-[#FFD23F] tracking-tight leading-none whitespace-nowrap drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]">

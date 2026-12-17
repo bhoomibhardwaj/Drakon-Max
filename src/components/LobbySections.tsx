@@ -60,13 +60,12 @@ type SectionAccent =
 const SectionHeader: React.FC<{
   icon: React.ReactNode;
   title: string;
-  count?: number;
   accent?: SectionAccent;
   expanded?: boolean;
   onViewAll?: () => void;
   onPrev?: () => void;
   onNext?: () => void;
-}> = ({ icon, title, count, accent = 'amber', expanded, onViewAll, onPrev, onNext }) => (
+}> = ({ icon, title, accent = 'amber', expanded, onViewAll, onPrev, onNext }) => (
   <div className="flex items-center justify-between gap-2 mb-3">
     <div className={`section-title-pill section-accent-${accent} relative inline-flex items-center gap-2 min-w-0 max-w-full px-2.5 py-1.5 rounded-2xl overflow-hidden`}>
       <span className="section-icon-orb w-7 h-7 rounded-full flex items-center justify-center shrink-0 relative z-10">
@@ -75,11 +74,6 @@ const SectionHeader: React.FC<{
       <h2 className="section-title-text font-display text-[17px] sm:text-[19px] font-extrabold tracking-tight leading-none truncate relative z-10">
         {title}
       </h2>
-      {typeof count === 'number' && (
-        <span className="section-count-chip px-2 py-0.5 rounded-full text-[11px] font-mono font-extrabold tabular-nums shrink-0 relative z-10">
-          {count}
-        </span>
-      )}
     </div>
     <div className="flex items-center gap-1.5 shrink-0">
       {onViewAll && (
@@ -271,7 +265,6 @@ export const LobbySections: React.FC<LobbySectionsProps> = ({
             accent="violet"
             icon={<span className="lottery-eight-orb w-5 h-5 rounded-full text-white text-[11px] font-black flex items-center justify-center">8</span>}
             title="Lottery"
-            count={5}
             expanded={expandedSections.lottery}
             onViewAll={() => toggleExpand('lottery')}
           />
@@ -309,7 +302,6 @@ export const LobbySections: React.FC<LobbySectionsProps> = ({
             accent="amber"
             icon={<Crown className="w-4 h-4 text-white" />}
             title="Recommended Games"
-            count={15}
             expanded={expandedSections.recommended}
             onViewAll={() => toggleExpand('recommended')}
             onPrev={() => setRecPage((p) => (p === 0 ? 1 : 0))}
@@ -341,7 +333,6 @@ export const LobbySections: React.FC<LobbySectionsProps> = ({
             accent="rose"
             icon={<Rocket className="w-4 h-4 text-white" />}
             title="Mini games"
-            count={38}
             expanded={expandedSections.minigame}
             onViewAll={() => toggleExpand('minigame')}
             onPrev={() => setMiniPage((p) => (p === 0 ? 1 : 0))}
@@ -358,7 +349,6 @@ export const LobbySections: React.FC<LobbySectionsProps> = ({
             accent="gold"
             icon={<span className="text-[11px] font-black text-white leading-none">777</span>}
             title="Slots"
-            count={slotGames.length}
             expanded={expandedSections.slots}
             onViewAll={() => toggleExpand('slots')}
           />
@@ -373,7 +363,6 @@ export const LobbySections: React.FC<LobbySectionsProps> = ({
             accent="cyan"
             icon={<Fish className="w-4 h-4 text-white" />}
             title="Fishing"
-            count={fishingGames.length}
             expanded={expandedSections.fishing}
             onViewAll={() => toggleExpand('fishing')}
           />
@@ -388,7 +377,6 @@ export const LobbySections: React.FC<LobbySectionsProps> = ({
             accent="emerald"
             icon={<Volleyball className="w-4 h-4 text-white" />}
             title="Sports"
-            count={sportsGames.length}
             expanded={expandedSections.sports}
             onViewAll={() => toggleExpand('sports')}
           />
@@ -403,7 +391,6 @@ export const LobbySections: React.FC<LobbySectionsProps> = ({
             accent="fuchsia"
             icon={<Sparkles className="w-4 h-4 text-white" />}
             title="Casino"
-            count={15}
             expanded={expandedSections.casino}
             onViewAll={() => toggleExpand('casino')}
             onPrev={() => setCasinoPage((p) => (p === 0 ? 1 : 0))}
@@ -561,34 +548,56 @@ export const LobbySections: React.FC<LobbySectionsProps> = ({
         />
 
         {/* Continuously animated demo earnings trend */}
-        <div className="obsidian-card rounded-2xl p-3 sm:p-4 overflow-hidden">
-          <div className="flex items-center justify-between gap-2 mb-2">
+        <div className="obsidian-card earnings-activity-card relative rounded-2xl p-3.5 sm:p-4 overflow-hidden">
+          <div className="relative z-10 flex items-center justify-between gap-2 mb-2.5">
             <div>
-              <div className="text-sm font-bold text-[#F7F1E3]">Earnings activity</div>
-              <div className="text-[10px] text-[#9D927D]">Simulated demo trend · refreshing continuously</div>
-              <div className="mt-1 text-lg font-black tracking-tight text-[#FFE7A0] tabular-nums drop-shadow-[0_0_12px_rgba(255,195,70,.35)]">₹{(earningTrend[earningTrend.length - 1] * 127.5).toLocaleString('en-IN', { maximumFractionDigits: 0 })}</div>
+              <div className="earnings-card-label text-sm font-extrabold tracking-tight text-white">Earnings activity</div>
+              <div className="earnings-card-sub text-[10px] text-[#CBD5E1]">Simulated demo trend · refreshing continuously</div>
+              <div className="earnings-hero-amount mt-1 text-xl sm:text-2xl font-display font-black tracking-tight tabular-nums">
+                ₹{(earningTrend[earningTrend.length - 1] * 127.5).toLocaleString('en-IN', { maximumFractionDigits: 0 })}
+              </div>
             </div>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-2 py-1 text-[10px] font-semibold text-emerald-300">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" /> LIVE DEMO
+            <span className="earnings-live-badge inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-extrabold tracking-wide shrink-0">
+              <span className="w-2 h-2 rounded-full bg-[#A7F3D0] shadow-[0_0_8px_#34D399] animate-pulse" /> LIVE DEMO
             </span>
           </div>
-          <div className="earning-chart-stage relative h-[132px] w-full">
-            <div className="absolute inset-0 flex flex-col justify-between pointer-events-none">
-              {[0, 1, 2, 3].map((line) => <div key={line} className="border-t border-[#E8B548]/10 w-full" />)}
+          <div className="earning-chart-stage relative h-[136px] w-full rounded-xl px-1.5 pt-2 pb-1">
+            <div className="absolute inset-0 flex flex-col justify-between pointer-events-none px-1.5 py-2">
+              {[0, 1, 2, 3].map((line) => <div key={line} className="border-t border-cyan-300/15 w-full" />)}
             </div>
             <svg viewBox="0 0 360 112" preserveAspectRatio="none" className="earning-chart-svg relative w-full h-full overflow-visible" aria-label="Continuously updating simulated earnings trend chart">
               <defs>
+                <linearGradient id="earningLineGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stopColor="#22D3EE" />
+                  <stop offset="50%" stopColor="#FACC15" />
+                  <stop offset="100%" stopColor="#FB7185" />
+                </linearGradient>
                 <linearGradient id="earningAreaFill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#F7C85B" stopOpacity=".34" />
-                  <stop offset="100%" stopColor="#F7C85B" stopOpacity="0" />
+                  <stop offset="0%" stopColor="#38BDF8" stopOpacity=".48" />
+                  <stop offset="55%" stopColor="#A855F7" stopOpacity=".24" />
+                  <stop offset="100%" stopColor="#0F172A" stopOpacity="0" />
                 </linearGradient>
               </defs>
               <path d={chartAreaPath} fill="url(#earningAreaFill)" className="earning-area" />
-              <path d={chartLinePath} fill="none" stroke="#FFD36B" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" className="earning-line" />
-              {earningTrend.map((v, i) => <circle key={`${i}-${Math.round(v)}`} cx={i * (360 / (earningTrend.length - 1))} cy={100 - v} r={i === earningTrend.length - 1 ? 5.5 : 2.8} fill={i === earningTrend.length - 1 ? "#FFFFFF" : "#FFF0B5"} stroke="#D99A2B" strokeWidth="1.8" className={i === earningTrend.length - 1 ? "earning-current-point" : "earning-data-point"} />)}
+              <path d={chartLinePath} fill="none" stroke="url(#earningLineGrad)" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" className="earning-line" />
+              {earningTrend.map((v, i) => (
+                <circle
+                  key={`${i}-${Math.round(v)}`}
+                  cx={i * (360 / (earningTrend.length - 1))}
+                  cy={100 - v}
+                  r={i === earningTrend.length - 1 ? 6 : 3.2}
+                  fill={i === earningTrend.length - 1 ? '#FFFFFF' : '#67E8F9'}
+                  stroke={i === earningTrend.length - 1 ? '#F43F5E' : '#FACC15'}
+                  strokeWidth="2"
+                  className={i === earningTrend.length - 1 ? 'earning-current-point' : 'earning-data-point'}
+                />
+              ))}
             </svg>
           </div>
-          <div className="flex justify-between text-[9px] text-[#8F846E] mt-1"><span>Recent activity</span><span>Auto-refreshing</span></div>
+          <div className="earnings-card-foot relative z-10 flex justify-between text-[10px] font-semibold text-[#C4B5FD] mt-1.5">
+            <span>Recent activity</span>
+            <span>Auto-refreshing</span>
+          </div>
         </div>
 
         {/* Podium Top 3 */}

@@ -1,221 +1,215 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { GameItem } from '../types/game';
+
+const DRAKON_LOGO_SRC = '/assets/aistudio/image_0561538a.png';
+let cachedTransparentDrakonLogo: string | null = null;
+let transparentDrakonLogoPromise: Promise<string> | null = null;
+
+function buildTransparentDrakonLogo(): Promise<string> {
+  if (cachedTransparentDrakonLogo) {
+    return Promise.resolve(cachedTransparentDrakonLogo);
+  }
+  if (transparentDrakonLogoPromise) {
+    return transparentDrakonLogoPromise;
+  }
+  if (typeof window === 'undefined' || typeof document === 'undefined') {
+    return Promise.resolve(DRAKON_LOGO_SRC);
+  }
+
+  transparentDrakonLogoPromise = new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const w = img.naturalWidth;
+        const h = img.naturalHeight;
+        if (!w || !h) {
+          resolve(DRAKON_LOGO_SRC);
+          return;
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        if (!ctx) {
+          resolve(DRAKON_LOGO_SRC);
+          return;
+        }
+        ctx.drawImage(img, 0, 0);
+        const imageData = ctx.getImageData(0, 0, w, h);
+        const data = imageData.data;
+        const total = w * h;
+        const bg = new Uint8Array(total);
+        const queue = new Int32Array(total);
+        let head = 0;
+        let tail = 0;
+
+        const isOuterBlack = (idx: number) => {
+          const o = idx * 4;
+          return Math.max(data[o], data[o + 1], data[o + 2]) <= 28;
+        };
+
+        const enqueueIfBlack = (x: number, y: number) => {
+          const idx = y * w + x;
+          if (!bg[idx] && isOuterBlack(idx)) {
+            bg[idx] = 1;
+            queue[tail++] = idx;
+          }
+        };
+
+        for (let x = 0; x < w; x++) {
+          enqueueIfBlack(x, 0);
+          enqueueIfBlack(x, h - 1);
+        }
+        for (let y = 0; y < h; y++) {
+          enqueueIfBlack(0, y);
+          enqueueIfBlack(w - 1, y);
+        }
+
+        while (head < tail) {
+          const idx = queue[head++];
+          const x = idx % w;
+          const y = (idx - x) / w;
+          if (x > 0) enqueueIfBlack(x - 1, y);
+          if (x + 1 < w) enqueueIfBlack(x + 1, y);
+          if (y > 0) enqueueIfBlack(x, y - 1);
+          if (y + 1 < h) enqueueIfBlack(x, y + 1);
+        }
+
+        // Clear exterior black pixels and feather 2px anti-aliased fringe cleanly
+        const nearBg = new Uint8Array(total);
+        for (let idx = 0; idx < total; idx++) {
+          if (bg[idx]) {
+            data[idx * 4 + 3] = 0;
+            continue;
+          }
+          const x = idx % w;
+          const y = (idx - x) / w;
+          for (let dy = -2; dy <= 2; dy++) {
+            const ny = y + dy;
+            if (ny < 0 || ny >= h) continue;
+            for (let dx = -2; dx <= 2; dx++) {
+              const nx = x + dx;
+              if (nx >= 0 && nx < w && bg[ny * w + nx]) {
+                nearBg[idx] = 1;
+                break;
+              }
+            }
+            if (nearBg[idx]) break;
+          }
+        }
+
+        for (let idx = 0; idx < total; idx++) {
+          if (!nearBg[idx]) continue;
+          const o = idx * 4;
+          const lum = Math.max(data[o], data[o + 1], data[o + 2]);
+          if (lum < 72) {
+            const factor = Math.max(0, Math.min(1, (lum - 20) / 52));
+            const alpha = Math.round(data[o + 3] * factor);
+            if (alpha <= 6) {
+              data[o + 3] = 0;
+            } else {
+              const boost = 255 / Math.max(alpha, 56);
+              data[o] = Math.min(255, Math.round(data[o] * boost));
+              data[o + 1] = Math.min(255, Math.round(data[o + 1] * boost));
+              data[o + 2] = Math.min(255, Math.round(data[o + 2] * boost));
+              data[o + 3] = alpha;
+            }
+          }
+        }
+
+        ctx.putImageData(imageData, 0, 0);
+
+        let minX = w;
+        let minY = h;
+        let maxX = -1;
+        let maxY = -1;
+        for (let y = 0; y < h; y++) {
+          for (let x = 0; x < w; x++) {
+            if (data[(y * w + x) * 4 + 3] > 8) {
+              if (x < minX) minX = x;
+              if (y < minY) minY = y;
+              if (x > maxX) maxX = x;
+              if (y > maxY) maxY = y;
+            }
+          }
+        }
+
+        if (maxX >= minX && maxY >= minY) {
+          const cropW = maxX - minX + 1;
+          const cropH = maxY - minY + 1;
+          const out = document.createElement('canvas');
+          out.width = cropW;
+          out.height = cropH;
+          const outCtx = out.getContext('2d');
+          if (outCtx) {
+            outCtx.drawImage(canvas, minX, minY, cropW, cropH, 0, 0, cropW, cropH);
+            const result = out.toDataURL('image/png');
+            cachedTransparentDrakonLogo = result;
+            resolve(result);
+            return;
+          }
+        }
+
+        const fallback = canvas.toDataURL('image/png');
+        cachedTransparentDrakonLogo = fallback;
+        resolve(fallback);
+      } catch {
+        resolve(DRAKON_LOGO_SRC);
+      }
+    };
+    img.onerror = () => resolve(DRAKON_LOGO_SRC);
+    img.src = DRAKON_LOGO_SRC;
+  });
+
+  return transparentDrakonLogoPromise;
+}
+
+if (typeof window !== 'undefined') {
+  void buildTransparentDrakonLogo();
+}
 
 export const DrakonMaxLogo: React.FC<{ compact?: boolean; variant?: 'default' | 'header' | 'banner' }> = ({
   compact,
   variant = 'default',
 }) => {
-  const uid = React.useId().replace(/:/g, '');
+  const [logoSrc, setLogoSrc] = useState<string>(() => cachedTransparentDrakonLogo || DRAKON_LOGO_SRC);
+  const [cutoutReady, setCutoutReady] = useState<boolean>(() => Boolean(cachedTransparentDrakonLogo));
+
+  useEffect(() => {
+    if (variant !== 'header' && variant !== 'banner') return;
+    if (cachedTransparentDrakonLogo) {
+      setLogoSrc(cachedTransparentDrakonLogo);
+      setCutoutReady(true);
+      return;
+    }
+    let active = true;
+    void buildTransparentDrakonLogo().then((resolved) => {
+      if (active) {
+        setLogoSrc(resolved);
+        setCutoutReady(true);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, [variant]);
 
   if (variant === 'header' || variant === 'banner') {
     const isBanner = variant === 'banner';
     return (
       <div className={`${isBanner ? 'drakon-banner-brand' : 'drakon-header-brand'} flex items-center gap-2 shrink-0 select-none`}>
-        <span className={`${isBanner ? 'drakon-banner-emblem' : 'drakon-header-emblem'} relative flex items-center justify-center shrink-0`}>
-          <svg width={compact ? 32 : 36} height={compact ? 32 : 36} viewBox="0 0 64 64" fill="none" aria-hidden="true">
-            <defs>
-              <clipPath id={`drkBadgeClip-${uid}`}>
-                <circle cx="32" cy="32" r="27.2" />
-              </clipPath>
-              <linearGradient id={`drkGoldRing-${uid}`} x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#FFF7C2" />
-                <stop offset="28%" stopColor="#FACC15" />
-                <stop offset="62%" stopColor="#EA8C14" />
-                <stop offset="100%" stopColor="#92400E" />
-              </linearGradient>
-              <radialGradient id={`drkCosmos-${uid}`} cx="52%" cy="42%" r="60%">
-                <stop offset="0%" stopColor="#38BDF8" />
-                <stop offset="40%" stopColor="#1D4ED8" />
-                <stop offset="78%" stopColor="#0B1F6A" />
-                <stop offset="100%" stopColor="#03071E" />
-              </radialGradient>
-              <radialGradient id={`drkEarth-${uid}`} cx="48%" cy="30%" r="62%">
-                <stop offset="0%" stopColor="#67E8F9" />
-                <stop offset="38%" stopColor="#0284C7" />
-                <stop offset="100%" stopColor="#082F6E" />
-              </radialGradient>
-              <linearGradient id={`drkBlueScale-${uid}`} x1="12" y1="14" x2="48" y2="40" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#7DD3FC" />
-                <stop offset="40%" stopColor="#0284C7" />
-                <stop offset="78%" stopColor="#1D4ED8" />
-                <stop offset="100%" stopColor="#0F172A" />
-              </linearGradient>
-              <linearGradient id={`drkGoldHorn-${uid}`} x1="10" y1="6" x2="40" y2="54" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#FFF9D2" />
-                <stop offset="36%" stopColor="#FDE047" />
-                <stop offset="74%" stopColor="#F59E0B" />
-                <stop offset="100%" stopColor="#9A3412" />
-              </linearGradient>
-              <linearGradient id={`drkRoar-${uid}`} x1="36" y1="22" x2="48" y2="33" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#7F1D1D" />
-                <stop offset="55%" stopColor="#EF4444" />
-                <stop offset="100%" stopColor="#FACC15" />
-              </linearGradient>
-              <linearGradient id={`drkRibbon-${uid}`} x1="12" y1="48" x2="52" y2="54" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#7F1D1D" />
-                <stop offset="50%" stopColor="#DC2626" />
-                <stop offset="100%" stopColor="#7F1D1D" />
-              </linearGradient>
-            </defs>
-
-            {/* Path 1: Outer black-trimmed gold emblem ring */}
-            <path
-              d="M32 2C15.43 2 2 15.43 2 32C2 48.57 15.43 62 32 62C48.57 62 62 48.57 62 32C62 15.43 48.57 2 32 2ZM32 5.4C46.69 5.4 58.6 17.31 58.6 32C58.6 46.69 46.69 58.6 32 58.6C17.31 58.6 5.4 46.69 5.4 32C5.4 17.31 17.31 5.4 32 5.4Z"
-              fill={`url(#drkGoldRing-${uid})`}
-              stroke="#451A03"
-              strokeWidth="0.9"
-            />
-
-            {/* Path 2: Cosmic electric-blue backdrop */}
-            <path
-              d="M32 4.8C47.02 4.8 59.2 16.98 59.2 32C59.2 47.02 47.02 59.2 32 59.2C16.98 59.2 4.8 47.02 4.8 32C4.8 16.98 16.98 4.8 32 4.8Z"
-              fill={`url(#drkCosmos-${uid})`}
-            />
-
-            <g clipPath={`url(#drkBadgeClip-${uid})`}>
-              {/* Lightning / cosmic glow */}
-              <path
-                d="M7 33L14 28L11 36L19 31M49 14L53 19L50 22L57 25"
-                stroke="#67E8F9"
-                strokeWidth="1.2"
-                strokeLinecap="round"
-                opacity="0.7"
-              />
-              <circle cx="49" cy="11.5" r="1.4" fill="#E0F9FF" />
-              <circle cx="54" cy="16" r="0.9" fill="#BAE6FD" />
-
-              {/* Glowing Earth globe */}
-              <path
-                d="M15 47C18 33 30 25 43 27C52 28.5 58 35 60 44L56 56H14L15 47Z"
-                fill={`url(#drkEarth-${uid})`}
-                stroke="#67E8F9"
-                strokeWidth="1.1"
-              />
-              <path
-                d="M27 32C30 30.5 34 31.5 35 34C32 36 28 37 26 35C25 34 25.8 32.6 27 32ZM41 31C46 31.5 51 35 53 39C49 41 44 40 41 37C39.5 35.5 39.5 31 41 31Z"
-                fill="#4ADE80"
-                opacity="0.9"
-              />
-
-              {/* Golden orbital swoosh + horizon sun flare */}
-              <path
-                d="M6 46C18 52 44 49 56 36C58.5 33.5 55.5 31 51 30.5C57.5 30.2 61 33.5 57.5 37.8C47 50.5 19 54 6 48Z"
-                fill={`url(#drkGoldHorn-${uid})`}
-                opacity="0.95"
-              />
-              <circle cx="50.5" cy="30.5" r="2.6" fill="#FFFBEB" />
-
-              {/* Dragon golden dorsal spines */}
-              <path
-                d="M9 36L5.5 32L10.5 31L7.5 26L13 26L10.5 20.5L16.5 21.5L15 16L21.5 17.5L21 12.5L27 14.5L22 24L14 35Z"
-                fill={`url(#drkGoldHorn-${uid})`}
-                stroke="#78350F"
-                strokeWidth="0.6"
-                strokeLinejoin="round"
-              />
-
-              {/* Dragon armored blue neck & roaring head */}
-              <path
-                d="M11 39C12 27 19 17 28 13.5C33.5 11.4 39.5 11.5 44.5 14.2L49.5 17.2C51.2 18.2 51.6 20.2 49.8 21.2L44.5 21.8L41.5 21.2C44 22.8 46.8 25.8 46.2 28.4C45.7 30.4 43.2 30.2 41 28.2L36.5 24.4C35.2 23.3 33.6 24.4 32.8 26C30.8 29.8 29.2 33.8 28.5 38.5L11 39Z"
-                fill={`url(#drkBlueScale-${uid})`}
-                stroke="#082F49"
-                strokeWidth="0.9"
-                strokeLinejoin="round"
-              />
-
-              {/* Dragon glowing inner mouth & fangs */}
-              <path
-                d="M37 20.8L49.2 20.8L45.2 28.4L36.8 24.2Z"
-                fill={`url(#drkRoar-${uid})`}
-              />
-              <path
-                d="M39.5 20.8L41 23.2L42.5 20.8L44.2 23.4L45.8 20.8L47.5 23.2L49 20.8M39 25.4L40.6 23.6L42.2 26.6L43.8 24.6L45.2 27.6"
-                stroke="#FFFBEB"
-                strokeWidth="1.05"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-
-              {/* Dragon golden segmented belly plates */}
-              <path
-                d="M21 38C22 31.5 24.8 25.5 29.5 21.5L32.8 23.8C29 27.5 27.2 32.5 26.8 38Z"
-                fill={`url(#drkGoldHorn-${uid})`}
-                stroke="#92400E"
-                strokeWidth="0.7"
-              />
-
-              {/* Dragon fiery eye & cyan brow scales */}
-              <path
-                d="M27.5 16.2L34.5 13.8L40 15.8L45.5 17.8"
-                stroke="#7DD3FC"
-                strokeWidth="1.4"
-                strokeLinecap="round"
-              />
-              <path
-                d="M36.5 17.8L41.4 17.3L39.6 19.6Z"
-                fill="#FF4500"
-              />
-              <circle cx="39.3" cy="18.3" r="0.85" fill="#FEF08A" />
-
-              {/* Dragon twin swept golden horns */}
-              <path
-                d="M28.8 13.8C24.2 10.6 18.8 7.6 14 4.8C17.2 8.2 21.6 11.4 26.5 14.8ZM32.5 12.6C28.8 9.2 25 6.4 21 3.8C23.8 7 27.2 10 30.8 13.4Z"
-                fill={`url(#drkGoldHorn-${uid})`}
-                stroke="#78350F"
-                strokeWidth="0.65"
-                strokeLinejoin="round"
-              />
-
-              {/* Dragon blue-and-gold clawed forepaw */}
-              <path
-                d="M9.5 39C12 34 18 31.8 23.5 33.8C26.5 34.8 28.5 37.5 28.5 40.5L25 39.5L22.5 42L19 39.8L16 43L12.5 40.2L9.5 39Z"
-                fill={`url(#drkBlueScale-${uid})`}
-                stroke="#0C4A6E"
-                strokeWidth="0.8"
-                strokeLinejoin="round"
-              />
-              <path
-                d="M12.5 39.8L10 45.2L14.5 41.2ZM18.6 39.4L18 45.8L21.4 40.5ZM24.2 38.6L26 44.2L27.6 39.5Z"
-                fill={`url(#drkGoldHorn-${uid})`}
-                stroke="#78350F"
-                strokeWidth="0.55"
-                strokeLinejoin="round"
-              />
-
-              {/* Crimson & gold bottom ribbon */}
-              <path
-                d="M12 46.5C22 49.5 42 49.5 52 46.5L49.5 52.2C40 54.6 24 54.6 14.5 52.2Z"
-                fill={`url(#drkRibbon-${uid})`}
-                stroke={`url(#drkGoldRing-${uid})`}
-                strokeWidth="1.2"
-                strokeLinejoin="round"
-              />
-
-              {/* Jeweled golden 3-point crown */}
-              <path
-                d="M23.5 46.2L21.5 37.5L27.2 41.2L32 34.8L36.8 41.2L42.5 37.5L40.5 46.2Z"
-                fill={`url(#drkGoldHorn-${uid})`}
-                stroke="#78350F"
-                strokeWidth="0.8"
-                strokeLinejoin="round"
-              />
-              <path d="M32 38.5L34 41.6L32 44.6L30 41.6Z" fill="#2563EB" stroke="#BAE6FD" strokeWidth="0.5" />
-              <path d="M25.5 41.2L26.9 43L25.5 44.6L24.1 43Z" fill="#DC2626" stroke="#FECDD3" strokeWidth="0.4" />
-              <path d="M38.5 41.2L39.9 43L38.5 44.6L37.1 43Z" fill="#DC2626" stroke="#FECDD3" strokeWidth="0.4" />
-
-              {/* Bottom golden center star & laurel accents */}
-              <path
-                d="M32 54.2L33.1 56.4L35.5 56.7L33.7 58.3L34.2 60.6L32 59.5L29.8 60.6L30.3 58.3L28.5 56.7L30.9 56.4Z"
-                fill="#FDE047"
-              />
-              <path
-                d="M26 57.5C22 57 19 55.2 17 53M38 57.5C42 57 45 55.2 47 53"
-                stroke="#FACC15"
-                strokeWidth="1.3"
-                strokeLinecap="round"
-              />
-            </g>
-          </svg>
+        <span
+          className={`${isBanner ? 'drakon-banner-emblem' : 'drakon-header-emblem'} relative flex items-center justify-center shrink-0 overflow-visible ${
+            compact ? 'w-[54px] h-[38px]' : 'w-[64px] h-[44px]'
+          }`}
+        >
+          <img
+            src={logoSrc}
+            alt="Drakon Max dragon emblem"
+            className={`drakon-crest-img w-full h-full object-contain transition-opacity duration-150 ${
+              cutoutReady ? 'opacity-100' : 'opacity-0'
+            }`}
+          />
         </span>
         <span className="drakon-header-wordmark flex items-baseline gap-1 font-display italic font-extrabold tracking-tight leading-none">
           <span className={`${isBanner ? 'drakon-banner-word-main' : 'drakon-word-main'} text-[18px] sm:text-[20px]`}>DRAKON</span>
@@ -482,7 +476,7 @@ export const GameTileArtwork: React.FC<{ game: GameItem }> = ({ game }) => {
     switch (artKey) {
       case 'limbo':
         return (
-          <svg viewBox="0 0 160 180" className="w-full h-full" aria-hidden="true">
+          <svg viewBox="0 0 160 180" preserveAspectRatio="xMidYMid slice" className="w-full h-full" aria-hidden="true">
             <defs>
               <linearGradient id="limboBg" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stopColor="#38BDF8" />
@@ -509,7 +503,7 @@ export const GameTileArtwork: React.FC<{ game: GameItem }> = ({ game }) => {
         );
       case 'sugar-daddy':
         return (
-          <svg viewBox="0 0 160 180" className="w-full h-full" aria-hidden="true">
+          <svg viewBox="0 0 160 180" preserveAspectRatio="xMidYMid slice" className="w-full h-full" aria-hidden="true">
             <defs>
               <linearGradient id="sugarBg" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0%" stopColor="#F472B6" />
@@ -535,7 +529,7 @@ export const GameTileArtwork: React.FC<{ game: GameItem }> = ({ game }) => {
       case 'aviafly-2':
       case 'avia-fly':
         return (
-          <svg viewBox="0 0 160 180" className="w-full h-full" aria-hidden="true">
+          <svg viewBox="0 0 160 180" preserveAspectRatio="xMidYMid slice" className="w-full h-full" aria-hidden="true">
             <defs>
               <linearGradient id="aviaBg" x1="0" y1="0" x2="0.4" y2="1">
                 <stop offset="0%" stopColor="#0EA5E9" />
@@ -588,7 +582,7 @@ export const GameTileArtwork: React.FC<{ game: GameItem }> = ({ game }) => {
         );
       case 'ballonix':
         return (
-          <svg viewBox="0 0 160 180" className="w-full h-full" aria-hidden="true">
+          <svg viewBox="0 0 160 180" preserveAspectRatio="xMidYMid slice" className="w-full h-full" aria-hidden="true">
             <defs>
               <linearGradient id="balBg" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stopColor="#60A5FA" />
@@ -613,7 +607,7 @@ export const GameTileArtwork: React.FC<{ game: GameItem }> = ({ game }) => {
       case 'chicken-coin':
       case 'chicken-royal':
         return (
-          <svg viewBox="0 0 160 180" className="w-full h-full" aria-hidden="true">
+          <svg viewBox="0 0 160 180" preserveAspectRatio="xMidYMid slice" className="w-full h-full" aria-hidden="true">
             <defs>
               <linearGradient id={`chkBg-${artKey}`} x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stopColor={accentFrom} />
@@ -645,7 +639,7 @@ export const GameTileArtwork: React.FC<{ game: GameItem }> = ({ game }) => {
         );
       case 'coin-flip':
         return (
-          <svg viewBox="0 0 160 180" className="w-full h-full" aria-hidden="true">
+          <svg viewBox="0 0 160 180" preserveAspectRatio="xMidYMid slice" className="w-full h-full" aria-hidden="true">
             <defs>
               <linearGradient id="cfBg" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0%" stopColor="#F43F5E" />
@@ -665,7 +659,7 @@ export const GameTileArtwork: React.FC<{ game: GameItem }> = ({ game }) => {
         );
       case 'hot-mines':
         return (
-          <svg viewBox="0 0 160 180" className="w-full h-full" aria-hidden="true">
+          <svg viewBox="0 0 160 180" preserveAspectRatio="xMidYMid slice" className="w-full h-full" aria-hidden="true">
             <defs>
               <linearGradient id="hmBg" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stopColor="#FBBF24" />
@@ -691,7 +685,7 @@ export const GameTileArtwork: React.FC<{ game: GameItem }> = ({ game }) => {
         );
       case 'crash':
         return (
-          <svg viewBox="0 0 160 180" className="w-full h-full" aria-hidden="true">
+          <svg viewBox="0 0 160 180" preserveAspectRatio="xMidYMid slice" className="w-full h-full" aria-hidden="true">
             <defs>
               <linearGradient id="crashBg" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0%" stopColor="#0F172A" />
@@ -745,7 +739,7 @@ export const GameTileArtwork: React.FC<{ game: GameItem }> = ({ game }) => {
       case 'mine-slot-2':
       case 'frog-jump':
         return (
-          <svg viewBox="0 0 160 180" className="w-full h-full" aria-hidden="true">
+          <svg viewBox="0 0 160 180" preserveAspectRatio="xMidYMid slice" className="w-full h-full" aria-hidden="true">
             <defs>
               <linearGradient id={`natBg-${artKey}`} x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stopColor={accentFrom} />
@@ -783,7 +777,7 @@ export const GameTileArtwork: React.FC<{ game: GameItem }> = ({ game }) => {
       case 'golden-shark':
       case 'ocean-hunter':
         return (
-          <svg viewBox="0 0 160 180" className="w-full h-full" aria-hidden="true">
+          <svg viewBox="0 0 160 180" preserveAspectRatio="xMidYMid slice" className="w-full h-full" aria-hidden="true">
             <defs>
               <linearGradient id={`seaBg-${artKey}`} x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stopColor={accentFrom} />
@@ -807,7 +801,7 @@ export const GameTileArtwork: React.FC<{ game: GameItem }> = ({ game }) => {
       case 'hamster-run':
       case 'drop-billionaire':
         return (
-          <svg viewBox="0 0 160 180" className="w-full h-full" aria-hidden="true">
+          <svg viewBox="0 0 160 180" preserveAspectRatio="xMidYMid slice" className="w-full h-full" aria-hidden="true">
             <defs>
               <linearGradient id={`arcBg-${artKey}`} x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0%" stopColor={accentFrom} />
@@ -861,7 +855,7 @@ export const GameTileArtwork: React.FC<{ game: GameItem }> = ({ game }) => {
         );
       case 'sports-moto':
         return (
-          <svg viewBox="0 0 160 180" className="w-full h-full" aria-hidden="true">
+          <svg viewBox="0 0 160 180" preserveAspectRatio="xMidYMid slice" className="w-full h-full" aria-hidden="true">
             <defs>
               <linearGradient id="motoBg" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0%" stopColor="#FF5F1F" />
@@ -914,7 +908,7 @@ export const GameTileArtwork: React.FC<{ game: GameItem }> = ({ game }) => {
         );
       default:
         return (
-          <svg viewBox="0 0 160 180" className="w-full h-full" aria-hidden="true">
+          <svg viewBox="0 0 160 180" preserveAspectRatio="xMidYMid slice" className="w-full h-full" aria-hidden="true">
             <defs>
               <linearGradient id={`defBg-${artKey}`} x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0%" stopColor={accentFrom} />
