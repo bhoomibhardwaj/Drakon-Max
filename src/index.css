@@ -679,42 +679,6 @@ html.theme-light .theme-light-shell header .font-display {
 html.theme-light .activity-hub-view {
   color: #302719;
 }
-html.theme-light .activity-hub-view > div:first-child {
-  background: linear-gradient(145deg, #FFFDF7 0%, #F8F0DE 52%, #FFF9EB 100%) !important;
-  border-color: rgba(173,126,43,.32) !important;
-  box-shadow: inset 0 1px 0 #fff, 0 10px 24px rgba(105,76,28,.10);
-}
-html.theme-light .activity-hub-view > div:first-child [class*="text-[#9A9182]"],
-html.theme-light .activity-hub-view > div:first-child [class*="text-[#9A907C]"],
-html.theme-light .activity-hub-view > div:first-child [class*="text-[#C7BFA9]"],
-html.theme-light .activity-hub-view > div:first-child [class*="text-[#8E8677]"],
-html.theme-light .activity-hub-view > div:first-child [class*="text-[#6E675A]"] {
-  color: #665438 !important;
-  opacity: 1 !important;
-}
-html.theme-light .activity-hub-view > div:first-child [class*="text-[#F5EFE2]"] {
-  color: #332718 !important;
-}
-html.theme-light .activity-hub-view > div:first-child [class*="text-[#F5C542]"],
-html.theme-light .activity-hub-view > div:first-child [class*="text-[#FCE39A]"] {
-  color: #80520D !important;
-}
-html.theme-light .activity-hub-view > div:nth-child(2) button {
-  background: linear-gradient(145deg, #FFFFFF, #F7F0E2) !important;
-  border-color: rgba(160,119,48,.28) !important;
-  box-shadow: 0 5px 14px rgba(105,76,28,.07);
-}
-html.theme-light .activity-hub-view > div:nth-child(2) button [class*="text-[#F5EFE2]"] {
-  color: #342A1B !important;
-}
-html.theme-light .activity-hub-view > div:nth-child(2) button [class*="text-[#8E8677]"] {
-  color: #625744 !important;
-  opacity: 1 !important;
-}
-html.theme-light .activity-hub-view > div:nth-child(2) button:hover {
-  border-color: rgba(178,128,38,.55) !important;
-  background: #FFF9EC !important;
-}
 /* Muted copy and small labels in the activity view must remain readable. */
 html.theme-light .activity-hub-view [class*="text-[#A89F8D]"],
 html.theme-light .activity-hub-view [class*="text-[#C8BEA8]"],
@@ -790,36 +754,11 @@ html.theme-light .theme-light-shell .account-hub-view [class*="text-[#8E817D]"] 
   color: #62513A !important;
   opacity: 1 !important;
 }
-/* Warm, richer surfaces replace the washed-out cream panels. */
-html.theme-light .theme-light-shell .account-hub-view > section:first-child {
-  background: linear-gradient(135deg, #FFF8E8 0%, #F4E3BF 48%, #FFFDF7 100%) !important;
-  border-color: rgba(164,111,28,.38) !important;
-  box-shadow: inset 0 1px 0 #fff, 0 10px 26px rgba(112,75,20,.13) !important;
-}
-html.theme-light .theme-light-shell .account-hub-view > section:first-child .rounded-xl.bg-white\/\[\.08\] {
-  background: rgba(255,255,255,.72) !important;
-  border-color: rgba(154,111,42,.22) !important;
-}
-html.theme-light .theme-light-shell .account-hub-view > div.grid.grid-cols-2 button,
-html.theme-light .theme-light-shell .account-hub-view > section:nth-of-type(2),
-html.theme-light .theme-light-shell .account-hub-view > section:nth-of-type(3) {
+html.theme-light .theme-light-shell .account-hub-view > div.grid.grid-cols-2 button {
   background: linear-gradient(145deg, #FFFEFA, #F5EBD7) !important;
   border-color: rgba(157,112,43,.30) !important;
   box-shadow: 0 6px 18px rgba(112,75,20,.075);
 }
-html.theme-light .theme-light-shell .account-hub-view > section:nth-of-type(2) button {
-  border-bottom-color: rgba(133,96,42,.18) !important;
-}
-html.theme-light .theme-light-shell .account-hub-view > section:nth-of-type(2) button:hover,
-html.theme-light .theme-light-shell .account-hub-view > section:nth-of-type(3) button:hover {
-  background: rgba(230,184,91,.16) !important;
-}
-html.theme-light .theme-light-shell .activity-hub-view > div:first-child {
-  background: linear-gradient(135deg, #FFF8E8 0%, #F4E3BF 52%, #FFFDF7 100%) !important;
-  border-color: rgba(164,111,28,.38) !important;
-  box-shadow: inset 0 1px 0 #fff, 0 10px 26px rgba(112,75,20,.12) !important;
-}
-html.theme-light .theme-light-shell .activity-hub-view > div:nth-child(2) button,
 html.theme-light .theme-light-shell .activity-hub-view > div:nth-child(3) button {
   box-shadow: 0 7px 18px rgba(112,75,20,.10);
 }
@@ -1008,21 +947,12 @@ html.theme-light .theme-light-shell .activity-hub-view,
 html.theme-light .theme-light-shell .account-hub-view {
   color: #49366D !important;
 }
-html.theme-light .theme-light-shell .activity-hub-view > div:first-child,
-html.theme-light .theme-light-shell .account-hub-view > section:first-child {
-  background: linear-gradient(135deg, rgba(255,222,239,.96), rgba(229,225,255,.94) 52%, rgba(215,241,255,.96)) !important;
-  border-color: rgba(151,112,204,.38) !important;
-  box-shadow: inset 0 1px 0 #fff, 0 12px 28px rgba(123,91,177,.15) !important;
-}
 html.theme-light .theme-light-shell .activity-hub-view button,
 html.theme-light .theme-light-shell .account-hub-view button {
   border-color: rgba(148,112,197,.28);
 }
-html.theme-light .theme-light-shell .activity-hub-view > div:nth-child(2) button,
 html.theme-light .theme-light-shell .activity-hub-view > div:nth-child(3) button,
-html.theme-light .theme-light-shell .account-hub-view > div.grid.grid-cols-2 button,
-html.theme-light .theme-light-shell .account-hub-view > section:nth-of-type(2),
-html.theme-light .theme-light-shell .account-hub-view > section:nth-of-type(3) {
+html.theme-light .theme-light-shell .account-hub-view > div.grid.grid-cols-2 button {
   background: linear-gradient(140deg, rgba(255,255,255,.96), rgba(239,230,255,.88) 54%, rgba(225,244,255,.90)) !important;
   border-color: rgba(150,116,204,.34) !important;
   box-shadow: 0 7px 20px rgba(117,91,175,.12) !important;
@@ -1080,43 +1010,7 @@ html.theme-light .theme-light-shell {
   background: transparent !important;
   color: #49346F !important;
 }
-/* Agency hero: replace the inline near-black radial gradient from the supplied screenshot. */
-html.theme-light .agency-commission-card {
-  background:
-    radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.98) 0%, rgba(255,226,242,.96) 34%, transparent 67%),
-    linear-gradient(135deg,#FCE7F3 0%,#EDE5FF 48%,#DFF5FF 100%) !important;
-  border: 1px solid rgba(165,119,214,.42) !important;
-  box-shadow: 0 16px 38px rgba(133,100,185,.20), inset 0 1px 0 rgba(255,255,255,.98) !important;
-}
-html.theme-light .agency-stats-panel {
-  background: linear-gradient(135deg,rgba(255,255,255,.94),rgba(239,232,255,.94),rgba(225,246,255,.94)) !important;
-  border: 1px solid rgba(151,119,205,.34) !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.98), 0 8px 22px rgba(125,103,174,.10) !important;
-}
-html.theme-light .agency-commission-card [class*="text-[#FFF6DC]"],
-html.theme-light .agency-commission-card [class*="text-[#F5EFE2]"] {
-  color: #49346F !important;
-}
-html.theme-light .agency-commission-card [class*="text-[#C7BFA9]"],
-html.theme-light .agency-commission-card [class*="text-[#9A9182]"] {
-  color: #786493 !important;
-}
-html.theme-light .agency-commission-card .font-mono {
-  color: #593D86 !important;
-}
-html.theme-light .agency-stats-panel [class*="text-[#F5EFE2]"] {
-  color: #523A79 !important;
-}
-html.theme-light .agency-stats-panel [class*="text-[#9A9182]"] {
-  color: #76618F !important;
-}
-html.theme-light .agency-commission-card .agency-stats-heading {
-  background: linear-gradient(100deg,#FFD5E9 0%,#DCCEFF 50%,#BFEAFF 100%) !important;
-  color: #513775 !important;
-}
-html.theme-light .agency-commission-card .agency-stats-heading span {
-  color: #513775 !important;
-}
+
 /* Remove dark fills from all common utility-class surfaces in light mode. */
 html.theme-light [class*="bg-[#1D1A16]"],
 html.theme-light [class*="bg-[#1E1B16]"],
@@ -1284,17 +1178,7 @@ html.theme-light .earning-chart-stage {
   box-shadow: inset 0 1px 0 rgba(255,255,255,.98),0 12px 26px rgba(126,91,174,.16) !important;
   backdrop-filter: blur(18px) saturate(155%) !important;
 }
-/* Agency commission card and reward caption bars. */
-html.theme-light .agency-commission-card,
-html.theme-light .agency-stats-panel {
-  background: linear-gradient(135deg,#FFE5F1,#EAE0FF 54%,#DDF4FF) !important;
-  color: #4D3273 !important;
-  border-color: rgba(143,107,190,.38) !important;
-}
-html.theme-light .agency-stats-heading {
-  background: linear-gradient(100deg,#FFBBD9,#D6C1FF 52%,#AEE6FF) !important;
-  color: #4B2D70 !important;
-}
+
 /* Game modal headers, result panels, mines tiles, betting controls. */
 html.theme-light [class*="rounded"][class*="border"][class*="bg-[#"] {
   color: var(--lm-ink) !important;
@@ -1857,5 +1741,1099 @@ html.theme-light .theme-light-shell .category-rail > .category-rail-btn:nth-chil
   box-shadow: inset 0 2px 1px rgba(252, 231, 243, 0.62), 0 4px 0 #581C87, 0 9px 18px -4px rgba(219, 39, 119, 0.52) !important;
 }
 
+/* Vibrant 3D glassmorphic jewel SectionHeader title badges + 3D icon orbs (Dark & Light modes) */
+@keyframes section-pill-glint {
+  0%, 70%, 100% { transform: translateX(-140%) skewX(-20deg); opacity: 0; }
+  76% { opacity: 0.55; }
+  92% { transform: translateX(220%) skewX(-20deg); opacity: 0; }
+}
+
+.section-title-pill,
+html.theme-light .section-title-pill,
+html.theme-light .theme-light-shell .section-title-pill {
+  border-width: 1.5px !important;
+  border-style: solid !important;
+  padding: 5px 12px 5px 6px !important;
+  border-radius: 16px !important;
+  -webkit-backdrop-filter: blur(16px) saturate(200%);
+  backdrop-filter: blur(16px) saturate(200%);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, filter 0.25s ease;
+}
+.section-title-pill:hover,
+html.theme-light .section-title-pill:hover,
+html.theme-light .theme-light-shell .section-title-pill:hover {
+  transform: translateY(-2px) scale(1.02);
+  filter: brightness(1.07) saturate(1.1);
+}
+.section-title-pill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.48) 0%, rgba(255, 255, 255, 0.14) 36%, transparent 62%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.18), transparent 45%, rgba(0, 0, 0, 0.22));
+}
+.section-title-pill::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: 0;
+  width: 38%;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+  transform: translateX(-140%) skewX(-20deg);
+  animation: section-pill-glint 6.5s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .section-title-pill::after { animation: none; }
+}
+
+.section-title-pill .section-icon-orb,
+html.theme-light .section-title-pill .section-icon-orb,
+html.theme-light .theme-light-shell .section-title-pill .section-icon-orb {
+  width: 30px !important;
+  height: 30px !important;
+  background:
+    radial-gradient(circle at 28% 24%, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.22) 48%, rgba(0, 0, 0, 0.28) 100%) !important;
+  border: 1.5px solid rgba(255, 245, 190, 0.85) !important;
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.78),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.35),
+    0 3px 8px rgba(0, 0, 0, 0.38),
+    0 0 10px rgba(255, 230, 130, 0.42) !important;
+  color: #FFFFFF !important;
+}
+.section-title-pill .section-icon-orb svg {
+  filter: drop-shadow(0 1.5px 2px rgba(0, 0, 0, 0.55));
+}
+.section-title-pill .lottery-eight-orb,
+html.theme-light .section-title-pill .lottery-eight-orb,
+html.theme-light .theme-light-shell .section-title-pill .lottery-eight-orb {
+  width: 22px !important;
+  height: 22px !important;
+  background: radial-gradient(circle at 30% 25%, #FFF49E 0%, #FF3B8B 36%, #7C3AED 74%, #2E1065 100%) !important;
+  border: 1.5px solid #FFE885 !important;
+  box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.75), 0 3px 6px rgba(0, 0, 0, 0.45) !important;
+  color: #FFFFFF !important;
+  text-shadow: 0 1.5px 3px rgba(0, 0, 0, 0.9) !important;
+}
+.section-title-pill .section-title-text,
+html.theme-light .section-title-pill .section-title-text,
+html.theme-light .theme-light-shell .section-title-pill .section-title-text {
+  font-style: italic;
+  letter-spacing: 0.015em;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.72), 0 0 12px rgba(255, 255, 255, 0.24) !important;
+}
+.section-title-pill .section-count-chip,
+html.theme-light .section-title-pill .section-count-chip,
+html.theme-light .theme-light-shell .section-title-pill .section-count-chip {
+  background: linear-gradient(180deg, #FFF8C8 0%, #FACC15 55%, #EA8C14 100%) !important;
+  border: 1px solid #FFFDF0 !important;
+  box-shadow: inset 0 1px 0 #FFFFFF, 0 2px 6px rgba(0, 0, 0, 0.35) !important;
+  color: #3D1A02 !important;
+  -webkit-text-fill-color: #3D1A02 !important;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55) !important;
+}
+
+/* Section Accent Palettes — Multi-Tone Prism Jewels */
+.section-title-pill.section-accent-violet,
+html.theme-light .theme-light-shell .section-title-pill.section-accent-violet {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(255, 132, 226, 0.55), transparent 46%),
+    radial-gradient(circle at 88% 82%, rgba(56, 189, 248, 0.42), transparent 48%),
+    linear-gradient(135deg, #E879F9 0%, #9333EA 46%, #4C1D95 100%) !important;
+  border-color: #F5D0FE !important;
+  box-shadow: inset 0 2px 1px rgba(255, 228, 255, 0.7), 0 4px 0 #3B0764, 0 10px 22px -4px rgba(147, 51, 234, 0.56) !important;
+}
+.section-title-pill.section-accent-amber,
+html.theme-light .theme-light-shell .section-title-pill.section-accent-amber {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(254, 240, 138, 0.55), transparent 46%),
+    radial-gradient(circle at 88% 82%, rgba(244, 63, 94, 0.42), transparent 48%),
+    linear-gradient(135deg, #FACC15 0%, #F97316 48%, #B45309 100%) !important;
+  border-color: #FEF08A !important;
+  box-shadow: inset 0 2px 1px rgba(255, 251, 210, 0.72), 0 4px 0 #7C2D12, 0 10px 22px -4px rgba(234, 88, 12, 0.56) !important;
+}
+.section-title-pill.section-accent-rose,
+html.theme-light .theme-light-shell .section-title-pill.section-accent-rose {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(253, 164, 175, 0.52), transparent 46%),
+    radial-gradient(circle at 88% 82%, rgba(192, 38, 211, 0.48), transparent 48%),
+    linear-gradient(135deg, #FF3B8B 0%, #E11D48 48%, #881337 100%) !important;
+  border-color: #FDA4AF !important;
+  box-shadow: inset 0 2px 1px rgba(255, 212, 230, 0.7), 0 4px 0 #7F1036, 0 10px 22px -4px rgba(225, 29, 72, 0.56) !important;
+}
+.section-title-pill.section-accent-gold,
+html.theme-light .theme-light-shell .section-title-pill.section-accent-gold {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(254, 240, 138, 0.55), transparent 46%),
+    radial-gradient(circle at 88% 82%, rgba(234, 88, 12, 0.48), transparent 48%),
+    linear-gradient(135deg, #FDE047 0%, #F59E0B 48%, #9A3412 100%) !important;
+  border-color: #FEF08A !important;
+  box-shadow: inset 0 2px 1px rgba(254, 249, 195, 0.72), 0 4px 0 #78350F, 0 10px 22px -4px rgba(217, 119, 6, 0.56) !important;
+}
+.section-title-pill.section-accent-cyan,
+html.theme-light .theme-light-shell .section-title-pill.section-accent-cyan {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(165, 243, 252, 0.52), transparent 46%),
+    radial-gradient(circle at 88% 82%, rgba(79, 70, 229, 0.48), transparent 48%),
+    linear-gradient(135deg, #22D3EE 0%, #0284C7 50%, #1E3A8A 100%) !important;
+  border-color: #A5F3FC !important;
+  box-shadow: inset 0 2px 1px rgba(207, 250, 254, 0.7), 0 4px 0 #172554, 0 10px 22px -4px rgba(2, 132, 199, 0.56) !important;
+}
+.section-title-pill.section-accent-emerald,
+html.theme-light .theme-light-shell .section-title-pill.section-accent-emerald {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(167, 243, 208, 0.5), transparent 46%),
+    radial-gradient(circle at 88% 82%, rgba(6, 182, 212, 0.42), transparent 48%),
+    linear-gradient(135deg, #34D399 0%, #059669 50%, #064E3B 100%) !important;
+  border-color: #A7F3D0 !important;
+  box-shadow: inset 0 2px 1px rgba(209, 250, 229, 0.7), 0 4px 0 #022C22, 0 10px 22px -4px rgba(5, 150, 105, 0.56) !important;
+}
+.section-title-pill.section-accent-fuchsia,
+html.theme-light .theme-light-shell .section-title-pill.section-accent-fuchsia {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(251, 207, 232, 0.5), transparent 46%),
+    radial-gradient(circle at 88% 82%, rgba(124, 58, 237, 0.48), transparent 48%),
+    linear-gradient(135deg, #F472B6 0%, #DB2777 48%, #7E22CE 100%) !important;
+  border-color: #FBCFE8 !important;
+  box-shadow: inset 0 2px 1px rgba(252, 231, 243, 0.7), 0 4px 0 #581C87, 0 10px 22px -4px rgba(219, 39, 119, 0.56) !important;
+}
+.section-title-pill.section-accent-trophy,
+html.theme-light .theme-light-shell .section-title-pill.section-accent-trophy {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(254, 240, 138, 0.52), transparent 46%),
+    radial-gradient(circle at 88% 82%, rgba(225, 29, 72, 0.48), transparent 48%),
+    linear-gradient(135deg, #FBBF24 0%, #EA580C 48%, #9F1239 100%) !important;
+  border-color: #FDE68A !important;
+  box-shadow: inset 0 2px 1px rgba(254, 243, 199, 0.7), 0 4px 0 #7F1D1D, 0 10px 22px -4px rgba(220, 38, 38, 0.56) !important;
+}
+.section-title-pill.section-accent-diamond,
+html.theme-light .theme-light-shell .section-title-pill.section-accent-diamond {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(125, 211, 252, 0.52), transparent 46%),
+    radial-gradient(circle at 88% 82%, rgba(168, 85, 247, 0.48), transparent 48%),
+    linear-gradient(135deg, #38BDF8 0%, #4F46E5 50%, #312E81 100%) !important;
+  border-color: #BAE6FD !important;
+  box-shadow: inset 0 2px 1px rgba(224, 242, 254, 0.7), 0 4px 0 #1E1B4B, 0 10px 22px -4px rgba(79, 70, 229, 0.56) !important;
+}
+.section-title-pill.section-accent-medal,
+html.theme-light .theme-light-shell .section-title-pill.section-accent-medal {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(147, 197, 253, 0.52), transparent 46%),
+    radial-gradient(circle at 88% 82%, rgba(236, 72, 153, 0.42), transparent 48%),
+    linear-gradient(135deg, #60A5FA 0%, #7C3AED 50%, #4C1D95 100%) !important;
+  border-color: #C7D2FE !important;
+  box-shadow: inset 0 2px 1px rgba(224, 231, 255, 0.7), 0 4px 0 #2E1065, 0 10px 22px -4px rgba(124, 58, 237, 0.56) !important;
+}
+
+/* ==========================================================
+   ACTIVITY HUB — 3D JEWEL HERO CARD, QUICK BUTTONS & FEATURE CARDS
+   Applies cleanly in both Dark Mode and Light Mode
+   ========================================================== */
+.activity-hub-view .activity-hero-card,
+html.theme-light .activity-hub-view .activity-hero-card,
+html.theme-light .theme-light-shell .activity-hub-view .activity-hero-card {
+  background:
+    radial-gradient(circle at 14% 10%, rgba(56, 189, 248, 0.42), transparent 44%),
+    radial-gradient(circle at 88% 16%, rgba(244, 114, 182, 0.36), transparent 46%),
+    radial-gradient(circle at 50% 96%, rgba(250, 204, 21, 0.24), transparent 54%),
+    linear-gradient(155deg, #1E3A8A 0%, #4C1D95 48%, #701A75 100%) !important;
+  border: 1.5px solid rgba(253, 224, 71, 0.62) !important;
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.36),
+    inset 0 -3px 12px rgba(15, 23, 42, 0.48),
+    0 6px 0 #2E1065,
+    0 18px 34px -6px rgba(76, 29, 149, 0.56) !important;
+  color: #FFFFFF !important;
+}
+
+.activity-hub-view .activity-hero-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.04) 36%, transparent 62%);
+}
+
+/* Match header DrakonMaxLogo glow & electric cyan + blazing gold gradient inside Activity hero */
+.activity-hub-view .activity-logo-wrap .drakon-header-emblem,
+html.theme-light .theme-light-shell .activity-hub-view .activity-logo-wrap .drakon-header-emblem {
+  filter: drop-shadow(0 3px 10px rgba(250, 204, 21, 0.55)) !important;
+}
+.activity-hub-view .activity-logo-wrap .drakon-header-wordmark .drakon-word-main,
+html.theme-light .activity-hub-view .activity-logo-wrap .drakon-header-wordmark .drakon-word-main,
+html.theme-light .theme-light-shell .activity-hub-view .activity-logo-wrap .drakon-header-wordmark .drakon-word-main {
+  background: linear-gradient(180deg, #FFFFFF 0%, #67E8F9 48%, #06B6D4 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  filter: drop-shadow(0 2px 3px rgba(7, 12, 38, 0.9)) drop-shadow(0 0 10px rgba(34, 211, 238, 0.58)) !important;
+}
+.activity-hub-view .activity-logo-wrap .drakon-header-wordmark .drakon-word-max,
+html.theme-light .activity-hub-view .activity-logo-wrap .drakon-header-wordmark .drakon-word-max,
+html.theme-light .theme-light-shell .activity-hub-view .activity-logo-wrap .drakon-header-wordmark .drakon-word-max {
+  background: linear-gradient(180deg, #FEF9C3 0%, #FACC15 48%, #EA580C 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  filter: drop-shadow(0 2px 3px rgba(7, 12, 38, 0.9)) drop-shadow(0 0 10px rgba(250, 204, 21, 0.58)) !important;
+}
+
+/* 3D Jewel Stat Tiles (Today's bonus / Total bonus) */
+.activity-hub-view .activity-stat-today,
+html.theme-light .theme-light-shell .activity-hub-view .activity-stat-today {
+  background: linear-gradient(145deg, rgba(56, 189, 248, 0.36) 0%, rgba(37, 99, 235, 0.42) 100%) !important;
+  border: 1.5px solid rgba(125, 211, 252, 0.62) !important;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.45),
+    0 3px 0 rgba(12, 74, 110, 0.72),
+    0 8px 16px rgba(15, 23, 42, 0.28) !important;
+}
+.activity-hub-view .activity-stat-total,
+html.theme-light .theme-light-shell .activity-hub-view .activity-stat-total {
+  background: linear-gradient(145deg, rgba(251, 191, 36, 0.36) 0%, rgba(219, 39, 119, 0.38) 100%) !important;
+  border: 1.5px solid rgba(253, 224, 71, 0.62) !important;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.45),
+    0 3px 0 rgba(120, 53, 15, 0.72),
+    0 8px 16px rgba(15, 23, 42, 0.28) !important;
+}
+.activity-hub-view .activity-stat-label,
+html.theme-light .theme-light-shell .activity-hub-view .activity-stat-label {
+  color: #E0F2FE !important;
+  -webkit-text-fill-color: #E0F2FE !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45) !important;
+}
+.activity-hub-view .activity-stat-total .activity-stat-label,
+html.theme-light .theme-light-shell .activity-hub-view .activity-stat-total .activity-stat-label {
+  color: #FEF3C7 !important;
+  -webkit-text-fill-color: #FEF3C7 !important;
+}
+.activity-hub-view .activity-stat-value,
+html.theme-light .theme-light-shell .activity-hub-view .activity-stat-value {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.62) !important;
+}
+
+/* Win Go streak badge */
+.activity-hub-view .activity-streak-pill,
+html.theme-light .theme-light-shell .activity-hub-view .activity-streak-pill {
+  background: linear-gradient(135deg, rgba(234, 88, 12, 0.48), rgba(159, 18, 57, 0.56)) !important;
+  border: 1px solid rgba(253, 186, 116, 0.68) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36), 0 3px 10px rgba(0, 0, 0, 0.3) !important;
+}
+.activity-hub-view .activity-streak-label,
+html.theme-light .theme-light-shell .activity-hub-view .activity-streak-label {
+  color: #FFF1F2 !important;
+  -webkit-text-fill-color: #FFF1F2 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5) !important;
+}
+.activity-hub-view .activity-streak-count,
+html.theme-light .theme-light-shell .activity-hub-view .activity-streak-count {
+  color: #FDE047 !important;
+  -webkit-text-fill-color: #FDE047 !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.72) !important;
+}
+
+/* Bonus details 3D Crystal Gold CTA Button */
+.activity-hub-view .activity-details-btn,
+html.theme-light .theme-light-shell .activity-hub-view .activity-details-btn {
+  background: linear-gradient(180deg, #FFF7AE 0%, #FACC15 44%, #EA580C 100%) !important;
+  border: 1.5px solid #FEF08A !important;
+  color: #3D1303 !important;
+  -webkit-text-fill-color: #3D1303 !important;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) !important;
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.88),
+    0 4px 0 #9A3412,
+    0 10px 20px -3px rgba(245, 158, 11, 0.65) !important;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, filter 0.2s ease;
+}
+.activity-hub-view .activity-details-btn:hover,
+html.theme-light .theme-light-shell .activity-hub-view .activity-details-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  filter: brightness(1.06);
+}
+.activity-hub-view .activity-details-btn:active,
+html.theme-light .theme-light-shell .activity-hub-view .activity-details-btn:active {
+  transform: translateY(2px) scale(0.98);
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.75),
+    0 2px 0 #9A3412,
+    0 5px 12px -2px rgba(245, 158, 11, 0.52) !important;
+}
+
+/* 5 Quick-Action 3D Jewel Buttons */
+.activity-hub-view .activity-quick-btn,
+html.theme-light .theme-light-shell .activity-hub-view .activity-quick-btn {
+  border-width: 1.5px !important;
+  border-style: solid !important;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, filter 0.22s ease;
+}
+.activity-hub-view .activity-quick-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.38) 0%, rgba(255, 255, 255, 0.08) 40%, transparent 65%);
+}
+.activity-hub-view .activity-quick-btn:hover,
+html.theme-light .theme-light-shell .activity-hub-view .activity-quick-btn:hover {
+  transform: translateY(-3px) scale(1.03);
+  filter: brightness(1.08);
+}
+.activity-hub-view .activity-quick-btn:active,
+html.theme-light .theme-light-shell .activity-hub-view .activity-quick-btn:active {
+  transform: translateY(2px) scale(0.97);
+}
+.activity-hub-view .activity-quick-orb,
+html.theme-light .theme-light-shell .activity-hub-view .activity-quick-orb {
+  background: radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.54) 0%, rgba(255, 255, 255, 0.16) 54%, rgba(0, 0, 0, 0.22) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.56) !important;
+  box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.62), 0 3px 8px rgba(0, 0, 0, 0.32) !important;
+  color: #FFFFFF !important;
+}
+.activity-hub-view .activity-quick-orb svg,
+.activity-hub-view .activity-feature-orb svg {
+  filter: drop-shadow(0 1.5px 2px rgba(0, 0, 0, 0.5));
+}
+.activity-hub-view .activity-quick-label,
+html.theme-light .theme-light-shell .activity-hub-view .activity-quick-label {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  text-shadow: 0 1.5px 3px rgba(0, 0, 0, 0.78) !important;
+}
+
+.activity-hub-view .activity-quick-invite,
+html.theme-light .theme-light-shell .activity-hub-view .activity-quick-invite {
+  background: linear-gradient(150deg, #38BDF8 0%, #2563EB 50%, #1E3A8A 100%) !important;
+  border-color: #93C5FD !important;
+  box-shadow: inset 0 2px 1px rgba(219, 234, 254, 0.65), 0 4px 0 #172554, 0 8px 16px -3px rgba(37, 99, 235, 0.56) !important;
+}
+.activity-hub-view .activity-quick-rebate,
+html.theme-light .theme-light-shell .activity-hub-view .activity-quick-rebate {
+  background: linear-gradient(150deg, #FDE047 0%, #F59E0B 48%, #B45309 100%) !important;
+  border-color: #FEF08A !important;
+  box-shadow: inset 0 2px 1px rgba(254, 249, 195, 0.7), 0 4px 0 #78350F, 0 8px 16px -3px rgba(217, 119, 6, 0.56) !important;
+}
+.activity-hub-view .activity-quick-jackpot,
+html.theme-light .theme-light-shell .activity-hub-view .activity-quick-jackpot {
+  background: linear-gradient(150deg, #4ADE80 0%, #059669 50%, #064E3B 100%) !important;
+  border-color: #86EFAC !important;
+  box-shadow: inset 0 2px 1px rgba(209, 250, 229, 0.65), 0 4px 0 #022C22, 0 8px 16px -3px rgba(5, 150, 105, 0.56) !important;
+}
+.activity-hub-view .activity-quick-wheel,
+html.theme-light .theme-light-shell .activity-hub-view .activity-quick-wheel {
+  background: linear-gradient(150deg, #FB923C 0%, #EA580C 50%, #9A3412 100%) !important;
+  border-color: #FDBA74 !important;
+  box-shadow: inset 0 2px 1px rgba(255, 224, 185, 0.65), 0 4px 0 #6C230A, 0 8px 16px -3px rgba(234, 88, 12, 0.56) !important;
+}
+.activity-hub-view .activity-quick-spin,
+html.theme-light .theme-light-shell .activity-hub-view .activity-quick-spin {
+  background: linear-gradient(150deg, #F472B6 0%, #C026D3 50%, #6B21A8 100%) !important;
+  border-color: #F9A8D4 !important;
+  box-shadow: inset 0 2px 1px rgba(252, 231, 243, 0.65), 0 4px 0 #4A044E, 0 8px 16px -3px rgba(192, 38, 211, 0.56) !important;
+}
+
+/* Dual 3D Jewel Feature Cards: Gifts & Attendance bonus */
+.activity-hub-view .activity-feature-card,
+html.theme-light .theme-light-shell .activity-hub-view .activity-feature-card {
+  border-width: 1.5px !important;
+  border-style: solid !important;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, filter 0.24s ease;
+}
+.activity-hub-view .activity-feature-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(140deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.08) 38%, transparent 64%);
+}
+.activity-hub-view .activity-feature-card:hover,
+html.theme-light .theme-light-shell .activity-hub-view .activity-feature-card:hover {
+  transform: translateY(-3px) scale(1.015);
+  filter: brightness(1.07);
+}
+.activity-hub-view .activity-feature-card:active,
+html.theme-light .theme-light-shell .activity-hub-view .activity-feature-card:active {
+  transform: translateY(2px) scale(0.985);
+}
+.activity-hub-view .activity-feature-orb,
+html.theme-light .theme-light-shell .activity-hub-view .activity-feature-orb {
+  background: radial-gradient(circle at 28% 24%, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.18) 52%, rgba(0, 0, 0, 0.24) 100%) !important;
+  border: 1.5px solid rgba(255, 250, 210, 0.82) !important;
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.72),
+    0 4px 10px rgba(0, 0, 0, 0.35) !important;
+  color: #FFFFFF !important;
+}
+.activity-hub-view .activity-feature-title,
+html.theme-light .theme-light-shell .activity-hub-view .activity-feature-title {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.65) !important;
+}
+.activity-hub-view .activity-feature-desc,
+html.theme-light .theme-light-shell .activity-hub-view .activity-feature-desc {
+  color: rgba(255, 255, 255, 0.94) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.94) !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55) !important;
+}
+.activity-hub-view > .activity-feature-grid > button.activity-feature-gifts,
+html.theme-light .activity-hub-view > .activity-feature-grid > button.activity-feature-gifts,
+html.theme-light .theme-light-shell .activity-hub-view > .activity-feature-grid > button.activity-feature-gifts {
+  background:
+    radial-gradient(circle at 12% 16%, rgba(253, 186, 116, 0.42), transparent 46%),
+    radial-gradient(circle at 88% 84%, rgba(244, 63, 94, 0.52), transparent 48%),
+    linear-gradient(140deg, #F43F5E 0%, #DB2777 48%, #7E22CE 100%) !important;
+  border-color: #F9A8D4 !important;
+  box-shadow:
+    inset 0 2px 1px rgba(252, 231, 243, 0.68),
+    0 5px 0 #581C87,
+    0 12px 24px -4px rgba(219, 39, 119, 0.56) !important;
+}
+.activity-hub-view > .activity-feature-grid > button.activity-feature-attendance,
+html.theme-light .activity-hub-view > .activity-feature-grid > button.activity-feature-attendance,
+html.theme-light .theme-light-shell .activity-hub-view > .activity-feature-grid > button.activity-feature-attendance {
+  background:
+    radial-gradient(circle at 12% 16%, rgba(167, 243, 208, 0.48), transparent 46%),
+    radial-gradient(circle at 88% 84%, rgba(37, 99, 235, 0.44), transparent 48%),
+    linear-gradient(140deg, #34D399 0%, #059669 46%, #0284C7 100%) !important;
+  border-color: #6EE7B7 !important;
+  box-shadow:
+    inset 0 2px 1px rgba(209, 250, 229, 0.68),
+    0 5px 0 #064E3B,
+    0 12px 24px -4px rgba(5, 150, 105, 0.56) !important;
+}
+
+/* ==========================================================
+   ACCOUNT HUB — 3D JEWEL HERO, WALLET BUTTONS, ACTION ROWS & SERVICE CENTER
+   Applies cleanly in both Dark Mode and Light Mode
+   ========================================================== */
+.account-hub-view > section.account-hero-card,
+html.theme-light .account-hub-view > section.account-hero-card,
+html.theme-light .theme-light-shell .account-hub-view > section.account-hero-card {
+  background:
+    radial-gradient(circle at 12% 14%, rgba(56, 189, 248, 0.42), transparent 44%),
+    radial-gradient(circle at 88% 16%, rgba(244, 114, 182, 0.36), transparent 46%),
+    radial-gradient(circle at 50% 96%, rgba(250, 204, 21, 0.25), transparent 54%),
+    linear-gradient(148deg, #1E3A8A 0%, #5B21B6 48%, #86198F 100%) !important;
+  border: 1.5px solid rgba(253, 224, 71, 0.65) !important;
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.38),
+    inset 0 -3px 12px rgba(15, 23, 42, 0.48),
+    0 6px 0 #2E1065,
+    0 18px 34px -6px rgba(76, 29, 149, 0.56) !important;
+  color: #FFFFFF !important;
+}
+.account-hub-view > section.account-hero-card::before,
+.account-hub-view > section.account-service-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.04) 36%, transparent 62%);
+}
+.account-hub-view .account-avatar-ring {
+  background: linear-gradient(135deg, #FFF7C2 0%, #FACC15 48%, #EA580C 100%) !important;
+  box-shadow: 0 4px 12px rgba(250, 204, 21, 0.45) !important;
+}
+.account-hub-view .account-avatar-core {
+  background: radial-gradient(circle at 32% 28%, #312E81 0%, #1E1B4B 72%, #0F172A 100%) !important;
+  color: #FDE047 !important;
+  -webkit-text-fill-color: #FDE047 !important;
+}
+.account-hub-view .account-avatar-badge {
+  background: linear-gradient(180deg, #FEF08A, #F59E0B) !important;
+  color: #3D1303 !important;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.45) !important;
+}
+.account-hub-view .account-member-tag,
+html.theme-light .theme-light-shell .account-hub-view .account-member-tag {
+  color: #67E8F9 !important;
+  -webkit-text-fill-color: #67E8F9 !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6) !important;
+}
+.account-hub-view .account-member-name,
+html.theme-light .theme-light-shell .account-hub-view .account-member-name {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6) !important;
+}
+.account-hub-view .account-member-star,
+html.theme-light .theme-light-shell .account-hub-view .account-member-star {
+  color: #FDE047 !important;
+  -webkit-text-fill-color: #FDE047 !important;
+}
+.account-hub-view .account-uid-chip,
+html.theme-light .theme-light-shell .account-hub-view .account-uid-chip {
+  background: rgba(15, 23, 42, 0.42) !important;
+  border: 1px solid rgba(125, 211, 252, 0.45) !important;
+  color: #FEF08A !important;
+  -webkit-text-fill-color: #FEF08A !important;
+}
+.account-hub-view .account-member-meta,
+html.theme-light .theme-light-shell .account-hub-view .account-member-meta {
+  color: #E0E7FF !important;
+  -webkit-text-fill-color: #E0E7FF !important;
+}
+.account-hub-view .account-enter-wallet-btn,
+html.theme-light .theme-light-shell .account-hub-view .account-enter-wallet-btn {
+  background: linear-gradient(180deg, #FFF7AE 0%, #FACC15 44%, #EA580C 100%) !important;
+  border: 1.5px solid #FEF08A !important;
+  color: #3D1303 !important;
+  -webkit-text-fill-color: #3D1303 !important;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) !important;
+  box-shadow: inset 0 2px 1px rgba(255, 255, 255, 0.88), 0 3px 0 #9A3412, 0 8px 18px rgba(245, 158, 11, 0.52) !important;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+.account-hub-view .account-enter-wallet-btn:hover {
+  transform: translateY(-1.5px) scale(1.03);
+  filter: brightness(1.06);
+}
+.account-hub-view .account-balance-panel,
+html.theme-light .theme-light-shell .account-hub-view .account-balance-panel {
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.42), rgba(49, 46, 129, 0.44)) !important;
+  border: 1px solid rgba(165, 243, 252, 0.32) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 6px 16px rgba(15, 23, 42, 0.3) !important;
+}
+.account-hub-view .account-balance-label,
+html.theme-light .theme-light-shell .account-hub-view .account-balance-label {
+  color: #BAE6FD !important;
+  -webkit-text-fill-color: #BAE6FD !important;
+}
+.account-hub-view .account-balance-value,
+html.theme-light .theme-light-shell .account-hub-view .account-balance-value {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65) !important;
+}
+.account-hub-view .account-view-balance-btn,
+html.theme-light .theme-light-shell .account-hub-view .account-view-balance-btn {
+  background: transparent !important;
+  border: none !important;
+  color: #FDE047 !important;
+  -webkit-text-fill-color: #FDE047 !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65) !important;
+}
+.account-hub-view .account-wallet-grid {
+  border-top: 1px solid rgba(255, 255, 255, 0.16) !important;
+}
+
+/* 4 Wallet Action 3D Jewel Buttons (Wallet, Deposit, Withdraw, VIP) */
+.account-hub-view .account-wallet-btn,
+html.theme-light .theme-light-shell .account-hub-view .account-wallet-btn {
+  border-width: 1.5px !important;
+  border-style: solid !important;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, filter 0.22s ease;
+}
+.account-hub-view .account-wallet-btn::before,
+.account-hub-view .account-row-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.08) 38%, transparent 64%);
+}
+.account-hub-view .account-wallet-btn:hover,
+.account-hub-view .account-row-btn:hover,
+.account-hub-view .account-service-btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  filter: brightness(1.07);
+}
+.account-hub-view .account-wallet-btn:active,
+.account-hub-view .account-row-btn:active,
+.account-hub-view .account-service-btn:active {
+  transform: translateY(2px) scale(0.98);
+}
+.account-hub-view .account-wallet-orb,
+.account-hub-view .account-row-orb,
+html.theme-light .theme-light-shell .account-hub-view .account-wallet-orb,
+html.theme-light .theme-light-shell .account-hub-view .account-row-orb {
+  background: radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.16) 54%, rgba(0, 0, 0, 0.22) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.56) !important;
+  box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.65), 0 3px 8px rgba(0, 0, 0, 0.3) !important;
+  color: #FFFFFF !important;
+}
+.account-hub-view .account-wallet-orb svg,
+.account-hub-view .account-row-orb svg,
+.account-hub-view .account-service-orb svg {
+  filter: drop-shadow(0 1.5px 2px rgba(0, 0, 0, 0.5));
+}
+.account-hub-view .account-wallet-label,
+.account-hub-view .account-row-label,
+.account-hub-view .account-service-label,
+html.theme-light .theme-light-shell .account-hub-view .account-wallet-label,
+html.theme-light .theme-light-shell .account-hub-view .account-row-label,
+html.theme-light .theme-light-shell .account-hub-view .account-service-label {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  text-shadow: 0 1.5px 3px rgba(0, 0, 0, 0.72) !important;
+}
+.account-hub-view .account-wallet-wallet,
+html.theme-light .theme-light-shell .account-hub-view .account-wallet-wallet {
+  background: linear-gradient(150deg, #FB7185 0%, #E11D48 50%, #9F1239 100%) !important;
+  border-color: #FDA4AF !important;
+  box-shadow: inset 0 2px 1px rgba(255, 220, 232, 0.65), 0 4px 0 #6B0F2B, 0 8px 16px -3px rgba(225, 29, 72, 0.52) !important;
+}
+.account-hub-view .account-wallet-deposit,
+html.theme-light .theme-light-shell .account-hub-view .account-wallet-deposit {
+  background: linear-gradient(150deg, #FDE047 0%, #F59E0B 48%, #B45309 100%) !important;
+  border-color: #FEF08A !important;
+  box-shadow: inset 0 2px 1px rgba(254, 249, 195, 0.7), 0 4px 0 #78350F, 0 8px 16px -3px rgba(217, 119, 6, 0.52) !important;
+}
+.account-hub-view .account-wallet-withdraw,
+html.theme-light .theme-light-shell .account-hub-view .account-wallet-withdraw {
+  background: linear-gradient(150deg, #38BDF8 0%, #2563EB 50%, #1E3A8A 100%) !important;
+  border-color: #93C5FD !important;
+  box-shadow: inset 0 2px 1px rgba(219, 234, 254, 0.65), 0 4px 0 #172554, 0 8px 16px -3px rgba(37, 99, 235, 0.52) !important;
+}
+.account-hub-view .account-wallet-vip,
+html.theme-light .theme-light-shell .account-hub-view .account-wallet-vip {
+  background: linear-gradient(150deg, #4ADE80 0%, #059669 50%, #064E3B 100%) !important;
+  border-color: #86EFAC !important;
+  box-shadow: inset 0 2px 1px rgba(209, 250, 229, 0.65), 0 4px 0 #022C22, 0 8px 16px -3px rgba(5, 150, 105, 0.52) !important;
+}
+
+/* 5 Account Action Row 3D Jewel Bars */
+.account-hub-view > section.account-rows-section,
+html.theme-light .theme-light-shell .account-hub-view > section.account-rows-section {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+.account-hub-view > section.account-rows-section > button.account-row-btn,
+html.theme-light .theme-light-shell .account-hub-view > section.account-rows-section > button.account-row-btn {
+  border-width: 1.5px !important;
+  border-style: solid !important;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, filter 0.22s ease;
+}
+.account-hub-view .account-row-badge,
+html.theme-light .theme-light-shell .account-hub-view .account-row-badge {
+  background: rgba(255, 255, 255, 0.22) !important;
+  border: 1px solid rgba(255, 255, 255, 0.45) !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+.account-hub-view .account-row-chevron,
+html.theme-light .theme-light-shell .account-hub-view .account-row-chevron {
+  color: rgba(255, 255, 255, 0.92) !important;
+}
+.account-hub-view > section.account-rows-section > button.account-row-security,
+html.theme-light .theme-light-shell .account-hub-view > section.account-rows-section > button.account-row-security {
+  background: linear-gradient(125deg, #F43F5E 0%, #E11D48 52%, #881337 100%) !important;
+  border-color: #FDA4AF !important;
+  box-shadow: inset 0 2px 1px rgba(255, 228, 230, 0.62), 0 4px 0 #6B0F2B, 0 8px 18px -4px rgba(225, 29, 72, 0.5) !important;
+}
+.account-hub-view > section.account-rows-section > button.account-row-notifications,
+html.theme-light .theme-light-shell .account-hub-view > section.account-rows-section > button.account-row-notifications {
+  background: linear-gradient(125deg, #FBBF24 0%, #EA580C 52%, #9A3412 100%) !important;
+  border-color: #FDE68A !important;
+  box-shadow: inset 0 2px 1px rgba(254, 243, 199, 0.66), 0 4px 0 #6C230A, 0 8px 18px -4px rgba(234, 88, 12, 0.5) !important;
+}
+.account-hub-view > section.account-rows-section > button.account-row-gifts,
+html.theme-light .theme-light-shell .account-hub-view > section.account-rows-section > button.account-row-gifts {
+  background: linear-gradient(125deg, #E879F9 0%, #C026D3 52%, #6B21A8 100%) !important;
+  border-color: #F5D0FE !important;
+  box-shadow: inset 0 2px 1px rgba(250, 232, 255, 0.62), 0 4px 0 #4A044E, 0 8px 18px -4px rgba(192, 38, 211, 0.5) !important;
+}
+.account-hub-view > section.account-rows-section > button.account-row-stats,
+html.theme-light .theme-light-shell .account-hub-view > section.account-rows-section > button.account-row-stats {
+  background: linear-gradient(125deg, #22D3EE 0%, #0284C7 52%, #1E3A8A 100%) !important;
+  border-color: #A5F3FC !important;
+  box-shadow: inset 0 2px 1px rgba(207, 250, 254, 0.62), 0 4px 0 #172554, 0 8px 18px -4px rgba(2, 132, 199, 0.5) !important;
+}
+.account-hub-view > section.account-rows-section > button.account-row-language,
+html.theme-light .theme-light-shell .account-hub-view > section.account-rows-section > button.account-row-language {
+  background: linear-gradient(125deg, #34D399 0%, #059669 52%, #064E3B 100%) !important;
+  border-color: #86EFAC !important;
+  box-shadow: inset 0 2px 1px rgba(209, 250, 229, 0.62), 0 4px 0 #022C22, 0 8px 18px -4px rgba(5, 150, 105, 0.5) !important;
+}
+
+/* Service Center 3D Jewel Section & Colorful Orbs */
+.account-hub-view > section.account-service-section,
+html.theme-light .account-hub-view > section.account-service-section,
+html.theme-light .theme-light-shell .account-hub-view > section.account-service-section {
+  background:
+    radial-gradient(circle at 12% 14%, rgba(34, 211, 238, 0.28), transparent 45%),
+    radial-gradient(circle at 88% 84%, rgba(244, 114, 182, 0.3), transparent 48%),
+    linear-gradient(155deg, #312E81 0%, #5B21B6 52%, #831843 100%) !important;
+  border: 1.5px solid rgba(253, 224, 71, 0.58) !important;
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.34),
+    inset 0 -3px 10px rgba(15, 23, 42, 0.45),
+    0 6px 0 #1E1B4B,
+    0 16px 32px -6px rgba(76, 29, 149, 0.52) !important;
+}
+.account-hub-view .account-service-heading,
+html.theme-light .theme-light-shell .account-hub-view .account-service-heading {
+  color: #FDE047 !important;
+  -webkit-text-fill-color: #FDE047 !important;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6) !important;
+}
+.account-hub-view .account-service-pill,
+html.theme-light .theme-light-shell .account-hub-view .account-service-pill {
+  background: linear-gradient(135deg, #34D399, #0284C7) !important;
+  border: 1px solid #A7F3D0 !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  box-shadow: 0 2px 8px rgba(5, 150, 105, 0.45) !important;
+}
+.account-hub-view .account-service-btn,
+html.theme-light .theme-light-shell .account-hub-view .account-service-btn {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.06)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 4px 12px rgba(15, 23, 42, 0.28) !important;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), filter 0.22s ease;
+}
+.account-hub-view .account-service-orb,
+html.theme-light .theme-light-shell .account-hub-view .account-service-orb {
+  border: 1.5px solid rgba(255, 255, 255, 0.65) !important;
+  color: #FFFFFF !important;
+  box-shadow: inset 0 2px 2px rgba(255, 255, 255, 0.65), 0 4px 10px rgba(0, 0, 0, 0.35) !important;
+}
+.account-hub-view .account-service-settings .account-service-orb {
+  background: linear-gradient(145deg, #60A5FA, #2563EB) !important;
+}
+.account-hub-view .account-service-feedback .account-service-orb {
+  background: linear-gradient(145deg, #FB7185, #E11D48) !important;
+}
+.account-hub-view .account-service-announcement .account-service-orb {
+  background: linear-gradient(145deg, #FDE047, #EA580C) !important;
+}
+.account-hub-view .account-service-support .account-service-orb {
+  background: linear-gradient(145deg, #34D399, #059669) !important;
+}
+.account-hub-view .account-service-guide .account-service-orb {
+  background: linear-gradient(145deg, #22D3EE, #0284C7) !important;
+}
+.account-hub-view .account-service-about .account-service-orb {
+  background: linear-gradient(145deg, #E879F9, #9333EA) !important;
+}
+
+/* ==========================================================
+   PROMOTION / AGENCY HUB — CRISP, NEAT 3D JEWEL THEME
+   Applies cleanly in both Dark Mode and Light Mode
+   ========================================================== */
+.agency-page .agency-commission-card,
+html.theme-light .agency-page .agency-commission-card,
+html.theme-light .theme-light-shell .agency-page .agency-commission-card {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(250, 204, 21, 0.34), transparent 52%),
+    radial-gradient(circle at 12% 80%, rgba(56, 189, 248, 0.32), transparent 46%),
+    radial-gradient(circle at 88% 80%, rgba(244, 114, 182, 0.28), transparent 46%),
+    linear-gradient(155deg, #1E3A8A 0%, #4C1D95 52%, #701A75 100%) !important;
+  border: 1.5px solid rgba(253, 224, 71, 0.65) !important;
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.36),
+    inset 0 -3px 12px rgba(15, 23, 42, 0.48),
+    0 6px 0 #2E1065,
+    0 18px 34px -6px rgba(76, 29, 149, 0.56) !important;
+  color: #FFFFFF !important;
+}
+.agency-page .agency-commission-card::before,
+.agency-page .agency-promo-data-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.04) 36%, transparent 62%);
+}
+.agency-page .agency-commission-amount,
+html.theme-light .theme-light-shell .agency-page .agency-commission-amount {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  text-shadow: 0 3px 10px rgba(0, 0, 0, 0.62), 0 0 18px rgba(250, 204, 21, 0.32) !important;
+}
+.agency-page .agency-commission-pill,
+.agency-page .agency-claim-btn,
+html.theme-light .theme-light-shell .agency-page .agency-commission-pill,
+html.theme-light .theme-light-shell .agency-page .agency-claim-btn {
+  background: linear-gradient(180deg, #FFF7AE 0%, #FACC15 44%, #EA580C 100%) !important;
+  border: 1.5px solid #FEF08A !important;
+  color: #3D1303 !important;
+  -webkit-text-fill-color: #3D1303 !important;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) !important;
+  box-shadow: inset 0 2px 1px rgba(255, 255, 255, 0.88), 0 3px 0 #9A3412, 0 8px 16px rgba(245, 158, 11, 0.48) !important;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+.agency-page .agency-commission-pill:hover,
+.agency-page .agency-claim-btn:hover {
+  transform: translateY(-1.5px) scale(1.03);
+  filter: brightness(1.06);
+}
+.agency-page .agency-commission-sub,
+html.theme-light .theme-light-shell .agency-page .agency-commission-sub {
+  color: #E0E7FF !important;
+  -webkit-text-fill-color: #E0E7FF !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.48) !important;
+}
+
+/* Direct vs Team Subordinates Panel */
+.agency-page .agency-stats-panel,
+html.theme-light .agency-page .agency-stats-panel,
+html.theme-light .theme-light-shell .agency-page .agency-stats-panel {
+  background: rgba(11, 16, 46, 0.58) !important;
+  border: 1.5px solid rgba(165, 243, 252, 0.34) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 8px 18px rgba(15, 23, 42, 0.36) !important;
+}
+.agency-page .agency-stats-heading,
+html.theme-light .agency-page .agency-stats-heading,
+html.theme-light .theme-light-shell .agency-page .agency-stats-heading {
+  background: linear-gradient(90deg, #FEF08A 0%, #FACC15 48%, #F59E0B 100%) !important;
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.42) !important;
+  color: #3D1303 !important;
+}
+.agency-page .agency-stats-heading span,
+html.theme-light .theme-light-shell .agency-page .agency-stats-heading span {
+  color: #3D1303 !important;
+  -webkit-text-fill-color: #3D1303 !important;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55) !important;
+}
+.agency-page .agency-stats-heading span:first-child {
+  border-right: 1px solid rgba(120, 53, 15, 0.25);
+}
+.agency-page .agency-stat-col-direct,
+html.theme-light .theme-light-shell .agency-page .agency-stat-col-direct {
+  background: linear-gradient(160deg, rgba(14, 165, 233, 0.22), rgba(37, 99, 235, 0.18)) !important;
+  border: 1px solid rgba(125, 211, 252, 0.36) !important;
+}
+.agency-page .agency-stat-col-team,
+html.theme-light .theme-light-shell .agency-page .agency-stat-col-team {
+  background: linear-gradient(160deg, rgba(217, 70, 239, 0.20), rgba(147, 51, 234, 0.20)) !important;
+  border: 1px solid rgba(240, 171, 252, 0.36) !important;
+}
+.agency-page .agency-stat-cell:not(:last-child) {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  padding-bottom: 8px;
+}
+.agency-page .agency-stat-num,
+html.theme-light .theme-light-shell .agency-page .agency-stat-num {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  text-shadow: 0 1.5px 4px rgba(0, 0, 0, 0.65) !important;
+}
+.agency-page .agency-stat-num-accent,
+html.theme-light .theme-light-shell .agency-page .agency-stat-num-accent {
+  color: #4ADE80 !important;
+  -webkit-text-fill-color: #4ADE80 !important;
+}
+.agency-page .agency-stat-caption,
+html.theme-light .theme-light-shell .agency-page .agency-stat-caption {
+  color: #E2E8F0 !important;
+  -webkit-text-fill-color: #E2E8F0 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* 9 Agency Menu Buttons + Copy Code Bar */
+.agency-page .agency-menu-row,
+.agency-page .agency-copy-row,
+html.theme-light .theme-light-shell .agency-page .agency-menu-row,
+html.theme-light .theme-light-shell .agency-page .agency-copy-row {
+  border-width: 1.5px !important;
+  border-style: solid !important;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, filter 0.22s ease;
+}
+.agency-page .agency-menu-row::before,
+.agency-page .agency-copy-row::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.05) 38%, transparent 64%);
+}
+.agency-page .agency-menu-row:hover {
+  transform: translateY(-2px) scale(1.012);
+  filter: brightness(1.07);
+}
+.agency-page .agency-menu-row:active {
+  transform: translateY(2px) scale(0.985);
+}
+.agency-page .agency-menu-orb,
+html.theme-light .theme-light-shell .agency-page .agency-menu-orb {
+  background: radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.16) 54%, rgba(0, 0, 0, 0.22) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.58) !important;
+  box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.62), 0 3px 8px rgba(0, 0, 0, 0.3) !important;
+  color: #FFFFFF !important;
+}
+.agency-page .agency-menu-orb svg {
+  filter: drop-shadow(0 1.5px 2px rgba(0, 0, 0, 0.5));
+}
+.agency-page .agency-menu-title,
+html.theme-light .theme-light-shell .agency-page .agency-menu-title {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  text-shadow: 0 1.5px 3px rgba(0, 0, 0, 0.68) !important;
+}
+.agency-page .agency-menu-subtitle,
+html.theme-light .theme-light-shell .agency-page .agency-menu-subtitle {
+  color: rgba(255, 255, 255, 0.88) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.88) !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5) !important;
+}
+.agency-page .agency-new-badge,
+html.theme-light .theme-light-shell .agency-page .agency-new-badge {
+  background: linear-gradient(90deg, #FEF08A, #FACC15) !important;
+  border: 1px solid #FFFFFF !important;
+  color: #3D1303 !important;
+  -webkit-text-fill-color: #3D1303 !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.32) !important;
+}
+.agency-page .agency-menu-chevron,
+html.theme-light .theme-light-shell .agency-page .agency-menu-chevron {
+  color: rgba(255, 255, 255, 0.92) !important;
+}
+
+.agency-page .agency-menu-partner,
+html.theme-light .theme-light-shell .agency-page .agency-menu-partner {
+  background: linear-gradient(125deg, #FB923C 0%, #EA580C 52%, #9A3412 100%) !important;
+  border-color: #FDBA74 !important;
+  box-shadow: inset 0 2px 1px rgba(255, 237, 213, 0.58), 0 4px 0 #6C230A, 0 8px 16px -4px rgba(234, 88, 12, 0.48) !important;
+}
+.agency-page .agency-menu-commission-dash,
+html.theme-light .theme-light-shell .agency-page .agency-menu-commission-dash {
+  background: linear-gradient(125deg, #38BDF8 0%, #2563EB 52%, #1E3A8A 100%) !important;
+  border-color: #93C5FD !important;
+  box-shadow: inset 0 2px 1px rgba(219, 234, 254, 0.58), 0 4px 0 #172554, 0 8px 16px -4px rgba(37, 99, 235, 0.48) !important;
+}
+.agency-page .agency-menu-salary,
+html.theme-light .theme-light-shell .agency-page .agency-menu-salary {
+  background: linear-gradient(125deg, #34D399 0%, #059669 52%, #064E3B 100%) !important;
+  border-color: #6EE7B7 !important;
+  box-shadow: inset 0 2px 1px rgba(209, 250, 229, 0.58), 0 4px 0 #022C22, 0 8px 16px -4px rgba(5, 150, 105, 0.48) !important;
+}
+.agency-page .agency-menu-agent-bot,
+html.theme-light .theme-light-shell .agency-page .agency-menu-agent-bot {
+  background: linear-gradient(125deg, #22D3EE 0%, #0284C7 52%, #0C4A6E 100%) !important;
+  border-color: #67E8F9 !important;
+  box-shadow: inset 0 2px 1px rgba(207, 250, 254, 0.58), 0 4px 0 #082F49, 0 8px 16px -4px rgba(2, 132, 199, 0.48) !important;
+}
+.agency-page .agency-menu-subordinate-data,
+html.theme-light .theme-light-shell .agency-page .agency-menu-subordinate-data {
+  background: linear-gradient(125deg, #A78BFA 0%, #7C3AED 52%, #4C1D95 100%) !important;
+  border-color: #DDD6FE !important;
+  box-shadow: inset 0 2px 1px rgba(237, 233, 254, 0.58), 0 4px 0 #2E1065, 0 8px 16px -4px rgba(124, 58, 237, 0.48) !important;
+}
+.agency-page .agency-menu-commission-detail,
+html.theme-light .theme-light-shell .agency-page .agency-menu-commission-detail {
+  background: linear-gradient(125deg, #FBBF24 0%, #D97706 52%, #92400E 100%) !important;
+  border-color: #FDE68A !important;
+  box-shadow: inset 0 2px 1px rgba(254, 243, 199, 0.62), 0 4px 0 #78350F, 0 8px 16px -4px rgba(217, 119, 6, 0.48) !important;
+}
+.agency-page .agency-menu-rules,
+html.theme-light .theme-light-shell .agency-page .agency-menu-rules {
+  background: linear-gradient(125deg, #FB7185 0%, #E11D48 52%, #881337 100%) !important;
+  border-color: #FDA4AF !important;
+  box-shadow: inset 0 2px 1px rgba(255, 228, 230, 0.58), 0 4px 0 #6B0F2B, 0 8px 16px -4px rgba(225, 29, 72, 0.48) !important;
+}
+.agency-page .agency-menu-agent-service,
+html.theme-light .theme-light-shell .agency-page .agency-menu-agent-service {
+  background: linear-gradient(125deg, #F472B6 0%, #C026D3 52%, #6B21A8 100%) !important;
+  border-color: #F5D0FE !important;
+  box-shadow: inset 0 2px 1px rgba(250, 232, 255, 0.58), 0 4px 0 #4A044E, 0 8px 16px -4px rgba(192, 38, 211, 0.48) !important;
+}
+.agency-page .agency-menu-rebate-ratio,
+html.theme-light .theme-light-shell .agency-page .agency-menu-rebate-ratio {
+  background: linear-gradient(125deg, #2DD4BF 0%, #0D9488 52%, #115E59 100%) !important;
+  border-color: #99F6E4 !important;
+  box-shadow: inset 0 2px 1px rgba(204, 251, 241, 0.58), 0 4px 0 #134E4A, 0 8px 16px -4px rgba(13, 148, 136, 0.48) !important;
+}
+.agency-page .agency-copy-row,
+html.theme-light .theme-light-shell .agency-page .agency-copy-row {
+  background: linear-gradient(125deg, #6366F1 0%, #4338CA 52%, #1E1B4B 100%) !important;
+  border-color: #C7D2FE !important;
+  box-shadow: inset 0 2px 1px rgba(224, 231, 255, 0.58), 0 4px 0 #1E1B4B, 0 8px 16px -4px rgba(79, 70, 229, 0.48) !important;
+}
+.agency-page .agency-copy-btn,
+html.theme-light .theme-light-shell .agency-page .agency-copy-btn {
+  background: linear-gradient(180deg, #FFF7AE 0%, #FACC15 48%, #EA580C 100%) !important;
+  border: 1.5px solid #FEF08A !important;
+  color: #3D1303 !important;
+  -webkit-text-fill-color: #3D1303 !important;
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.85), 0 3px 0 #9A3412 !important;
+}
+.agency-page .agency-copy-btn:hover {
+  filter: brightness(1.06);
+}
+
+/* Bottom Promotion Data Card */
+.agency-page .agency-promo-data-card,
+html.theme-light .agency-page .agency-promo-data-card,
+html.theme-light .theme-light-shell .agency-page .agency-promo-data-card {
+  background:
+    radial-gradient(circle at 12% 14%, rgba(56, 189, 248, 0.32), transparent 45%),
+    radial-gradient(circle at 88% 84%, rgba(244, 114, 182, 0.28), transparent 48%),
+    linear-gradient(150deg, #1E3A8A 0%, #312E81 52%, #581C87 100%) !important;
+  border: 1.5px solid rgba(253, 224, 71, 0.60) !important;
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.34),
+    inset 0 -3px 10px rgba(15, 23, 42, 0.45),
+    0 6px 0 #1E1B4B,
+    0 16px 32px -6px rgba(49, 46, 129, 0.54) !important;
+}
+.agency-page .agency-promo-icon,
+html.theme-light .theme-light-shell .agency-page .agency-promo-icon {
+  background: linear-gradient(145deg, #FFF7AE 0%, #FACC15 52%, #EA580C 100%) !important;
+  border: 1px solid #FEF08A !important;
+  color: #3D1303 !important;
+  box-shadow: 0 3px 8px rgba(245, 158, 11, 0.5) !important;
+}
+.agency-page .agency-promo-title,
+html.theme-light .theme-light-shell .agency-page .agency-promo-title {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.62) !important;
+}
+.agency-page .agency-promo-tile,
+html.theme-light .theme-light-shell .agency-page .agency-promo-tile {
+  border: 1.5px solid rgba(255, 255, 255, 0.34) !important;
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.35), 0 3px 8px rgba(15, 23, 42, 0.32) !important;
+}
+.agency-page .agency-promo-tile-week,
+html.theme-light .theme-light-shell .agency-page .agency-promo-tile-week {
+  background: linear-gradient(145deg, rgba(245, 158, 11, 0.34), rgba(217, 119, 6, 0.38)) !important;
+  border-color: rgba(253, 224, 71, 0.56) !important;
+}
+.agency-page .agency-promo-tile-total,
+html.theme-light .theme-light-shell .agency-page .agency-promo-tile-total {
+  background: linear-gradient(145deg, rgba(16, 185, 129, 0.34), rgba(5, 150, 105, 0.38)) !important;
+  border-color: rgba(110, 231, 183, 0.56) !important;
+}
+.agency-page .agency-promo-tile-direct,
+html.theme-light .theme-light-shell .agency-page .agency-promo-tile-direct {
+  background: linear-gradient(145deg, rgba(14, 165, 233, 0.34), rgba(37, 99, 235, 0.38)) !important;
+  border-color: rgba(125, 211, 252, 0.56) !important;
+}
+.agency-page .agency-promo-tile-team,
+html.theme-light .theme-light-shell .agency-page .agency-promo-tile-team {
+  background: linear-gradient(145deg, rgba(217, 70, 239, 0.34), rgba(147, 51, 234, 0.38)) !important;
+  border-color: rgba(240, 171, 252, 0.56) !important;
+}
+.agency-page .agency-promo-val,
+html.theme-light .theme-light-shell .agency-page .agency-promo-val {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.65) !important;
+}
+.agency-page .agency-promo-lbl,
+html.theme-light .theme-light-shell .agency-page .agency-promo-lbl {
+  color: #E0E7FF !important;
+  -webkit-text-fill-color: #E0E7FF !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.48) !important;
+}
 
 

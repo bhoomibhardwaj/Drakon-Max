@@ -393,84 +393,85 @@ export const ActivityHubView: React.FC<ActivityHubViewProps> = ({
   return (
     <div className="activity-hub-view max-w-lg mx-auto pb-8 space-y-3.5">
       {/* Top Centered Drakon Max Logo + Bonus Summary Header */}
-      <div className="rounded-2xl bg-[#181511] border border-[#E8B548]/14 pt-3 pb-4 px-4 text-center space-y-3">
-        <div className="flex justify-center">
-          <DrakonMaxLogo />
+      <div className="activity-hero-card relative overflow-hidden rounded-2xl border pt-3.5 pb-4 px-4 text-center space-y-3">
+        <div className="activity-logo-wrap relative z-10 flex justify-center">
+          <DrakonMaxLogo variant="header" />
         </div>
 
-        <div className="grid grid-cols-2 divide-x divide-[#E8B548]/15 pt-1">
-          <div>
-            <div className="text-[11px] text-[#9A9182]">Today's bonus</div>
-            <div className="font-mono text-lg sm:text-xl font-extrabold text-[#F5EFE2] tabular-nums mt-0.5">
+        <div className="activity-stat-grid relative z-10 grid grid-cols-2 gap-2.5 pt-0.5">
+          <div className="activity-stat-card activity-stat-today rounded-xl px-3 py-2.5">
+            <div className="activity-stat-label text-[11px] font-semibold tracking-wide">Today's bonus</div>
+            <div className="activity-stat-value font-mono text-lg sm:text-xl font-extrabold tabular-nums mt-0.5">
               ₹{formatINR(todaysBonus, 3)}
             </div>
           </div>
-          <div>
-            <div className="text-[11px] text-[#9A9182]">Total bonus</div>
-            <div className="font-mono text-lg sm:text-xl font-extrabold text-[#F5EFE2] tabular-nums mt-0.5">
+          <div className="activity-stat-card activity-stat-total rounded-xl px-3 py-2.5">
+            <div className="activity-stat-label text-[11px] font-semibold tracking-wide">Total bonus</div>
+            <div className="activity-stat-value font-mono text-lg sm:text-xl font-extrabold tabular-nums mt-0.5">
               ₹{formatINR(totalBonus, 3)}
             </div>
           </div>
         </div>
 
-        <div className="text-[11px] text-[#9A9182]">
-          Win Go streak <span className="font-mono font-bold text-[#F5C542]">{winGoStreak}</span>
+        <div className="activity-streak-pill relative z-10 inline-flex items-center justify-center gap-1.5 rounded-full px-4 py-1 text-[11px] font-semibold">
+          <span className="activity-streak-label">Win Go streak</span>
+          <span className="activity-streak-count font-mono font-extrabold">{winGoStreak}</span>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setModal('bonus-details')}
-          className="px-6 py-1.5 rounded-full border border-[#E8B548]/60 bg-[#231D12] hover:bg-[#2E2617] text-xs font-bold text-[#FCE39A] transition-colors cursor-pointer"
-        >
-          Bonus details
-        </button>
+        <div className="relative z-10 flex justify-center">
+          <button
+            type="button"
+            onClick={() => setModal('bonus-details')}
+            className="activity-details-btn px-7 py-2 rounded-full text-xs font-extrabold tracking-wide cursor-pointer"
+          >
+            Bonus details
+          </button>
+        </div>
 
-        {/* 5 Colorful Quick-Action Icons */}
-        <div className="grid grid-cols-5 gap-1.5 pt-2">
+        {/* 5 Colorful 3D Quick-Action Buttons */}
+        <div className="activity-quick-grid relative z-10 grid grid-cols-5 gap-1.5 pt-1.5">
           {[
             {
+              key: 'invite',
               label: 'Invitation\nbonus',
-              bg: 'bg-gradient-to-b from-[#60A5FA] to-[#2563EB]',
-              icon: <UserPlus className="w-5 h-5 text-white" />,
+              icon: <UserPlus className="w-5 h-5" />,
               onClick: () => onSwitchTab('promotion'),
             },
             {
-              label: 'Betting rebate',
-              bg: 'bg-gradient-to-b from-[#FCD34D] to-[#D97706]',
-              icon: <LayoutGrid className="w-5 h-5 text-white" />,
+              key: 'rebate',
+              label: 'Betting\nrebate',
+              icon: <LayoutGrid className="w-5 h-5" />,
               onClick: () => setModal('rebate'),
             },
             {
+              key: 'jackpot',
               label: 'Super\nJackpot',
-              bg: 'bg-gradient-to-b from-[#4ADE80] to-[#16A34A]',
-              icon: <Trophy className="w-5 h-5 text-white" />,
+              icon: <Trophy className="w-5 h-5" />,
               onClick: onOpenJackpot,
             },
             {
-              label: 'Invite Wheel',
-              bg: 'bg-gradient-to-b from-[#FB923C] to-[#EA580C]',
-              icon: <Target className="w-5 h-5 text-white" />,
+              key: 'wheel',
+              label: 'Invite\nWheel',
+              icon: <Target className="w-5 h-5" />,
               onClick: () => onSwitchTab('wheel'),
             },
             {
-              label: 'Lucky Spin',
-              bg: 'bg-gradient-to-b from-[#E879F9] to-[#A21CAF]',
-              icon: <Sparkles className="w-5 h-5 text-white" />,
+              key: 'spin',
+              label: 'Lucky\nSpin',
+              icon: <Sparkles className="w-5 h-5" />,
               onClick: onOpenDailySpin,
             },
           ].map((item) => (
             <button
-              key={item.label}
+              key={item.key}
               type="button"
               onClick={item.onClick}
-              className="flex flex-col items-center gap-1.5 group cursor-pointer"
+              className={`activity-quick-btn activity-quick-${item.key} relative overflow-hidden flex flex-col items-center justify-center gap-1.5 rounded-2xl px-1 py-2.5 group cursor-pointer`}
             >
-              <div
-                className={`w-11 h-11 rounded-xl ${item.bg} flex items-center justify-center shadow-md group-hover:scale-105 group-active:scale-95 transition-transform`}
-              >
+              <div className="activity-quick-orb relative z-10 w-10 h-10 rounded-xl flex items-center justify-center transition-transform duration-200 group-hover:scale-110 group-active:scale-95">
                 {item.icon}
               </div>
-              <span className="text-[10px] leading-tight text-[#C7BFA9] whitespace-pre-line text-center">
+              <span className="activity-quick-label relative z-10 text-[10px] font-bold leading-tight whitespace-pre-line text-center">
                 {item.label}
               </span>
             </button>
@@ -478,23 +479,23 @@ export const ActivityHubView: React.FC<ActivityHubViewProps> = ({
         </div>
       </div>
 
-      {/* Dual Feature Cards: Gifts & Attendance bonus */}
-      <div className="grid grid-cols-2 gap-2.5">
+      {/* Dual 3D Jewel Feature Cards: Gifts & Attendance bonus */}
+      <div className="activity-feature-grid grid grid-cols-2 gap-2.5">
         <button
           type="button"
           onClick={() => {
             setGiftFeedback(null);
             setModal('gifts');
           }}
-          className="rounded-xl p-3.5 bg-[#1D1A15] hover:bg-[#25211A] border border-[#E8B548]/14 text-left flex flex-col justify-between gap-2.5 transition-colors cursor-pointer"
+          className="activity-feature-card activity-feature-gifts relative overflow-hidden rounded-2xl p-3.5 text-left flex flex-col justify-between gap-2.5 cursor-pointer group"
         >
-          <div className="flex items-start justify-between gap-2">
-            <span className="text-sm font-bold text-[#F5EFE2]">Gifts</span>
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#FB7185] to-[#EA580C] flex items-center justify-center shrink-0 shadow">
-              <Gift className="w-5 h-5 text-white" />
+          <div className="relative z-10 flex items-start justify-between gap-2">
+            <span className="activity-feature-title text-sm font-extrabold tracking-tight">Gifts</span>
+            <div className="activity-feature-orb w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-110">
+              <Gift className="w-5 h-5" />
             </div>
           </div>
-          <p className="text-[11px] text-[#8E8677] leading-snug">
+          <p className="activity-feature-desc relative z-10 text-[11px] font-medium leading-snug">
             Enter the redemption code to receive gift rewards
           </p>
         </button>
@@ -502,19 +503,19 @@ export const ActivityHubView: React.FC<ActivityHubViewProps> = ({
         <button
           type="button"
           onClick={() => setModal('attendance')}
-          className="rounded-xl p-3.5 bg-[#1D1A15] hover:bg-[#25211A] border border-[#E8B548]/14 text-left flex flex-col justify-between gap-2.5 transition-colors cursor-pointer"
+          className="activity-feature-card activity-feature-attendance relative overflow-hidden rounded-2xl p-3.5 text-left flex flex-col justify-between gap-2.5 cursor-pointer group"
         >
-          <div className="flex items-start justify-between gap-2">
-            <span className="text-sm font-bold text-[#F5EFE2] leading-tight">
+          <div className="relative z-10 flex items-start justify-between gap-2">
+            <span className="activity-feature-title text-sm font-extrabold tracking-tight leading-tight">
               Attendance
               <br />
               bonus
             </span>
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#FCD34D] to-[#D97706] flex items-center justify-center shrink-0 shadow">
-              <CalendarCheck className="w-5 h-5 text-white" />
+            <div className="activity-feature-orb w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-110">
+              <CalendarCheck className="w-5 h-5" />
             </div>
           </div>
-          <p className="text-[11px] text-[#8E8677] leading-snug">
+          <p className="activity-feature-desc relative z-10 text-[11px] font-medium leading-snug">
             The more consecutive days you sign in, the higher the reward
           </p>
         </button>

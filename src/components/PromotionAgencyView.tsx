@@ -103,52 +103,52 @@ export const PromotionAgencyView: React.FC<PromotionAgencyViewProps> = ({
       title: 'Partner Reward',
       subtitle: 'Direct friends · recharge & Win Go rewards',
       isNew: true,
-      icon: <BarChart3 className="w-4 h-4 text-[#F4C152]" />,
+      icon: <BarChart3 className="w-4 h-4" />,
     },
     {
       key: 'commission-dash',
       title: 'Commission dashboard',
       isNew: true,
-      icon: <BarChart3 className="w-4 h-4 text-[#F4C152]" />,
+      icon: <BarChart3 className="w-4 h-4" />,
     },
     {
       key: 'salary',
       title: 'Salary dashboard',
       subtitle: 'Salary Data',
       isNew: true,
-      icon: <CalendarClock className="w-4 h-4 text-[#F4C152]" />,
+      icon: <CalendarClock className="w-4 h-4" />,
     },
     {
       key: 'agent-bot',
       title: 'Agent Bot',
       subtitle: 'Earnings · subordinates · payout — on Telegram',
       isNew: true,
-      icon: <Bot className="w-4 h-4 text-[#F4C152]" />,
+      icon: <Bot className="w-4 h-4" />,
     },
     {
       key: 'subordinate-data',
       title: 'Subordinate data',
-      icon: <FileSpreadsheet className="w-4 h-4 text-[#F4C152]" />,
+      icon: <FileSpreadsheet className="w-4 h-4" />,
     },
     {
       key: 'commission-detail',
       title: 'Commission detail',
-      icon: <CircleDollarSign className="w-4 h-4 text-[#F4C152]" />,
+      icon: <CircleDollarSign className="w-4 h-4" />,
     },
     {
       key: 'rules',
       title: 'Invitation rules',
-      icon: <FileText className="w-4 h-4 text-[#F4C152]" />,
+      icon: <FileText className="w-4 h-4" />,
     },
     {
       key: 'agent-service',
       title: 'Agent line customer service',
-      icon: <Headphones className="w-4 h-4 text-[#F4C152]" />,
+      icon: <Headphones className="w-4 h-4" />,
     },
     {
       key: 'rebate-ratio',
       title: 'Rebate ratio',
-      icon: <Percent className="w-4 h-4 text-[#F4C152]" />,
+      icon: <Percent className="w-4 h-4" />,
     },
   ];
 
@@ -167,16 +167,10 @@ export const PromotionAgencyView: React.FC<PromotionAgencyViewProps> = ({
         </button>
       </div>
 
-      {/* Golden Radial Hero Commission & Subordinates Card */}
-      <div
-        className="agency-commission-card rounded-2xl overflow-hidden border border-[#E8B548]/22 shadow-[0_12px_32px_rgba(0,0,0,0.45)]"
-        style={{
-          background:
-            'radial-gradient(ellipse 90% 42% at 50% 0%, rgba(218, 169, 64, 0.38) 0%, rgba(74, 57, 22, 0.35) 36%, #181511 72%)',
-        }}
-      >
-        <div className="px-4 pt-6 pb-4 text-center">
-          <div className="font-mono text-4xl sm:text-[42px] font-extrabold text-[#FFF6DC] tracking-tight tabular-nums leading-none">
+      {/* Royal Jewel Hero Commission & Subordinates Card */}
+      <div className="agency-commission-card relative rounded-2xl overflow-hidden border">
+        <div className="agency-commission-top relative z-10 px-4 pt-6 pb-4 text-center">
+          <div className="agency-commission-amount font-mono text-4xl sm:text-[42px] font-extrabold tracking-tight tabular-nums leading-none">
             ₹
             {periodFilter === 'Yesterday'
               ? formatINR(yesterdayCommission, 3)
@@ -188,89 +182,84 @@ export const PromotionAgencyView: React.FC<PromotionAgencyViewProps> = ({
           <button
             type="button"
             onClick={() => setDrawer('commission-detail')}
-            className="mt-3 inline-flex items-center justify-center px-5 py-1.5 rounded-full text-xs font-extrabold tracking-tight gold-gradient-btn cursor-pointer"
+            className="agency-commission-pill mt-3 inline-flex items-center justify-center px-5 py-1.5 rounded-full text-xs font-extrabold tracking-tight cursor-pointer"
           >
             {periodFilter === 'Yesterday'
               ? "Yesterday's total commission"
               : `${periodFilter}'s total commission`}
           </button>
 
-          <p className="text-xs text-[#C7BFA9] mt-2.5">
+          <p className="agency-commission-sub text-xs font-medium mt-2.5">
             Upgrade the level to increase commission income
           </p>
         </div>
 
         {/* Direct vs Team Subordinates Box */}
-        <div className="agency-stats-panel mx-3.5 mb-4 rounded-xl overflow-hidden bg-[#1D1A16] border border-[#E8B548]/18">
+        <div className="agency-stats-panel relative z-10 mx-3.5 mb-4 rounded-xl overflow-hidden border">
           {/* Split Golden Header */}
-          <div
-            className="agency-stats-heading grid grid-cols-2 text-center py-2.5 text-xs sm:text-[13px] font-extrabold text-[#2B1A04]"
-            style={{
-              background: 'linear-gradient(180deg, #FBE18D 0%, #DFA435 100%)',
-            }}
-          >
+          <div className="agency-stats-heading grid grid-cols-2 text-center py-2.5 text-xs sm:text-[13px] font-extrabold">
             <span>Direct subordinates</span>
             <span>Team subordinates</span>
           </div>
 
           {/* 4-Row Split Stats */}
-          <div className="grid grid-cols-2 divide-x divide-[#E8B548]/15 py-3.5 px-2 text-center">
+          <div className="agency-stats-grid grid grid-cols-2 gap-2 p-2.5 text-center">
             {/* Direct Column */}
-            <div className="space-y-3 px-2">
-              <div>
-                <div className="font-mono text-sm font-extrabold text-emerald-400 tabular-nums">
+            <div className="agency-stat-col agency-stat-col-direct space-y-2.5 rounded-xl p-2.5">
+              <div className="agency-stat-cell">
+                <div className="agency-stat-num agency-stat-num-accent font-mono text-base font-extrabold tabular-nums">
                   {directRegistersToday}
                 </div>
-                <div className="text-[11px] text-[#9A9182] mt-0.5">number of register</div>
+                <div className="agency-stat-caption text-[11px] font-medium mt-0.5">Number of registers</div>
               </div>
-              <div>
-                <div className="font-mono text-sm font-bold text-[#F5EFE2] tabular-nums">
+              <div className="agency-stat-cell">
+                <div className="agency-stat-num font-mono text-sm font-bold tabular-nums">
                   {directDepositsToday}
                 </div>
-                <div className="text-[11px] text-[#9A9182] mt-0.5">Deposit number</div>
+                <div className="agency-stat-caption text-[11px] font-medium mt-0.5">Deposit number</div>
               </div>
-              <div>
-                <div className="font-mono text-sm font-bold text-[#F5EFE2] tabular-nums">
+              <div className="agency-stat-cell">
+                <div className="agency-stat-num font-mono text-sm font-bold tabular-nums">
                   ₹{formatINR(directDepositAmount, 3)}
                 </div>
-                <div className="text-[11px] text-[#9A9182] mt-0.5">Deposit amount</div>
+                <div className="agency-stat-caption text-[11px] font-medium mt-0.5">Deposit amount</div>
               </div>
-              <div>
-                <div className="font-mono text-sm font-bold text-[#F5EFE2] tabular-nums">
+              <div className="agency-stat-cell">
+                <div className="agency-stat-num font-mono text-sm font-bold tabular-nums">
                   {directDepositsToday}
                 </div>
-                <div className="text-[11px] text-[#9A9182] mt-0.5 leading-snug">
-                  Number of people making first deposit
+                <div className="agency-stat-caption text-[11px] font-medium mt-0.5 leading-snug">
+                  First-time depositors
                 </div>
               </div>
             </div>
 
             {/* Team Column */}
-            <div className="space-y-3 px-2">
-              <div>
-                <div className="font-mono text-sm font-extrabold text-emerald-400 tabular-nums">
+            <div className="agency-stat-col agency-stat-col-team space-y-2.5 rounded-xl p-2.5">
+              <div className="agency-stat-cell">
+                <div className="agency-stat-num agency-stat-num-accent font-mono text-base font-extrabold tabular-nums">
                   {teamRegistersToday}
                 </div>
-                <div className="text-[11px] text-[#9A9182] mt-0.5">number of register</div>
+                <div className="agency-stat-caption text-[11px] font-medium mt-0.5">Number of registers</div>
               </div>
-              <div>
-                <div className="font-mono text-sm font-bold text-[#F5EFE2] tabular-nums">
+              <div className="agency-stat-cell">
+                <div className="agency-stat-num font-mono text-sm font-bold tabular-nums">
                   {teamDepositsToday}
                 </div>
-                <div className="text-[11px] text-[#9A9182] mt-0.5">Deposit number</div>
+                <div className="agency-stat-caption text-[11px] font-medium mt-0.5">Deposit number</div>
               </div>
-              <div>
-                <div className="font-mono text-sm font-bold text-[#F5EFE2] tabular-nums">
+              <div className="agency-stat-cell">
+                <div className="agency-stat-num font-mono text-sm font-bold tabular-nums">
                   ₹{formatINR(teamDepositAmount, 3)}
                 </div>
-                <div className="text-[11px] text-[#9A9182] mt-0.5">Deposit amount</div>
+                <div className="agency-stat-caption text-[11px] font-medium mt-0.5">Deposit amount</div>
               </div>
-              <div>
-                <div className="font-mono text-sm font-bold text-[#F5EFE2] tabular-nums">
+              <div className="agency-stat-cell">
+                <div className="agency-stat-num font-mono text-sm font-bold tabular-nums">
                   {teamDepositsToday}
                 </div>
-                <div className="text-[11px] text-[#9A9182] mt-0.5 leading-snug">
-                  Number of people making first deposit
+                <div className="agency-stat-caption text-[11px] font-medium mt-0.5 leading-snug">
+                  First-time depositors
                 </div>
               </div>
             </div>
@@ -291,110 +280,107 @@ export const PromotionAgencyView: React.FC<PromotionAgencyViewProps> = ({
       </button>
 
       {/* Action Menu Rows Stack */}
-      <div className="space-y-2.5">
+      <div className="agency-menu-stack space-y-2.5">
         {menuRows.map((row) => (
           <button
             key={row.key}
             type="button"
             onClick={() => setDrawer(row.key)}
-            className="w-full rounded-xl px-3.5 py-3 bg-[#1E1B16] hover:bg-[#26221B] border border-[#E8B548]/12 flex items-center justify-between gap-3 text-left transition-colors cursor-pointer"
+            className={`agency-menu-row agency-menu-${row.key} relative overflow-hidden w-full rounded-2xl px-3.5 py-3 flex items-center justify-between gap-3 text-left cursor-pointer group`}
           >
-            <div className="flex items-center gap-3 min-w-0">
-              <div className="w-8 h-8 rounded-lg bg-[#2C2518] border border-[#E8B548]/22 flex items-center justify-center shrink-0">
+            <div className="relative z-10 flex items-center gap-3 min-w-0">
+              <div className="agency-menu-orb w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-110">
                 {row.icon}
               </div>
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
-                  <span className="text-[13px] sm:text-sm font-bold text-[#F4EEE1] truncate">
+                  <span className="agency-menu-title text-[13px] sm:text-sm font-extrabold truncate">
                     {row.title}
                   </span>
                   {row.isNew && (
-                    <span className="px-1.5 py-0.5 rounded bg-rose-600 text-[9px] font-black tracking-wider text-white uppercase leading-none shrink-0">
+                    <span className="agency-new-badge px-1.5 py-0.5 rounded text-[9px] font-black tracking-wider uppercase leading-none shrink-0">
                       NEW
                     </span>
                   )}
                 </div>
                 {row.subtitle && (
-                  <p className="text-[11px] text-[#8E8677] truncate mt-0.5">{row.subtitle}</p>
+                  <p className="agency-menu-subtitle text-[11px] font-medium truncate mt-0.5">{row.subtitle}</p>
                 )}
               </div>
             </div>
-            <ChevronRight className="w-4 h-4 text-[#7D7567] shrink-0" />
+            <ChevronRight className="agency-menu-chevron relative z-10 w-4 h-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5" />
           </button>
         ))}
 
         {/* Quick Copy Invitation Code Row */}
-        <div className="w-full rounded-xl px-3.5 py-3 bg-[#1E1B16] border border-[#E8B548]/12 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3 min-w-0">
-            <div className="w-8 h-8 rounded-lg bg-[#2C2518] border border-[#E8B548]/22 flex items-center justify-center shrink-0">
-              <Copy className="w-4 h-4 text-[#F4C152]" />
+        <div className="agency-copy-row relative overflow-hidden w-full rounded-2xl px-3.5 py-3 flex items-center justify-between gap-3">
+          <div className="relative z-10 flex items-center gap-3 min-w-0">
+            <div className="agency-menu-orb agency-copy-orb w-9 h-9 rounded-xl flex items-center justify-center shrink-0">
+              <Copy className="w-4 h-4" />
             </div>
-            <span className="text-[13px] sm:text-sm font-bold text-[#F4EEE1] truncate">
+            <span className="agency-menu-title text-[13px] sm:text-sm font-extrabold truncate">
               Copy invitation code
             </span>
           </div>
           <button
             type="button"
             onClick={() => handleCopy('code')}
-            className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#292318] hover:bg-[#352D1E] border border-[#E8B548]/25 text-xs font-mono font-bold text-[#FCE39A] cursor-pointer shrink-0"
+            className="agency-copy-btn relative z-10 flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-mono font-extrabold cursor-pointer shrink-0"
           >
             <span>{user.inviteCode}</span>
             {copiedType === 'code' ? (
-              <Check className="w-3.5 h-3.5 text-emerald-400" />
+              <Check className="w-3.5 h-3.5" />
             ) : (
-              <Copy className="w-3.5 h-3.5 text-[#E8B548]" />
+              <Copy className="w-3.5 h-3.5" />
             )}
           </button>
         </div>
       </div>
 
       {/* Bottom "promotion data" Summary Card */}
-      <div className="rounded-2xl p-4 bg-[#1E1B15] border border-[#E8B548]/22 space-y-4">
-        <div className="flex items-center justify-between">
+      <div className="agency-promo-data-card relative overflow-hidden rounded-2xl p-4 space-y-3.5 border">
+        <div className="relative z-10 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2.5">
-            <div className="w-6 h-6 rounded-md bg-gradient-to-br from-[#FDE047] to-[#D97706] text-[#281603] flex items-center justify-center shadow">
-              <Sparkles className="w-3.5 h-3.5" />
+            <div className="agency-promo-icon w-8 h-8 rounded-xl flex items-center justify-center">
+              <Sparkles className="w-4 h-4" />
             </div>
-            <h2 className="text-sm font-bold text-[#F5EFE2]">promotion data</h2>
+            <h2 className="agency-promo-title text-sm font-extrabold tracking-wide capitalize">Promotion Data</h2>
           </div>
           {user.commissionBalance > 0 && (
             <button
               type="button"
               onClick={onClaimCommission}
-              className="px-2.5 py-1 rounded-lg text-[11px] font-extrabold gold-gradient-btn cursor-pointer"
+              className="agency-claim-btn px-3 py-1.5 rounded-full text-[11px] font-extrabold cursor-pointer"
             >
               Claim ₹{formatINR(user.commissionBalance)}
             </button>
           )}
         </div>
 
-        <div className="grid grid-cols-2 gap-y-4 divide-x divide-[#E8B548]/15 text-center">
-          <div className="px-2">
-            <div className="font-mono text-base font-extrabold text-[#F5EFE2] tabular-nums">
+        <div className="relative z-10 grid grid-cols-2 gap-2.5 text-center">
+          <div className="agency-promo-tile agency-promo-tile-week rounded-xl px-3 py-2.5">
+            <div className="agency-promo-val font-mono text-base font-extrabold tabular-nums">
               ₹{formatINR(thisWeekCommission, 3)}
             </div>
-            <div className="text-[11px] text-[#8E8677] mt-0.5">This Week</div>
+            <div className="agency-promo-lbl text-[11px] font-semibold mt-0.5">This Week</div>
           </div>
-          <div className="px-2">
-            <div className="font-mono text-base font-extrabold text-[#F5EFE2] tabular-nums">
+          <div className="agency-promo-tile agency-promo-tile-total rounded-xl px-3 py-2.5">
+            <div className="agency-promo-val font-mono text-base font-extrabold tabular-nums">
               ₹{formatINR(totalCommission, 3)}
             </div>
-            <div className="text-[11px] text-[#8E8677] mt-0.5">Total commission</div>
+            <div className="agency-promo-lbl text-[11px] font-semibold mt-0.5">Total commission</div>
           </div>
-        </div>
-
-        <div className="grid grid-cols-2 divide-x divide-[#E8B548]/15 text-center pt-1">
-          <div className="px-2">
-            <div className="font-mono text-base font-extrabold text-[#F5EFE2] tabular-nums">
+          <div className="agency-promo-tile agency-promo-tile-direct rounded-xl px-3 py-2.5">
+            <div className="agency-promo-val font-mono text-base font-extrabold tabular-nums">
               {totalDirectSubordinates}
             </div>
-            <div className="text-[11px] text-[#8E8677] mt-0.5">direct subordinate</div>
+            <div className="agency-promo-lbl text-[11px] font-semibold mt-0.5">Direct subordinates</div>
           </div>
-          <div className="px-2">
-            <div className="font-mono text-base font-extrabold text-[#F5EFE2] tabular-nums">
+          <div className="agency-promo-tile agency-promo-tile-team rounded-xl px-3 py-2.5">
+            <div className="agency-promo-val font-mono text-base font-extrabold tabular-nums">
               {totalTeamSubordinates}
             </div>
-            <div className="text-[11px] text-[#8E8677] mt-0.5">Team subordinates (L2–L6)</div>
+            <div className="agency-promo-lbl text-[11px] font-semibold mt-0.5">Team subordinates (L2–L6)</div>
           </div>
         </div>
       </div>

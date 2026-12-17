@@ -45,21 +45,40 @@ const CATEGORIES: { key: CategoryKey; label: string; icon: React.ReactNode }[] =
   { key: 'casino', label: 'Casino', icon: <Sparkles className="w-5 h-5" /> },
 ];
 
+type SectionAccent =
+  | 'violet'
+  | 'amber'
+  | 'rose'
+  | 'gold'
+  | 'cyan'
+  | 'emerald'
+  | 'fuchsia'
+  | 'trophy'
+  | 'diamond'
+  | 'medal';
+
 const SectionHeader: React.FC<{
   icon: React.ReactNode;
   title: string;
   count?: number;
+  accent?: SectionAccent;
   expanded?: boolean;
   onViewAll?: () => void;
   onPrev?: () => void;
   onNext?: () => void;
-}> = ({ icon, title, count, expanded, onViewAll, onPrev, onNext }) => (
-  <div className="flex items-center justify-between gap-2 mb-2.5">
-    <div className="flex items-center gap-2 min-w-0">
-      <span className="text-[#E8B548] shrink-0">{icon}</span>
-      <h2 className="text-[15px] sm:text-base font-bold text-[#F7F1E3] truncate">{title}</h2>
+}> = ({ icon, title, count, accent = 'amber', expanded, onViewAll, onPrev, onNext }) => (
+  <div className="flex items-center justify-between gap-2 mb-3">
+    <div className={`section-title-pill section-accent-${accent} relative inline-flex items-center gap-2 min-w-0 max-w-full px-2.5 py-1.5 rounded-2xl overflow-hidden`}>
+      <span className="section-icon-orb w-7 h-7 rounded-full flex items-center justify-center shrink-0 relative z-10">
+        {icon}
+      </span>
+      <h2 className="section-title-text font-display text-[17px] sm:text-[19px] font-extrabold tracking-tight leading-none truncate relative z-10">
+        {title}
+      </h2>
       {typeof count === 'number' && (
-        <span className="text-xs font-mono text-[#8F846E] tabular-nums">{count}</span>
+        <span className="section-count-chip px-2 py-0.5 rounded-full text-[11px] font-mono font-extrabold tabular-nums shrink-0 relative z-10">
+          {count}
+        </span>
       )}
     </div>
     <div className="flex items-center gap-1.5 shrink-0">
@@ -249,7 +268,8 @@ export const LobbySections: React.FC<LobbySectionsProps> = ({
       {showSection('lottery') && (
         <section>
           <SectionHeader
-            icon={<span className="w-5 h-5 rounded-full bg-purple-600/30 border border-purple-400/50 text-purple-300 text-[10px] font-black flex items-center justify-center">8</span>}
+            accent="violet"
+            icon={<span className="lottery-eight-orb w-5 h-5 rounded-full text-white text-[11px] font-black flex items-center justify-center">8</span>}
             title="Lottery"
             count={5}
             expanded={expandedSections.lottery}
@@ -286,7 +306,8 @@ export const LobbySections: React.FC<LobbySectionsProps> = ({
       {showSection('popular') && (
         <section className="recommended-games-section">
           <SectionHeader
-            icon={<Crown className="w-4 h-4 text-[#F5B82E]" />}
+            accent="amber"
+            icon={<Crown className="w-4 h-4 text-white" />}
             title="Recommended Games"
             count={15}
             expanded={expandedSections.recommended}
@@ -304,7 +325,7 @@ export const LobbySections: React.FC<LobbySectionsProps> = ({
                   aria-label={`Recommended page ${dot + 1}`}
                   onClick={() => setRecPage(dot)}
                   className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                    recPage === dot ? 'w-4 bg-[#E8B548]' : 'w-1.5 bg-[#443B2B]'
+                    recPage === dot ? 'w-5 bg-[#E8B548]' : 'w-1.5 bg-[#463C2B]'
                   }`}
                 />
               ))}
@@ -317,7 +338,8 @@ export const LobbySections: React.FC<LobbySectionsProps> = ({
       {showSection('minigame') && (
         <section>
           <SectionHeader
-            icon={<Rocket className="w-4 h-4 text-rose-400" />}
+            accent="rose"
+            icon={<Rocket className="w-4 h-4 text-white" />}
             title="Mini games"
             count={38}
             expanded={expandedSections.minigame}
@@ -333,7 +355,8 @@ export const LobbySections: React.FC<LobbySectionsProps> = ({
       {showSection('slots') && (
         <section>
           <SectionHeader
-            icon={<span className="text-xs font-black text-amber-400">777</span>}
+            accent="gold"
+            icon={<span className="text-[11px] font-black text-white leading-none">777</span>}
             title="Slots"
             count={slotGames.length}
             expanded={expandedSections.slots}
@@ -347,7 +370,8 @@ export const LobbySections: React.FC<LobbySectionsProps> = ({
       {showSection('fishing') && (
         <section>
           <SectionHeader
-            icon={<Fish className="w-4 h-4 text-sky-400" />}
+            accent="cyan"
+            icon={<Fish className="w-4 h-4 text-white" />}
             title="Fishing"
             count={fishingGames.length}
             expanded={expandedSections.fishing}
@@ -361,7 +385,8 @@ export const LobbySections: React.FC<LobbySectionsProps> = ({
       {showSection('sports') && (
         <section>
           <SectionHeader
-            icon={<Volleyball className="w-4 h-4 text-emerald-400" />}
+            accent="emerald"
+            icon={<Volleyball className="w-4 h-4 text-white" />}
             title="Sports"
             count={sportsGames.length}
             expanded={expandedSections.sports}
@@ -375,7 +400,8 @@ export const LobbySections: React.FC<LobbySectionsProps> = ({
       {showSection('casino') && (
         <section>
           <SectionHeader
-            icon={<Sparkles className="w-4 h-4 text-amber-300" />}
+            accent="fuchsia"
+            icon={<Sparkles className="w-4 h-4 text-white" />}
             title="Casino"
             count={15}
             expanded={expandedSections.casino}
@@ -390,7 +416,8 @@ export const LobbySections: React.FC<LobbySectionsProps> = ({
       {/* 8. WINNING INFORMATION */}
       <section>
         <SectionHeader
-          icon={<Trophy className="w-4 h-4 text-[#F5B82E]" />}
+          accent="trophy"
+          icon={<Trophy className="w-4 h-4 text-white" />}
           title="Winning information"
         />
         <div className="flex items-stretch gap-2.5 overflow-x-auto no-scrollbar pb-1">
@@ -475,7 +502,8 @@ export const LobbySections: React.FC<LobbySectionsProps> = ({
       <section className="space-y-3">
         <div>
           <SectionHeader
-            icon={<Diamond className="w-4 h-4 text-sky-400" />}
+            accent="diamond"
+            icon={<Diamond className="w-4 h-4 text-white" />}
             title="Super Jackpot"
           />
           <p className="text-xs text-[#A89F8D] leading-relaxed -mt-1">
@@ -527,7 +555,8 @@ export const LobbySections: React.FC<LobbySectionsProps> = ({
       {/* 11. TODAY'S EARNINGS CHART */}
       <section className="space-y-3">
         <SectionHeader
-          icon={<Medal className="w-4 h-4 text-[#F5B82E]" />}
+          accent="medal"
+          icon={<Medal className="w-4 h-4 text-white" />}
           title="Today's earnings chart"
         />
 

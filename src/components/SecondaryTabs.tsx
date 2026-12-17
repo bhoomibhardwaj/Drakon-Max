@@ -221,23 +221,97 @@ export const SecondaryTabs: React.FC<SecondaryTabsProps> = ({
 
   return (
     <div className="account-hub-view space-y-4 pb-6 max-w-2xl mx-auto">
-      <section className="relative overflow-hidden rounded-2xl p-4 sm:p-5 border border-[#E8B548]/30 bg-gradient-to-br from-[#463116] via-[#251B16] to-[#171219]">
-        <div className="absolute -right-10 -top-12 w-44 h-44 rounded-full bg-[#E8B548]/10 blur-3xl" />
-        <div className="relative flex items-center justify-between gap-3">
+      <section className="account-hero-card relative overflow-hidden rounded-2xl p-4 sm:p-5 border">
+        <div className="absolute -right-10 -top-12 w-44 h-44 rounded-full bg-amber-300/15 blur-3xl pointer-events-none" />
+        <div className="relative z-10 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="relative w-16 h-16 rounded-full p-[2px] bg-gradient-to-br from-[#FFF0A8] via-[#D99B2B] to-[#75450F]"><div className="w-full h-full rounded-full bg-[#171219] flex items-center justify-center text-2xl font-black text-[#FCE39A]">DM</div><span className="absolute -bottom-1 -right-1 rounded-full bg-[#FFD65C] text-[#251604] p-1"><Pencil className="w-3 h-3"/></span></div>
-            <div className="min-w-0"><div className="text-[10px] tracking-[.2em] font-bold text-[#E8B548]">DRAKON MAX MEMBER</div><h2 className="text-xl font-black text-white">POWER <span className="text-[#F7D16B]">✦</span></h2><button type="button" onClick={() => {navigator.clipboard?.writeText(user.inviteCode);setAccountPanel('stats');}} className="mt-1 inline-flex items-center gap-1 rounded-md bg-black/30 px-2 py-1 text-[11px] text-[#FCE39A]">UID · {user.inviteCode}<Copy className="w-3 h-3"/></button><p className="text-[11px] text-[#B8A995] mt-1">Demo profile · Last login: today</p></div>
+            <div className="account-avatar-ring relative w-16 h-16 rounded-full p-[2.5px]">
+              <div className="account-avatar-core w-full h-full rounded-full flex items-center justify-center text-2xl font-black">DM</div>
+              <span className="account-avatar-badge absolute -bottom-1 -right-1 rounded-full p-1"><Pencil className="w-3 h-3"/></span>
+            </div>
+            <div className="min-w-0">
+              <div className="account-member-tag text-[10px] tracking-[.2em] font-extrabold">DRAKON MAX MEMBER</div>
+              <h2 className="account-member-name text-xl font-black">POWER <span className="account-member-star">✦</span></h2>
+              <button type="button" onClick={() => {navigator.clipboard?.writeText(user.inviteCode);setAccountPanel('stats');}} className="account-uid-chip mt-1 inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-bold cursor-pointer">UID · {user.inviteCode}<Copy className="w-3 h-3"/></button>
+              <p className="account-member-meta text-[11px] mt-1">Demo profile · Last login: today</p>
+            </div>
           </div>
-          <button type="button" onClick={onOpenWallet} className="shrink-0 rounded-full gold-gradient-btn px-4 py-2.5 text-xs font-extrabold">Enter wallet</button>
+          <button type="button" onClick={onOpenWallet} className="account-enter-wallet-btn shrink-0 rounded-full px-4 py-2.5 text-xs font-extrabold cursor-pointer">Enter wallet</button>
         </div>
-        <div className="relative mt-4 rounded-xl bg-white/[.08] border border-white/10 p-4"><div className="flex items-center justify-between gap-2"><div><p className="text-xs text-[#C8B7A8]">Total balance</p><p className="font-mono text-2xl font-black text-white">₹{formatINR(user.balance)}</p></div><button type="button" onClick={() => setAccountPanel('wallet')} className="text-xs text-[#F7D16B]">View balance ↗</button></div><div className="grid grid-cols-4 gap-2 mt-4 pt-3 border-t border-white/10">{[{label:'Wallet',icon:<WalletCards/>,fn:onOpenWallet,color:'text-[#FF766C]'},{label:'Deposit',icon:<ArrowDownLeft/>,fn:onOpenWallet,color:'text-[#F7B52C]'},{label:'Withdraw',icon:<ArrowUpRight/>,fn:onOpenWallet,color:'text-[#60A5FA]'},{label:'VIP',icon:<Gem/>,fn:onOpenVip,color:'text-emerald-400'}].map((item) => <button key={item.label} type="button" onClick={item.fn} className={`flex flex-col items-center gap-1 ${item.color}`}><span className="w-10 h-10 rounded-xl bg-black/20 flex items-center justify-center">{item.icon}</span><span className="text-[11px] font-bold">{item.label}</span></button>)}</div></div>
+        <div className="account-balance-panel relative z-10 mt-4 rounded-xl p-4">
+          <div className="flex items-center justify-between gap-2">
+            <div>
+              <p className="account-balance-label text-xs font-semibold">Total balance</p>
+              <p className="account-balance-value font-mono text-2xl font-black">₹{formatINR(user.balance)}</p>
+            </div>
+            <button type="button" onClick={() => setAccountPanel('wallet')} className="account-view-balance-btn text-xs font-bold cursor-pointer">View balance ↗</button>
+          </div>
+          <div className="account-wallet-grid grid grid-cols-4 gap-2 mt-4 pt-3">
+            {[
+              { key: 'wallet', label: 'Wallet', icon: <WalletCards className="w-5 h-5" />, fn: onOpenWallet },
+              { key: 'deposit', label: 'Deposit', icon: <ArrowDownLeft className="w-5 h-5" />, fn: onOpenWallet },
+              { key: 'withdraw', label: 'Withdraw', icon: <ArrowUpRight className="w-5 h-5" />, fn: onOpenWallet },
+              { key: 'vip', label: 'VIP', icon: <Gem className="w-5 h-5" />, fn: onOpenVip },
+            ].map((item) => (
+              <button
+                key={item.key}
+                type="button"
+                onClick={item.fn}
+                className={`account-wallet-btn account-wallet-${item.key} relative overflow-hidden flex flex-col items-center justify-center gap-1.5 rounded-2xl py-2.5 px-1 cursor-pointer group`}
+              >
+                <span className="account-wallet-orb relative z-10 w-10 h-10 rounded-xl flex items-center justify-center transition-transform duration-200 group-hover:scale-110 group-active:scale-95">
+                  {item.icon}
+                </span>
+                <span className="account-wallet-label relative z-10 text-[11px] font-extrabold">{item.label}</span>
+              </button>
+            ))}
+          </div>
+        </div>
       </section>
 
       <div className="grid grid-cols-2 gap-3">{[{label:'Game History',sub:'My game history',icon:<History/>,color:'from-blue-500 to-indigo-600',panel:'history'},{label:'Transaction',sub:'My transaction history',icon:<Wallet/>,color:'from-emerald-500 to-green-600',panel:'wallet'},{label:'Deposit',sub:'My deposit history',icon:<ArrowDownLeft/>,color:'from-rose-500 to-red-600',panel:'wallet'},{label:'Withdraw',sub:'My withdraw history',icon:<ArrowUpRight/>,color:'from-amber-500 to-orange-600',panel:'wallet'}].map((item) => <button key={item.label} type="button" onClick={() => setAccountPanel(item.panel)} className="flex items-center gap-3 rounded-2xl bg-[#352C34] border border-white/5 p-3 text-left hover:border-[#F7D16B]/50 transition-colors"><span className={`w-11 h-11 rounded-xl bg-gradient-to-br ${item.color} text-white flex items-center justify-center`}>{item.icon}</span><span className="min-w-0"><b className="block text-sm text-white">{item.label}</b><small className="text-[11px] text-[#B8A5A6]">{item.sub}</small></span></button>)}</div>
 
-      <section className="rounded-2xl overflow-hidden bg-[#352C34] border border-white/5">{accountRows.map((item) => <button key={item.id} type="button" onClick={() => setAccountPanel(item.id)} className="w-full flex items-center gap-3 px-4 py-4 border-b border-black/15 text-left hover:bg-white/[.04]"><span className="text-[#F7C94B]">{React.cloneElement(item.icon as React.ReactElement<{ className?: string }>, { className: 'w-5 h-5' })}</span><b className="flex-1 text-sm text-white">{item.label}</b>{item.id === 'language' && <span className="text-xs text-[#B8A5A6]">{language}</span>}<ChevronRight className="w-4 h-4 text-[#B8A5A6]"/></button>)}</section>
+      <section className="account-rows-section flex flex-col gap-2.5">
+        {accountRows.map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            onClick={() => setAccountPanel(item.id)}
+            className={`account-row-btn account-row-${item.id} relative overflow-hidden w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-left cursor-pointer group`}
+          >
+            <span className="account-row-orb relative z-10 w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-110">
+              {React.cloneElement(item.icon as React.ReactElement<{ className?: string }>, { className: 'w-5 h-5' })}
+            </span>
+            <b className="account-row-label relative z-10 flex-1 text-sm font-extrabold">{item.label}</b>
+            {item.id === 'language' && (
+              <span className="account-row-badge relative z-10 text-[11px] font-bold px-2.5 py-0.5 rounded-full">{language}</span>
+            )}
+            <ChevronRight className="account-row-chevron relative z-10 w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+          </button>
+        ))}
+      </section>
 
-      <section className="rounded-2xl bg-[#352C34] border border-white/5 p-4"><h3 className="font-extrabold text-[#FFD15A] mb-3">SERVICE CENTER</h3><div className="grid grid-cols-3 gap-y-5">{serviceItems.map((item) => <button key={item.id} type="button" onClick={() => setAccountPanel(item.id)} className="flex flex-col items-center gap-1.5 text-[#C5A9A8] hover:text-[#FFE08A]"><span className="text-[#F7C94B]">{React.cloneElement(item.icon as React.ReactElement<{ className?: string }>, { className: 'w-6 h-6' })}</span><span className="text-[11px] text-center">{item.label}</span></button>)}</div></section>
+      <section className="account-service-section relative overflow-hidden rounded-2xl p-4 sm:p-5">
+        <div className="relative z-10 flex items-center justify-between mb-3.5">
+          <h3 className="account-service-heading text-sm font-extrabold tracking-wider">SERVICE CENTER</h3>
+          <span className="account-service-pill text-[10px] font-extrabold px-2.5 py-0.5 rounded-full">24/7 HELP</span>
+        </div>
+        <div className="relative z-10 grid grid-cols-3 gap-2.5">
+          {serviceItems.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => setAccountPanel(item.id)}
+              className={`account-service-btn account-service-${item.id} relative overflow-hidden flex flex-col items-center justify-center gap-1.5 rounded-2xl py-3 px-2 cursor-pointer group`}
+            >
+              <span className="account-service-orb relative z-10 w-10 h-10 rounded-xl flex items-center justify-center transition-transform duration-200 group-hover:scale-110 group-active:scale-95">
+                {React.cloneElement(item.icon as React.ReactElement<{ className?: string }>, { className: 'w-5 h-5' })}
+              </span>
+              <span className="account-service-label relative z-10 text-[11px] font-bold text-center leading-tight">{item.label}</span>
+            </button>
+          ))}
+        </div>
+      </section>
 
       {renderAccountPanel()}
       <button type="button" onClick={onResetAccount} className="w-full rounded-full border border-[#F7D16B] py-3 text-sm font-extrabold tracking-wide text-[#FFD65C] flex items-center justify-center gap-2 hover:bg-[#F7D16B]/10"><LogOut className="w-4 h-4"/> RESET DEMO ACCOUNT</button>
