@@ -569,10 +569,7 @@ html.theme-light .obsidian-card {
   border-color: rgba(174, 139, 72, .28);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 10px 24px rgba(92,72,35,.08);
 }
-html.theme-light .lottery-card-surface {
-  background: radial-gradient(ellipse at 82% 78%, rgba(229,178,75,.13), transparent 48%), linear-gradient(135deg, #FFFDF7, #F5EEDC 55%, #FFFFFF);
-  border-color: rgba(174,139,72,.30);
-}
+
 html.theme-light .leaderboard-glass-frame {
   background: linear-gradient(145deg, rgba(255,255,255,.96), transparent 35%), linear-gradient(160deg, #FFFDF8, #F0EBDD);
   border-color: rgba(174,139,72,.28);
@@ -593,7 +590,6 @@ html.theme-light .premium-poster-title-overlay {
   background: linear-gradient(to top, rgba(7,5,11,.96) 0%, rgba(7,5,11,.78) 62%, rgba(7,5,11,.08) 100%);
 }
 html.theme-light .gold-gradient-btn { color: #291803 !important; }
-html.theme-light .lottery-card-title,
 html.theme-light .arcade-game-tile [class*="text-white"] {
   color: #fff !important;
 }
@@ -954,7 +950,6 @@ html.theme-light .theme-light-shell [class*="bg-[#221D14]"] {
   background: linear-gradient(135deg, rgba(255,255,255,.94), rgba(239,230,255,.88) 48%, rgba(226,244,255,.91)) !important;
 }
 html.theme-light .theme-light-shell .obsidian-card,
-html.theme-light .theme-light-shell .lottery-card-surface,
 html.theme-light .theme-light-shell .leaderboard-glass-frame,
 html.theme-light .theme-light-shell .earning-chart-stage {
   background:
@@ -964,7 +959,6 @@ html.theme-light .theme-light-shell .earning-chart-stage {
   -webkit-backdrop-filter: blur(20px) saturate(165%);
   backdrop-filter: blur(20px) saturate(165%);
 }
-html.theme-light .theme-light-shell .lottery-game-card,
 html.theme-light .theme-light-shell .arcade-game-tile {
   border-color: rgba(154,119,208,.42) !important;
   background:
@@ -972,17 +966,12 @@ html.theme-light .theme-light-shell .arcade-game-tile {
     linear-gradient(145deg, rgba(255,221,239,.93), rgba(226,231,255,.91) 52%, rgba(211,242,255,.94)) !important;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.96), 0 9px 24px rgba(116,91,177,.18), 0 0 18px rgba(125,194,235,.12) !important;
 }
-html.theme-light .theme-light-shell .lottery-game-card:hover,
 html.theme-light .theme-light-shell .arcade-game-tile:hover {
   box-shadow: inset 0 1px 0 #fff, 0 15px 30px rgba(116,91,177,.24), 0 0 24px rgba(123,187,239,.22) !important;
 }
-html.theme-light .theme-light-shell .lottery-card-title,
 html.theme-light .theme-light-shell .arcade-game-tile [class*="text-white"],
 html.theme-light .theme-light-shell .premium-poster-title-overlay {
   color: #FFFFFF !important;
-}
-html.theme-light .theme-light-shell .lottery-card-title {
-  text-shadow: 0 2px 8px rgba(57,38,91,.55) !important;
 }
 html.theme-light .theme-light-shell [class*="text-white"] {
   color: #65478F !important;
@@ -1160,8 +1149,7 @@ html.theme-light [class*="text-[#7D7567]"] {
 }
 /* Bottom navigation and fixed trays must also stay pastel, never charcoal. */
 html.theme-light nav,
-html.theme-light [class*="fixed"][class*="bottom-"],
-html.theme-light [class*="bottom-0"] {
+html.theme-light [class*="fixed"][class*="bottom-"] {
   background-color: rgba(255,244,252,.94) !important;
   background-image: linear-gradient(110deg,rgba(255,225,241,.96),rgba(235,225,255,.96) 52%,rgba(221,245,255,.96)) !important;
   border-color: rgba(151,119,205,.30) !important;
@@ -1286,9 +1274,7 @@ html.theme-light .install-glass-cta-light {
   box-shadow: inset 0 1px 0 rgba(255,255,255,.98),0 8px 20px rgba(135,98,184,.18) !important;
 }
 html.theme-light .obsidian-card,
-html.theme-light .lottery-card-surface,
 html.theme-light .arcade-game-tile,
-html.theme-light .lottery-game-card,
 html.theme-light .earning-chart-stage {
   background:
     radial-gradient(ellipse at 12% 0%,rgba(255,255,255,.98),transparent 52%),
@@ -1316,10 +1302,7 @@ html.theme-light [class*="rounded"][class*="border"][class*="bg-[#"] {
 html.theme-light .game-artwork-visual {
   background: linear-gradient(145deg,#FFE2F1,#E3D8FF 52%,#D5F1FF) !important;
 }
-html.theme-light .lottery-card-title {
-  color: #543477 !important;
-  text-shadow: 0 2px 8px rgba(112,76,157,.18) !important;
-}
+
 html.theme-light .lottery-artwork-wrap,
 html.theme-light .game-artwork-visual > svg {
   filter: saturate(1.3) contrast(1.04) drop-shadow(0 7px 9px rgba(115,75,159,.22)) !important;
@@ -1327,7 +1310,6 @@ html.theme-light .game-artwork-visual > svg {
 /* All nav trays and floating docks use pastel translucent glass. */
 html.theme-light nav,
 html.theme-light [class*="fixed"][class*="bottom-"],
-html.theme-light [class*="bottom-0"],
 html.theme-light .floating-dock {
   background: linear-gradient(110deg,rgba(255,225,241,.96),rgba(235,224,255,.96) 52%,rgba(218,244,255,.97)) !important;
   color: #503477 !important;
@@ -1412,23 +1394,7 @@ html.theme-light svg [stroke="#2B1702"] {
 }
 
 
-/* Focused final tweak: improve only the four featured lottery-card labels in Light Mode.
-   Card layout, colors, artwork, animation, spacing and all other UI remain unchanged. */
-html.theme-light .lottery-game-card .lottery-card-title > div:first-child {
-  color: #553078 !important;
-  -webkit-text-fill-color: #553078 !important;
-  text-shadow: 0 1px 0 rgba(255,255,255,.85), 0 2px 5px rgba(104,68,145,.16) !important;
-  filter: none !important;
-  opacity: 1 !important;
-}
-html.theme-light .lottery-game-card .lottery-card-title > div:nth-child(2) {
-  color: #79569A !important;
-  -webkit-text-fill-color: #79569A !important;
-  font-weight: 700 !important;
-  text-shadow: none !important;
-  filter: none !important;
-  opacity: 1 !important;
-}
+
 
 
 /* New name-matched 3D mini-game logos only — gentle, premium motion. */
@@ -1448,216 +1414,195 @@ html.theme-light .lottery-game-card .lottery-card-title > div:nth-child(2) {
   .arcade-game-tile .custom-game-logo-art { animation: none !important; }
 }
 
-/* Distinct colorful 3D glassmorphic palettes for the four featured lottery buttons. */
-.lottery-feature-grid > .lottery-game-card:nth-child(-n+4) {
-  -webkit-backdrop-filter: blur(22px) saturate(190%) !important;
-  backdrop-filter: blur(22px) saturate(190%) !important;
+/* Distinct 100% colorful 3D glassmorphic jewel palettes for the four featured lottery buttons (identical in Dark & Light modes, zero white). */
+.lottery-feature-grid > .lottery-game-card:nth-child(-n+4),
+html.theme-light .lottery-feature-grid > .lottery-game-card:nth-child(-n+4),
+html.theme-light .theme-light-shell .lottery-feature-grid > .lottery-game-card:nth-child(-n+4) {
+  -webkit-backdrop-filter: blur(22px) saturate(210%) !important;
+  backdrop-filter: blur(22px) saturate(210%) !important;
   border-width: 1.5px !important;
+  border-style: solid !important;
   transform: translateY(0) scale(1);
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, filter 0.28s ease !important;
 }
-.lottery-feature-grid > .lottery-game-card:nth-child(-n+4)::before {
+.lottery-feature-grid > .lottery-game-card:nth-child(-n+4)::before,
+html.theme-light .lottery-feature-grid > .lottery-game-card:nth-child(-n+4)::before,
+html.theme-light .theme-light-shell .lottery-feature-grid > .lottery-game-card:nth-child(-n+4)::before {
   background: linear-gradient(
     130deg,
-    rgba(255, 255, 255, 0.42) 0%,
-    rgba(255, 255, 255, 0.14) 24%,
-    transparent 48%,
-    rgba(255, 255, 255, 0.16) 100%
+    rgba(255, 224, 120, 0.16) 0%,
+    rgba(255, 160, 220, 0.08) 28%,
+    transparent 52%,
+    rgba(110, 231, 255, 0.12) 100%
   ) !important;
 }
-.lottery-feature-grid > .lottery-game-card:nth-child(-n+4)::after {
+.lottery-feature-grid > .lottery-game-card:nth-child(-n+4)::after,
+html.theme-light .lottery-feature-grid > .lottery-game-card:nth-child(-n+4)::after,
+html.theme-light .theme-light-shell .lottery-feature-grid > .lottery-game-card:nth-child(-n+4)::after {
   inset: 2px !important;
   border-radius: calc(1rem - 2px) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), inset 0 -1px 0 rgba(255, 255, 255, 0.14) !important;
+  background: none !important;
+  box-shadow: inset 0 1px 0 rgba(255, 226, 130, 0.34), inset 0 -1px 0 rgba(12, 4, 24, 0.28) !important;
 }
-.lottery-feature-grid > .lottery-game-card:nth-child(-n+4):hover {
+.lottery-feature-grid > .lottery-game-card:nth-child(-n+4) .lottery-card-glint,
+html.theme-light .lottery-feature-grid > .lottery-game-card:nth-child(-n+4) .lottery-card-glint,
+html.theme-light .theme-light-shell .lottery-feature-grid > .lottery-game-card:nth-child(-n+4) .lottery-card-glint {
+  background: linear-gradient(115deg, transparent 18%, rgba(255, 222, 110, 0.20) 42%, transparent 58%) !important;
+}
+.lottery-feature-grid > .lottery-game-card:nth-child(-n+4) .lottery-artwork-wrap,
+html.theme-light .lottery-feature-grid > .lottery-game-card:nth-child(-n+4) .lottery-artwork-wrap,
+html.theme-light .theme-light-shell .lottery-feature-grid > .lottery-game-card:nth-child(-n+4) .lottery-artwork-wrap {
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  filter: drop-shadow(0 9px 7px rgba(0, 0, 0, 0.44)) drop-shadow(0 0 15px rgba(255, 190, 80, 0.34)) saturate(1.25) !important;
+}
+.lottery-feature-grid > .lottery-game-card .lottery-card-title > div:first-child,
+html.theme-light .lottery-feature-grid > .lottery-game-card .lottery-card-title > div:first-child,
+html.theme-light .theme-light-shell .lottery-feature-grid > .lottery-game-card .lottery-card-title > div:first-child {
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.72), 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+  filter: none !important;
+  opacity: 1 !important;
+}
+.lottery-feature-grid > .lottery-game-card:nth-child(-n+4):hover,
+html.theme-light .lottery-feature-grid > .lottery-game-card:nth-child(-n+4):hover,
+html.theme-light .theme-light-shell .lottery-feature-grid > .lottery-game-card:nth-child(-n+4):hover {
   transform: translateY(-4px) scale(1.015) !important;
 }
-.lottery-feature-grid > .lottery-game-card:nth-child(-n+4):active {
+.lottery-feature-grid > .lottery-game-card:nth-child(-n+4):active,
+html.theme-light .lottery-feature-grid > .lottery-game-card:nth-child(-n+4):active,
+html.theme-light .theme-light-shell .lottery-feature-grid > .lottery-game-card:nth-child(-n+4):active {
   transform: translateY(2px) scale(0.985) !important;
 }
 
-.lottery-feature-grid > .lottery-game-card:nth-child(1) {
+.lottery-feature-grid > .lottery-game-card:nth-child(1),
+html.theme-light .lottery-feature-grid > .lottery-game-card:nth-child(1),
+html.theme-light .theme-light-shell .lottery-feature-grid > .lottery-game-card:nth-child(1) {
+  background-color: #E11D48 !important;
   background:
-    radial-gradient(ellipse at 16% 12%, rgba(255, 196, 224, 0.34), transparent 46%),
-    radial-gradient(ellipse at 84% 84%, rgba(251, 113, 133, 0.56), transparent 56%),
-    linear-gradient(135deg, rgba(225, 29, 72, 0.86) 0%, rgba(190, 24, 93, 0.88) 48%, rgba(124, 18, 72, 0.92) 100%);
-  border-color: rgba(255, 168, 203, 0.65);
+    radial-gradient(ellipse at 14% 14%, rgba(255, 107, 74, 0.56), transparent 52%),
+    radial-gradient(ellipse at 86% 86%, rgba(244, 63, 155, 0.65), transparent 56%),
+    linear-gradient(135deg, #FF2A7A 0%, #E11D48 48%, #881337 100%) !important;
+  border-color: #FF70B0 !important;
   box-shadow:
-    inset 0 2px 1px rgba(255, 255, 255, 0.45),
-    inset 0 -3px 10px rgba(255, 122, 168, 0.38),
-    0 5px 0 rgba(136, 19, 55, 0.85),
-    0 14px 28px -4px rgba(225, 29, 72, 0.45);
+    inset 0 2px 1px rgba(255, 182, 193, 0.55),
+    inset 0 -3px 12px rgba(255, 77, 141, 0.45),
+    0 5px 0 #7F1036,
+    0 14px 28px -4px rgba(225, 29, 72, 0.48) !important;
 }
-.lottery-feature-grid > .lottery-game-card:nth-child(1):hover {
+.lottery-feature-grid > .lottery-game-card:nth-child(1):hover,
+html.theme-light .lottery-feature-grid > .lottery-game-card:nth-child(1):hover,
+html.theme-light .theme-light-shell .lottery-feature-grid > .lottery-game-card:nth-child(1):hover {
   box-shadow:
-    inset 0 2px 1px rgba(255, 255, 255, 0.55),
-    inset 0 -3px 12px rgba(255, 122, 168, 0.48),
-    0 7px 0 rgba(136, 19, 55, 0.85),
-    0 20px 36px -4px rgba(244, 63, 94, 0.58);
+    inset 0 2px 1px rgba(255, 196, 212, 0.65),
+    inset 0 -3px 14px rgba(255, 92, 162, 0.55),
+    0 7px 0 #7F1036,
+    0 20px 36px -4px rgba(244, 63, 94, 0.58) !important;
 }
-.lottery-feature-grid > .lottery-game-card:nth-child(1) .lottery-card-orbit {
-  background: radial-gradient(circle, rgba(255, 148, 194, 0.34), transparent 70%);
-  border-color: rgba(255, 196, 224, 0.4);
+.lottery-feature-grid > .lottery-game-card:nth-child(1) .lottery-card-orbit,
+html.theme-light .lottery-feature-grid > .lottery-game-card:nth-child(1) .lottery-card-orbit,
+html.theme-light .theme-light-shell .lottery-feature-grid > .lottery-game-card:nth-child(1) .lottery-card-orbit {
+  background: radial-gradient(circle, rgba(255, 128, 188, 0.42), transparent 70%) !important;
+  border-color: rgba(255, 156, 206, 0.52) !important;
 }
 
-.lottery-feature-grid > .lottery-game-card:nth-child(2) {
+.lottery-feature-grid > .lottery-game-card:nth-child(2),
+html.theme-light .lottery-feature-grid > .lottery-game-card:nth-child(2),
+html.theme-light .theme-light-shell .lottery-feature-grid > .lottery-game-card:nth-child(2) {
+  background-color: #EA580C !important;
   background:
-    radial-gradient(ellipse at 16% 12%, rgba(254, 240, 138, 0.34), transparent 46%),
-    radial-gradient(ellipse at 84% 84%, rgba(251, 191, 36, 0.54), transparent 56%),
-    linear-gradient(135deg, rgba(234, 88, 12, 0.86) 0%, rgba(217, 119, 6, 0.88) 48%, rgba(146, 64, 14, 0.92) 100%);
-  border-color: rgba(253, 224, 71, 0.65);
+    radial-gradient(ellipse at 14% 14%, rgba(250, 204, 21, 0.44), transparent 52%),
+    radial-gradient(ellipse at 86% 86%, rgba(251, 146, 60, 0.64), transparent 56%),
+    linear-gradient(135deg, #EA380C 0%, #F97316 46%, #B45309 100%) !important;
+  border-color: #FACC15 !important;
   box-shadow:
-    inset 0 2px 1px rgba(255, 255, 255, 0.45),
-    inset 0 -3px 10px rgba(251, 191, 36, 0.38),
-    0 5px 0 rgba(146, 64, 14, 0.85),
-    0 14px 28px -4px rgba(245, 158, 11, 0.45);
+    inset 0 2px 1px rgba(253, 224, 71, 0.55),
+    inset 0 -3px 12px rgba(245, 158, 11, 0.45),
+    0 5px 0 #7C2D12,
+    0 14px 28px -4px rgba(234, 88, 12, 0.48) !important;
 }
-.lottery-feature-grid > .lottery-game-card:nth-child(2):hover {
+.lottery-feature-grid > .lottery-game-card:nth-child(2):hover,
+html.theme-light .lottery-feature-grid > .lottery-game-card:nth-child(2):hover,
+html.theme-light .theme-light-shell .lottery-feature-grid > .lottery-game-card:nth-child(2):hover {
   box-shadow:
-    inset 0 2px 1px rgba(255, 255, 255, 0.55),
-    inset 0 -3px 12px rgba(251, 191, 36, 0.48),
-    0 7px 0 rgba(146, 64, 14, 0.85),
-    0 20px 36px -4px rgba(245, 158, 11, 0.58);
+    inset 0 2px 1px rgba(254, 240, 138, 0.65),
+    inset 0 -3px 14px rgba(251, 191, 36, 0.55),
+    0 7px 0 #7C2D12,
+    0 20px 36px -4px rgba(245, 158, 11, 0.58) !important;
 }
-.lottery-feature-grid > .lottery-game-card:nth-child(2) .lottery-card-orbit {
-  background: radial-gradient(circle, rgba(253, 224, 71, 0.32), transparent 70%);
-  border-color: rgba(254, 240, 138, 0.4);
+.lottery-feature-grid > .lottery-game-card:nth-child(2) .lottery-card-orbit,
+html.theme-light .lottery-feature-grid > .lottery-game-card:nth-child(2) .lottery-card-orbit,
+html.theme-light .theme-light-shell .lottery-feature-grid > .lottery-game-card:nth-child(2) .lottery-card-orbit {
+  background: radial-gradient(circle, rgba(253, 216, 53, 0.40), transparent 70%) !important;
+  border-color: rgba(253, 224, 71, 0.52) !important;
 }
 
-.lottery-feature-grid > .lottery-game-card:nth-child(3) {
+.lottery-feature-grid > .lottery-game-card:nth-child(3),
+html.theme-light .lottery-feature-grid > .lottery-game-card:nth-child(3),
+html.theme-light .theme-light-shell .lottery-feature-grid > .lottery-game-card:nth-child(3) {
+  background-color: #7C3AED !important;
   background:
-    radial-gradient(ellipse at 16% 12%, rgba(233, 213, 255, 0.34), transparent 46%),
-    radial-gradient(ellipse at 84% 84%, rgba(192, 132, 252, 0.56), transparent 56%),
-    linear-gradient(135deg, rgba(147, 51, 234, 0.86) 0%, rgba(109, 40, 217, 0.88) 48%, rgba(76, 29, 149, 0.92) 100%);
-  border-color: rgba(216, 180, 254, 0.65);
+    radial-gradient(ellipse at 14% 14%, rgba(232, 121, 249, 0.52), transparent 52%),
+    radial-gradient(ellipse at 86% 86%, rgba(56, 189, 248, 0.42), transparent 56%),
+    linear-gradient(135deg, #C026D3 0%, #7C3AED 48%, #4C1D95 100%) !important;
+  border-color: #E879F9 !important;
   box-shadow:
-    inset 0 2px 1px rgba(255, 255, 255, 0.45),
-    inset 0 -3px 10px rgba(192, 132, 252, 0.38),
-    0 5px 0 rgba(76, 29, 149, 0.85),
-    0 14px 28px -4px rgba(147, 51, 234, 0.46);
+    inset 0 2px 1px rgba(240, 171, 252, 0.55),
+    inset 0 -3px 12px rgba(168, 85, 247, 0.45),
+    0 5px 0 #3B0764,
+    0 14px 28px -4px rgba(147, 51, 234, 0.48) !important;
 }
-.lottery-feature-grid > .lottery-game-card:nth-child(3):hover {
+.lottery-feature-grid > .lottery-game-card:nth-child(3):hover,
+html.theme-light .lottery-feature-grid > .lottery-game-card:nth-child(3):hover,
+html.theme-light .theme-light-shell .lottery-feature-grid > .lottery-game-card:nth-child(3):hover {
   box-shadow:
-    inset 0 2px 1px rgba(255, 255, 255, 0.55),
-    inset 0 -3px 12px rgba(192, 132, 252, 0.48),
-    0 7px 0 rgba(76, 29, 149, 0.85),
-    0 20px 36px -4px rgba(168, 85, 247, 0.58);
+    inset 0 2px 1px rgba(245, 208, 254, 0.65),
+    inset 0 -3px 14px rgba(192, 132, 252, 0.55),
+    0 7px 0 #3B0764,
+    0 20px 36px -4px rgba(168, 85, 247, 0.58) !important;
 }
-.lottery-feature-grid > .lottery-game-card:nth-child(3) .lottery-card-orbit {
-  background: radial-gradient(circle, rgba(216, 180, 254, 0.34), transparent 70%);
-  border-color: rgba(233, 213, 255, 0.4);
+.lottery-feature-grid > .lottery-game-card:nth-child(3) .lottery-card-orbit,
+html.theme-light .lottery-feature-grid > .lottery-game-card:nth-child(3) .lottery-card-orbit,
+html.theme-light .theme-light-shell .lottery-feature-grid > .lottery-game-card:nth-child(3) .lottery-card-orbit {
+  background: radial-gradient(circle, rgba(217, 70, 239, 0.40), transparent 70%) !important;
+  border-color: rgba(232, 121, 249, 0.52) !important;
 }
 
-.lottery-feature-grid > .lottery-game-card:nth-child(4) {
+.lottery-feature-grid > .lottery-game-card:nth-child(4),
+html.theme-light .lottery-feature-grid > .lottery-game-card:nth-child(4),
+html.theme-light .theme-light-shell .lottery-feature-grid > .lottery-game-card:nth-child(4) {
+  background-color: #2563EB !important;
   background:
-    radial-gradient(ellipse at 16% 12%, rgba(186, 230, 253, 0.36), transparent 46%),
-    radial-gradient(ellipse at 84% 84%, rgba(56, 189, 248, 0.56), transparent 56%),
-    linear-gradient(135deg, rgba(14, 165, 233, 0.86) 0%, rgba(37, 99, 235, 0.88) 50%, rgba(30, 58, 138, 0.92) 100%);
-  border-color: rgba(125, 211, 252, 0.65);
+    radial-gradient(ellipse at 14% 14%, rgba(45, 212, 191, 0.52), transparent 52%),
+    radial-gradient(ellipse at 86% 86%, rgba(99, 102, 241, 0.56), transparent 56%),
+    linear-gradient(135deg, #06B6D4 0%, #2563EB 50%, #1E1B8B 100%) !important;
+  border-color: #38BDF8 !important;
   box-shadow:
-    inset 0 2px 1px rgba(255, 255, 255, 0.45),
-    inset 0 -3px 10px rgba(56, 189, 248, 0.38),
-    0 5px 0 rgba(30, 58, 138, 0.85),
-    0 14px 28px -4px rgba(37, 99, 235, 0.46);
+    inset 0 2px 1px rgba(103, 232, 249, 0.55),
+    inset 0 -3px 12px rgba(56, 189, 248, 0.45),
+    0 5px 0 #172554,
+    0 14px 28px -4px rgba(37, 99, 235, 0.48) !important;
 }
-.lottery-feature-grid > .lottery-game-card:nth-child(4):hover {
+.lottery-feature-grid > .lottery-game-card:nth-child(4):hover,
+html.theme-light .lottery-feature-grid > .lottery-game-card:nth-child(4):hover,
+html.theme-light .theme-light-shell .lottery-feature-grid > .lottery-game-card:nth-child(4):hover {
   box-shadow:
-    inset 0 2px 1px rgba(255, 255, 255, 0.55),
-    inset 0 -3px 12px rgba(56, 189, 248, 0.48),
-    0 7px 0 rgba(30, 58, 138, 0.85),
-    0 20px 36px -4px rgba(14, 165, 233, 0.58);
+    inset 0 2px 1px rgba(165, 243, 252, 0.65),
+    inset 0 -3px 14px rgba(56, 189, 248, 0.55),
+    0 7px 0 #172554,
+    0 20px 36px -4px rgba(14, 165, 233, 0.58) !important;
 }
-.lottery-feature-grid > .lottery-game-card:nth-child(4) .lottery-card-orbit {
-  background: radial-gradient(circle, rgba(125, 211, 252, 0.34), transparent 70%);
-  border-color: rgba(186, 230, 253, 0.4);
-}
-
-/* Light mode: match Dark Mode's vivid, completely colorful 3D glassmorphic buttons with crisp white labels. */
-html.theme-light .lottery-feature-grid > .lottery-game-card:nth-child(-n+4) .lottery-card-title > div:first-child {
-  color: #FFFFFF !important;
-  -webkit-text-fill-color: #FFFFFF !important;
-  text-shadow: 0 2px 8px rgba(15, 10, 28, 0.55), 0 1px 2px rgba(0, 0, 0, 0.45) !important;
-}
-
-html.theme-light .lottery-feature-grid > .lottery-game-card:nth-child(1) {
-  background:
-    radial-gradient(ellipse at 16% 12%, rgba(255, 206, 229, 0.42), transparent 46%),
-    radial-gradient(ellipse at 84% 84%, rgba(251, 113, 133, 0.58), transparent 56%),
-    linear-gradient(135deg, rgba(244, 63, 94, 0.90) 0%, rgba(219, 39, 119, 0.90) 48%, rgba(157, 23, 77, 0.94) 100%) !important;
-  border-color: rgba(255, 196, 224, 0.78) !important;
-  box-shadow:
-    inset 0 2px 1px rgba(255, 255, 255, 0.55),
-    inset 0 -3px 10px rgba(255, 122, 168, 0.40),
-    0 5px 0 rgba(157, 23, 77, 0.75),
-    0 14px 28px -4px rgba(225, 29, 72, 0.36) !important;
-}
-html.theme-light .lottery-feature-grid > .lottery-game-card:nth-child(1):hover {
-  box-shadow:
-    inset 0 2px 1px rgba(255, 255, 255, 0.65),
-    inset 0 -3px 12px rgba(255, 122, 168, 0.48),
-    0 7px 0 rgba(157, 23, 77, 0.80),
-    0 20px 34px -4px rgba(225, 29, 72, 0.46) !important;
-}
-
-html.theme-light .lottery-feature-grid > .lottery-game-card:nth-child(2) {
-  background:
-    radial-gradient(ellipse at 16% 12%, rgba(254, 240, 138, 0.42), transparent 46%),
-    radial-gradient(ellipse at 84% 84%, rgba(251, 191, 36, 0.56), transparent 56%),
-    linear-gradient(135deg, rgba(249, 115, 22, 0.90) 0%, rgba(217, 119, 6, 0.90) 48%, rgba(146, 64, 14, 0.94) 100%) !important;
-  border-color: rgba(254, 224, 130, 0.78) !important;
-  box-shadow:
-    inset 0 2px 1px rgba(255, 255, 255, 0.55),
-    inset 0 -3px 10px rgba(251, 191, 36, 0.40),
-    0 5px 0 rgba(146, 64, 14, 0.75),
-    0 14px 28px -4px rgba(234, 88, 12, 0.36) !important;
-}
-html.theme-light .lottery-feature-grid > .lottery-game-card:nth-child(2):hover {
-  box-shadow:
-    inset 0 2px 1px rgba(255, 255, 255, 0.65),
-    inset 0 -3px 12px rgba(251, 191, 36, 0.48),
-    0 7px 0 rgba(146, 64, 14, 0.80),
-    0 20px 34px -4px rgba(234, 88, 12, 0.46) !important;
-}
-
-html.theme-light .lottery-feature-grid > .lottery-game-card:nth-child(3) {
-  background:
-    radial-gradient(ellipse at 16% 12%, rgba(233, 213, 255, 0.42), transparent 46%),
-    radial-gradient(ellipse at 84% 84%, rgba(192, 132, 252, 0.58), transparent 56%),
-    linear-gradient(135deg, rgba(168, 85, 247, 0.90) 0%, rgba(124, 58, 237, 0.90) 48%, rgba(76, 29, 149, 0.94) 100%) !important;
-  border-color: rgba(221, 214, 254, 0.78) !important;
-  box-shadow:
-    inset 0 2px 1px rgba(255, 255, 255, 0.55),
-    inset 0 -3px 10px rgba(192, 132, 252, 0.40),
-    0 5px 0 rgba(76, 29, 149, 0.75),
-    0 14px 28px -4px rgba(147, 51, 234, 0.38) !important;
-}
-html.theme-light .lottery-feature-grid > .lottery-game-card:nth-child(3):hover {
-  box-shadow:
-    inset 0 2px 1px rgba(255, 255, 255, 0.65),
-    inset 0 -3px 12px rgba(192, 132, 252, 0.48),
-    0 7px 0 rgba(76, 29, 149, 0.80),
-    0 20px 34px -4px rgba(147, 51, 234, 0.48) !important;
-}
-
-html.theme-light .lottery-feature-grid > .lottery-game-card:nth-child(4) {
-  background:
-    radial-gradient(ellipse at 16% 12%, rgba(186, 230, 253, 0.44), transparent 46%),
-    radial-gradient(ellipse at 84% 84%, rgba(56, 189, 248, 0.58), transparent 56%),
-    linear-gradient(135deg, rgba(14, 165, 233, 0.90) 0%, rgba(37, 99, 235, 0.90) 50%, rgba(30, 58, 138, 0.94) 100%) !important;
-  border-color: rgba(186, 230, 253, 0.78) !important;
-  box-shadow:
-    inset 0 2px 1px rgba(255, 255, 255, 0.55),
-    inset 0 -3px 10px rgba(56, 189, 248, 0.40),
-    0 5px 0 rgba(30, 58, 138, 0.75),
-    0 14px 28px -4px rgba(37, 99, 235, 0.38) !important;
-}
-html.theme-light .lottery-feature-grid > .lottery-game-card:nth-child(4):hover {
-  box-shadow:
-    inset 0 2px 1px rgba(255, 255, 255, 0.65),
-    inset 0 -3px 12px rgba(56, 189, 248, 0.48),
-    0 7px 0 rgba(30, 58, 138, 0.80),
-    0 20px 34px -4px rgba(37, 99, 235, 0.48) !important;
+.lottery-feature-grid > .lottery-game-card:nth-child(4) .lottery-card-orbit,
+html.theme-light .lottery-feature-grid > .lottery-game-card:nth-child(4) .lottery-card-orbit,
+html.theme-light .theme-light-shell .lottery-feature-grid > .lottery-game-card:nth-child(4) .lottery-card-orbit {
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.40), transparent 70%) !important;
+  border-color: rgba(103, 232, 249, 0.52) !important;
 }
 
 /* Focused update: cover 100% with the artwork and render floating white title annotations on all lobby game grid buttons (Recommended, Mini Games, Slots, Fishing, Sports, Casino). */
@@ -1769,5 +1714,148 @@ html.theme-light .drakon-word-max {
   -webkit-text-fill-color: transparent;
   filter: drop-shadow(0 2px 5px rgba(234, 88, 12, 0.25));
 }
+
+/* Vibrant 3D glassmorphic jewel category rail buttons (Dark & Light modes) */
+.category-rail {
+  padding-top: 6px !important;
+  padding-bottom: 12px !important;
+}
+
+.category-rail > .category-rail-btn,
+html.theme-light .category-rail > .category-rail-btn,
+html.theme-light .theme-light-shell .category-rail > .category-rail-btn {
+  border-width: 1.5px !important;
+  border-style: solid !important;
+  transform: translateY(0) scale(1);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, filter 0.24s ease !important;
+  -webkit-backdrop-filter: blur(14px) saturate(185%);
+  backdrop-filter: blur(14px) saturate(185%);
+}
+
+.category-rail > .category-rail-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.08) 38%, transparent 62%);
+}
+
+.category-rail > .category-rail-btn:hover,
+html.theme-light .category-rail > .category-rail-btn:hover,
+html.theme-light .theme-light-shell .category-rail > .category-rail-btn:hover {
+  transform: translateY(-3px) scale(1.03) !important;
+  filter: brightness(1.06);
+}
+
+.category-rail > .category-rail-btn:active,
+html.theme-light .category-rail > .category-rail-btn:active,
+html.theme-light .theme-light-shell .category-rail > .category-rail-btn:active {
+  transform: translateY(2px) scale(0.97) !important;
+}
+
+.category-rail > .category-rail-btn .category-orb-icon,
+html.theme-light .category-rail > .category-rail-btn .category-orb-icon,
+html.theme-light .theme-light-shell .category-rail > .category-rail-btn .category-orb-icon {
+  background: radial-gradient(circle at 30% 26%, rgba(255, 255, 255, 0.44) 0%, rgba(255, 255, 255, 0.16) 52%, rgba(0, 0, 0, 0.22) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.48) !important;
+  box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.55), 0 4px 8px rgba(0, 0, 0, 0.28) !important;
+  color: #FFFFFF !important;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.3));
+}
+
+.category-rail > .category-rail-btn .category-rail-label,
+html.theme-light .category-rail > .category-rail-btn .category-rail-label,
+html.theme-light .theme-light-shell .category-rail > .category-rail-btn .category-rail-label {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.72) !important;
+}
+
+.category-rail > .category-rail-btn .category-active-bar {
+  background: linear-gradient(90deg, #FFF7B0, #FFFFFF, #FFF7B0) !important;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.85) !important;
+}
+
+.category-rail > .category-rail-btn.is-active,
+html.theme-light .category-rail > .category-rail-btn.is-active,
+html.theme-light .theme-light-shell .category-rail > .category-rail-btn.is-active {
+  outline: 2px solid rgba(255, 245, 168, 0.85);
+  outline-offset: 1px;
+  filter: saturate(1.16) brightness(1.06);
+}
+
+/* 1. Lobby — Gold Amber */
+.category-rail > .category-rail-btn:nth-child(1),
+html.theme-light .category-rail > .category-rail-btn:nth-child(1),
+html.theme-light .theme-light-shell .category-rail > .category-rail-btn:nth-child(1) {
+  background: linear-gradient(145deg, #FBBF24 0%, #F59E0B 45%, #B45309 100%) !important;
+  border-color: #FDE68A !important;
+  box-shadow: inset 0 2px 1px rgba(255, 251, 210, 0.68), 0 4px 0 #78350F, 0 9px 18px -4px rgba(217, 119, 6, 0.55) !important;
+}
+
+/* 2. Lottery — Rose Crimson */
+.category-rail > .category-rail-btn:nth-child(2),
+html.theme-light .category-rail > .category-rail-btn:nth-child(2),
+html.theme-light .theme-light-shell .category-rail > .category-rail-btn:nth-child(2) {
+  background: linear-gradient(145deg, #FF3B8B 0%, #E11D48 50%, #9F1239 100%) !important;
+  border-color: #FF8EC2 !important;
+  box-shadow: inset 0 2px 1px rgba(255, 200, 224, 0.62), 0 4px 0 #881337, 0 9px 18px -4px rgba(225, 29, 72, 0.52) !important;
+}
+
+/* 3. Popular — Sunset Coral Orange */
+.category-rail > .category-rail-btn:nth-child(3),
+html.theme-light .category-rail > .category-rail-btn:nth-child(3),
+html.theme-light .theme-light-shell .category-rail > .category-rail-btn:nth-child(3) {
+  background: linear-gradient(145deg, #FB923C 0%, #EA580C 50%, #C2410C 100%) !important;
+  border-color: #FDBA74 !important;
+  box-shadow: inset 0 2px 1px rgba(255, 224, 185, 0.62), 0 4px 0 #7C2D12, 0 9px 18px -4px rgba(234, 88, 12, 0.52) !important;
+}
+
+/* 4. Mini Game — Royal Violet Magenta */
+.category-rail > .category-rail-btn:nth-child(4),
+html.theme-light .category-rail > .category-rail-btn:nth-child(4),
+html.theme-light .theme-light-shell .category-rail > .category-rail-btn:nth-child(4) {
+  background: linear-gradient(145deg, #D946EF 0%, #9333EA 50%, #5B21B6 100%) !important;
+  border-color: #F0ABFC !important;
+  box-shadow: inset 0 2px 1px rgba(248, 212, 255, 0.62), 0 4px 0 #4C1D95, 0 9px 18px -4px rgba(147, 51, 234, 0.52) !important;
+}
+
+/* 5. Slots — Emerald Jewel */
+.category-rail > .category-rail-btn:nth-child(5),
+html.theme-light .category-rail > .category-rail-btn:nth-child(5),
+html.theme-light .theme-light-shell .category-rail > .category-rail-btn:nth-child(5) {
+  background: linear-gradient(145deg, #34D399 0%, #059669 50%, #065F46 100%) !important;
+  border-color: #6EE7B7 !important;
+  box-shadow: inset 0 2px 1px rgba(209, 250, 229, 0.62), 0 4px 0 #064E3B, 0 9px 18px -4px rgba(5, 150, 105, 0.52) !important;
+}
+
+/* 6. Fishing — Cyan Ocean */
+.category-rail > .category-rail-btn:nth-child(6),
+html.theme-light .category-rail > .category-rail-btn:nth-child(6),
+html.theme-light .theme-light-shell .category-rail > .category-rail-btn:nth-child(6) {
+  background: linear-gradient(145deg, #22D3EE 0%, #0284C7 52%, #1E40AF 100%) !important;
+  border-color: #67E8F9 !important;
+  box-shadow: inset 0 2px 1px rgba(207, 250, 254, 0.62), 0 4px 0 #1E3A8A, 0 9px 18px -4px rgba(2, 132, 199, 0.52) !important;
+}
+
+/* 7. Sports — Electric Cobalt Indigo */
+.category-rail > .category-rail-btn:nth-child(7),
+html.theme-light .category-rail > .category-rail-btn:nth-child(7),
+html.theme-light .theme-light-shell .category-rail > .category-rail-btn:nth-child(7) {
+  background: linear-gradient(145deg, #60A5FA 0%, #2563EB 50%, #3730A3 100%) !important;
+  border-color: #93C5FD !important;
+  box-shadow: inset 0 2px 1px rgba(219, 234, 254, 0.62), 0 4px 0 #312E81, 0 9px 18px -4px rgba(37, 99, 235, 0.52) !important;
+}
+
+/* 8. Casino — Hot Fuchsia Berry */
+.category-rail > .category-rail-btn:nth-child(8),
+html.theme-light .category-rail > .category-rail-btn:nth-child(8),
+html.theme-light .theme-light-shell .category-rail > .category-rail-btn:nth-child(8) {
+  background: linear-gradient(145deg, #F472B6 0%, #DB2777 50%, #7E22CE 100%) !important;
+  border-color: #F9A8D4 !important;
+  box-shadow: inset 0 2px 1px rgba(252, 231, 243, 0.62), 0 4px 0 #581C87, 0 9px 18px -4px rgba(219, 39, 119, 0.52) !important;
+}
+
 
 

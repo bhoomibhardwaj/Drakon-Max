@@ -220,7 +220,7 @@ export const LobbySections: React.FC<LobbySectionsProps> = ({
   return (
     <div className="space-y-6">
       {/* Category Horizontal Rail */}
-      <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-1 -mx-1 px-1">
+      <div className="category-rail flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 pt-1 -mx-1 px-1">
         {CATEGORIES.map((cat) => {
           const isActive = activeCategory === cat.key;
           return (
@@ -228,23 +228,18 @@ export const LobbySections: React.FC<LobbySectionsProps> = ({
               key={cat.key}
               type="button"
               onClick={() => onSelectCategory(cat.key)}
-              className={`flex flex-col items-center justify-center min-w-[60px] sm:min-w-[74px] py-2 px-2 rounded-xl transition-all shrink-0 cursor-pointer ${
-                isActive
-                  ? 'bg-gradient-to-b from-[#3A2E17] to-[#201A10] border border-[#E8B548]/60 text-[#FCE39A] shadow-[0_4px_14px_rgba(232,181,72,0.18)]'
-                  : 'bg-[#1A1711] hover:bg-[#231E16] border border-transparent text-[#9D927D] hover:text-[#E7DCC4]'
+              aria-pressed={isActive}
+              className={`category-rail-btn ${isActive ? 'is-active' : ''} relative flex flex-col items-center justify-center min-w-[64px] sm:min-w-[76px] py-2 px-2 rounded-2xl transition-all shrink-0 cursor-pointer overflow-hidden ${
+                isActive ? 'text-white' : 'text-white/95'
               }`}
             >
-              <div
-                className={`w-8 h-8 rounded-full flex items-center justify-center mb-1 ${
-                  isActive
-                    ? 'bg-gradient-to-b from-[#FCE39A] to-[#C88A1E] text-[#261603]'
-                    : 'bg-[#262118] text-[#B8A786]'
-                }`}
-              >
+              <div className="category-orb-icon w-9 h-9 rounded-full flex items-center justify-center mb-1 relative z-10">
                 {cat.icon}
               </div>
-              <span className="text-[11px] font-semibold whitespace-nowrap">{cat.label}</span>
-              {isActive && <span className="w-5 h-0.5 rounded-full bg-[#F7D16B] mt-1" />}
+              <span className="category-rail-label text-[11px] font-extrabold tracking-tight whitespace-nowrap relative z-10">
+                {cat.label}
+              </span>
+              {isActive && <span className="category-active-bar w-6 h-1 rounded-full mt-1 relative z-10" />}
             </button>
           );
         })}

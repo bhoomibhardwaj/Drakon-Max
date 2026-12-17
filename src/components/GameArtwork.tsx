@@ -12,50 +12,209 @@ export const DrakonMaxLogo: React.FC<{ compact?: boolean; variant?: 'default' | 
     return (
       <div className={`${isBanner ? 'drakon-banner-brand' : 'drakon-header-brand'} flex items-center gap-2 shrink-0 select-none`}>
         <span className={`${isBanner ? 'drakon-banner-emblem' : 'drakon-header-emblem'} relative flex items-center justify-center shrink-0`}>
-          <svg width={compact ? 30 : 34} height={compact ? 30 : 34} viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <svg width={compact ? 32 : 36} height={compact ? 32 : 36} viewBox="0 0 64 64" fill="none" aria-hidden="true">
             <defs>
-              <linearGradient id={`drkHexRim-${uid}`} x1="4" y1="3" x2="36" y2="37" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#FFF4B8" />
-                <stop offset="45%" stopColor="#F5B82E" />
-                <stop offset="100%" stopColor="#D97706" />
+              <clipPath id={`drkBadgeClip-${uid}`}>
+                <circle cx="32" cy="32" r="27.2" />
+              </clipPath>
+              <linearGradient id={`drkGoldRing-${uid}`} x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#FFF7C2" />
+                <stop offset="28%" stopColor="#FACC15" />
+                <stop offset="62%" stopColor="#EA8C14" />
+                <stop offset="100%" stopColor="#92400E" />
               </linearGradient>
-              <linearGradient id={`drkShieldBg-${uid}`} x1="6" y1="4" x2="34" y2="36" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#4C1D95" />
-                <stop offset="55%" stopColor="#7C2D92" />
-                <stop offset="100%" stopColor="#1E1038" />
+              <radialGradient id={`drkCosmos-${uid}`} cx="52%" cy="42%" r="60%">
+                <stop offset="0%" stopColor="#38BDF8" />
+                <stop offset="40%" stopColor="#1D4ED8" />
+                <stop offset="78%" stopColor="#0B1F6A" />
+                <stop offset="100%" stopColor="#03071E" />
+              </radialGradient>
+              <radialGradient id={`drkEarth-${uid}`} cx="48%" cy="30%" r="62%">
+                <stop offset="0%" stopColor="#67E8F9" />
+                <stop offset="38%" stopColor="#0284C7" />
+                <stop offset="100%" stopColor="#082F6E" />
+              </radialGradient>
+              <linearGradient id={`drkBlueScale-${uid}`} x1="12" y1="14" x2="48" y2="40" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#7DD3FC" />
+                <stop offset="40%" stopColor="#0284C7" />
+                <stop offset="78%" stopColor="#1D4ED8" />
+                <stop offset="100%" stopColor="#0F172A" />
               </linearGradient>
-              <linearGradient id={`drkFlame-${uid}`} x1="11" y1="9" x2="29" y2="32" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#FFFBEB" />
-                <stop offset="35%" stopColor="#FDE047" />
-                <stop offset="72%" stopColor="#F59E0B" />
-                <stop offset="100%" stopColor="#EA580C" />
+              <linearGradient id={`drkGoldHorn-${uid}`} x1="10" y1="6" x2="40" y2="54" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#FFF9D2" />
+                <stop offset="36%" stopColor="#FDE047" />
+                <stop offset="74%" stopColor="#F59E0B" />
+                <stop offset="100%" stopColor="#9A3412" />
               </linearGradient>
-              <linearGradient id={`drkGem-${uid}`} x1="23" y1="8" x2="32" y2="17" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#A5F3FC" />
-                <stop offset="55%" stopColor="#38BDF8" />
-                <stop offset="100%" stopColor="#EC4899" />
+              <linearGradient id={`drkRoar-${uid}`} x1="36" y1="22" x2="48" y2="33" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#7F1D1D" />
+                <stop offset="55%" stopColor="#EF4444" />
+                <stop offset="100%" stopColor="#FACC15" />
+              </linearGradient>
+              <linearGradient id={`drkRibbon-${uid}`} x1="12" y1="48" x2="52" y2="54" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#7F1D1D" />
+                <stop offset="50%" stopColor="#DC2626" />
+                <stop offset="100%" stopColor="#7F1D1D" />
               </linearGradient>
             </defs>
+
+            {/* Path 1: Outer black-trimmed gold emblem ring */}
             <path
-              d="M6 11L20 3.5L34 11V29L20 36.5L6 29V11Z"
-              fill={`url(#drkShieldBg-${uid})`}
-              stroke={`url(#drkHexRim-${uid})`}
-              strokeWidth="2.4"
+              d="M32 2C15.43 2 2 15.43 2 32C2 48.57 15.43 62 32 62C48.57 62 62 48.57 62 32C62 15.43 48.57 2 32 2ZM32 5.4C46.69 5.4 58.6 17.31 58.6 32C58.6 46.69 46.69 58.6 32 58.6C17.31 58.6 5.4 46.69 5.4 32C5.4 17.31 17.31 5.4 32 5.4Z"
+              fill={`url(#drkGoldRing-${uid})`}
+              stroke="#451A03"
+              strokeWidth="0.9"
             />
+
+            {/* Path 2: Cosmic electric-blue backdrop */}
             <path
-              d="M9.5 13L20 7.2L30.5 13V27L20 32.8L9.5 27V13Z"
-              stroke="rgba(255,255,255,0.22)"
-              strokeWidth="1"
+              d="M32 4.8C47.02 4.8 59.2 16.98 59.2 32C59.2 47.02 47.02 59.2 32 59.2C16.98 59.2 4.8 47.02 4.8 32C4.8 16.98 16.98 4.8 32 4.8Z"
+              fill={`url(#drkCosmos-${uid})`}
             />
-            <path
-              d="M11 27.5C16.5 24 14.5 19.5 19 16C19 19.2 23.2 18 25.5 12.8C31 19 26.8 28.2 20 30.5C15.5 31.6 12.4 29.6 11 27.5Z"
-              fill={`url(#drkFlame-${uid})`}
-            />
-            <path
-              d="M18.2 26.2C20.4 23 21.6 20.6 21.8 18.4C24.8 22.6 22.8 26.8 18.2 28.2Z"
-              fill="#581C87"
-            />
-            <path d="M25.5 8.5L31.5 12.5L26.8 15.2L25.5 8.5Z" fill={`url(#drkGem-${uid})`} />
+
+            <g clipPath={`url(#drkBadgeClip-${uid})`}>
+              {/* Lightning / cosmic glow */}
+              <path
+                d="M7 33L14 28L11 36L19 31M49 14L53 19L50 22L57 25"
+                stroke="#67E8F9"
+                strokeWidth="1.2"
+                strokeLinecap="round"
+                opacity="0.7"
+              />
+              <circle cx="49" cy="11.5" r="1.4" fill="#E0F9FF" />
+              <circle cx="54" cy="16" r="0.9" fill="#BAE6FD" />
+
+              {/* Glowing Earth globe */}
+              <path
+                d="M15 47C18 33 30 25 43 27C52 28.5 58 35 60 44L56 56H14L15 47Z"
+                fill={`url(#drkEarth-${uid})`}
+                stroke="#67E8F9"
+                strokeWidth="1.1"
+              />
+              <path
+                d="M27 32C30 30.5 34 31.5 35 34C32 36 28 37 26 35C25 34 25.8 32.6 27 32ZM41 31C46 31.5 51 35 53 39C49 41 44 40 41 37C39.5 35.5 39.5 31 41 31Z"
+                fill="#4ADE80"
+                opacity="0.9"
+              />
+
+              {/* Golden orbital swoosh + horizon sun flare */}
+              <path
+                d="M6 46C18 52 44 49 56 36C58.5 33.5 55.5 31 51 30.5C57.5 30.2 61 33.5 57.5 37.8C47 50.5 19 54 6 48Z"
+                fill={`url(#drkGoldHorn-${uid})`}
+                opacity="0.95"
+              />
+              <circle cx="50.5" cy="30.5" r="2.6" fill="#FFFBEB" />
+
+              {/* Dragon golden dorsal spines */}
+              <path
+                d="M9 36L5.5 32L10.5 31L7.5 26L13 26L10.5 20.5L16.5 21.5L15 16L21.5 17.5L21 12.5L27 14.5L22 24L14 35Z"
+                fill={`url(#drkGoldHorn-${uid})`}
+                stroke="#78350F"
+                strokeWidth="0.6"
+                strokeLinejoin="round"
+              />
+
+              {/* Dragon armored blue neck & roaring head */}
+              <path
+                d="M11 39C12 27 19 17 28 13.5C33.5 11.4 39.5 11.5 44.5 14.2L49.5 17.2C51.2 18.2 51.6 20.2 49.8 21.2L44.5 21.8L41.5 21.2C44 22.8 46.8 25.8 46.2 28.4C45.7 30.4 43.2 30.2 41 28.2L36.5 24.4C35.2 23.3 33.6 24.4 32.8 26C30.8 29.8 29.2 33.8 28.5 38.5L11 39Z"
+                fill={`url(#drkBlueScale-${uid})`}
+                stroke="#082F49"
+                strokeWidth="0.9"
+                strokeLinejoin="round"
+              />
+
+              {/* Dragon glowing inner mouth & fangs */}
+              <path
+                d="M37 20.8L49.2 20.8L45.2 28.4L36.8 24.2Z"
+                fill={`url(#drkRoar-${uid})`}
+              />
+              <path
+                d="M39.5 20.8L41 23.2L42.5 20.8L44.2 23.4L45.8 20.8L47.5 23.2L49 20.8M39 25.4L40.6 23.6L42.2 26.6L43.8 24.6L45.2 27.6"
+                stroke="#FFFBEB"
+                strokeWidth="1.05"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+
+              {/* Dragon golden segmented belly plates */}
+              <path
+                d="M21 38C22 31.5 24.8 25.5 29.5 21.5L32.8 23.8C29 27.5 27.2 32.5 26.8 38Z"
+                fill={`url(#drkGoldHorn-${uid})`}
+                stroke="#92400E"
+                strokeWidth="0.7"
+              />
+
+              {/* Dragon fiery eye & cyan brow scales */}
+              <path
+                d="M27.5 16.2L34.5 13.8L40 15.8L45.5 17.8"
+                stroke="#7DD3FC"
+                strokeWidth="1.4"
+                strokeLinecap="round"
+              />
+              <path
+                d="M36.5 17.8L41.4 17.3L39.6 19.6Z"
+                fill="#FF4500"
+              />
+              <circle cx="39.3" cy="18.3" r="0.85" fill="#FEF08A" />
+
+              {/* Dragon twin swept golden horns */}
+              <path
+                d="M28.8 13.8C24.2 10.6 18.8 7.6 14 4.8C17.2 8.2 21.6 11.4 26.5 14.8ZM32.5 12.6C28.8 9.2 25 6.4 21 3.8C23.8 7 27.2 10 30.8 13.4Z"
+                fill={`url(#drkGoldHorn-${uid})`}
+                stroke="#78350F"
+                strokeWidth="0.65"
+                strokeLinejoin="round"
+              />
+
+              {/* Dragon blue-and-gold clawed forepaw */}
+              <path
+                d="M9.5 39C12 34 18 31.8 23.5 33.8C26.5 34.8 28.5 37.5 28.5 40.5L25 39.5L22.5 42L19 39.8L16 43L12.5 40.2L9.5 39Z"
+                fill={`url(#drkBlueScale-${uid})`}
+                stroke="#0C4A6E"
+                strokeWidth="0.8"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M12.5 39.8L10 45.2L14.5 41.2ZM18.6 39.4L18 45.8L21.4 40.5ZM24.2 38.6L26 44.2L27.6 39.5Z"
+                fill={`url(#drkGoldHorn-${uid})`}
+                stroke="#78350F"
+                strokeWidth="0.55"
+                strokeLinejoin="round"
+              />
+
+              {/* Crimson & gold bottom ribbon */}
+              <path
+                d="M12 46.5C22 49.5 42 49.5 52 46.5L49.5 52.2C40 54.6 24 54.6 14.5 52.2Z"
+                fill={`url(#drkRibbon-${uid})`}
+                stroke={`url(#drkGoldRing-${uid})`}
+                strokeWidth="1.2"
+                strokeLinejoin="round"
+              />
+
+              {/* Jeweled golden 3-point crown */}
+              <path
+                d="M23.5 46.2L21.5 37.5L27.2 41.2L32 34.8L36.8 41.2L42.5 37.5L40.5 46.2Z"
+                fill={`url(#drkGoldHorn-${uid})`}
+                stroke="#78350F"
+                strokeWidth="0.8"
+                strokeLinejoin="round"
+              />
+              <path d="M32 38.5L34 41.6L32 44.6L30 41.6Z" fill="#2563EB" stroke="#BAE6FD" strokeWidth="0.5" />
+              <path d="M25.5 41.2L26.9 43L25.5 44.6L24.1 43Z" fill="#DC2626" stroke="#FECDD3" strokeWidth="0.4" />
+              <path d="M38.5 41.2L39.9 43L38.5 44.6L37.1 43Z" fill="#DC2626" stroke="#FECDD3" strokeWidth="0.4" />
+
+              {/* Bottom golden center star & laurel accents */}
+              <path
+                d="M32 54.2L33.1 56.4L35.5 56.7L33.7 58.3L34.2 60.6L32 59.5L29.8 60.6L30.3 58.3L28.5 56.7L30.9 56.4Z"
+                fill="#FDE047"
+              />
+              <path
+                d="M26 57.5C22 57 19 55.2 17 53M38 57.5C42 57 45 55.2 47 53"
+                stroke="#FACC15"
+                strokeWidth="1.3"
+                strokeLinecap="round"
+              />
+            </g>
           </svg>
         </span>
         <span className="drakon-header-wordmark flex items-baseline gap-1 font-display italic font-extrabold tracking-tight leading-none">
@@ -107,42 +266,42 @@ export const LotteryArtwork: React.FC<{ artKey: string }> = ({ artKey }) => {
         <svg viewBox="0 0 110 92" className="w-full h-full" aria-hidden="true">
           <defs>
             <radialGradient id="redBall" cx="32%" cy="26%" r="68%">
-              <stop offset="0%" stopColor="#FFC2CE" />
+              <stop offset="0%" stopColor="#FF9EC4" />
               <stop offset="30%" stopColor="#FB3768" />
               <stop offset="72%" stopColor="#D61348" />
               <stop offset="100%" stopColor="#700B2B" />
             </radialGradient>
             <radialGradient id="greenBall" cx="32%" cy="26%" r="68%">
-              <stop offset="0%" stopColor="#DCFCE7" />
+              <stop offset="0%" stopColor="#A7F3D0" />
               <stop offset="35%" stopColor="#4ADE80" />
               <stop offset="75%" stopColor="#16A34A" />
               <stop offset="100%" stopColor="#0E4A24" />
             </radialGradient>
             <radialGradient id="tealBall" cx="32%" cy="26%" r="68%">
-              <stop offset="0%" stopColor="#CCFBF1" />
+              <stop offset="0%" stopColor="#99F6E4" />
               <stop offset="35%" stopColor="#2DD4BF" />
               <stop offset="75%" stopColor="#0D9488" />
               <stop offset="100%" stopColor="#0F4C47" />
             </radialGradient>
             <linearGradient id="wingoCrown" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#FFF7B2" />
+              <stop offset="0%" stopColor="#FFF078" />
               <stop offset="55%" stopColor="#FBBF24" />
               <stop offset="100%" stopColor="#D97706" />
             </linearGradient>
           </defs>
-          <ellipse cx="69" cy="81" rx="34" ry="7" fill="#4C0519" opacity="0.28" />
+          <ellipse cx="69" cy="81" rx="34" ry="7" fill="#4C0519" opacity="0.32" />
           {/* Crown on red 8 ball */}
           <path d="M60 21L66 9L74 17L82 9L88 21Z" fill="url(#wingoCrown)" stroke="#92400E" strokeWidth="1.2" strokeLinejoin="round" />
           <circle cx="72" cy="49" r="27" fill="url(#redBall)" />
-          <ellipse cx="62" cy="34" rx="11" ry="5" transform="rotate(-24 62 34)" fill="#FFFFFF" opacity="0.42" />
-          <circle cx="72" cy="49" r="12.5" fill="#FFFDF7" />
+          <ellipse cx="62" cy="34" rx="11" ry="5" transform="rotate(-24 62 34)" fill="#FFD1E6" opacity="0.45" />
+          <circle cx="72" cy="49" r="12.5" fill="#FFE885" stroke="#F59E0B" strokeWidth="1.2" />
           <text x="72" y="54.5" textAnchor="middle" fill="#9F1239" fontWeight="900" fontSize="17" fontFamily="Barlow Condensed">8</text>
           <circle cx="41" cy="65" r="14.5" fill="url(#greenBall)" />
-          <ellipse cx="36" cy="57" rx="5.5" ry="2.8" transform="rotate(-24 36 57)" fill="#FFFFFF" opacity="0.5" />
-          <text x="41" y="70" textAnchor="middle" fill="#FFFFFF" fontWeight="900" fontSize="14">5</text>
+          <ellipse cx="36" cy="57" rx="5.5" ry="2.8" transform="rotate(-24 36 57)" fill="#D9F99D" opacity="0.52" />
+          <text x="41" y="70" textAnchor="middle" fill="#FEF08A" fontWeight="900" fontSize="14">5</text>
           <circle cx="94" cy="70" r="13.5" fill="url(#tealBall)" />
-          <ellipse cx="89" cy="62" rx="5" ry="2.5" transform="rotate(-24 89 62)" fill="#FFFFFF" opacity="0.5" />
-          <text x="94" y="75" textAnchor="middle" fill="#FFFFFF" fontWeight="900" fontSize="13">7</text>
+          <ellipse cx="89" cy="62" rx="5" ry="2.5" transform="rotate(-24 89 62)" fill="#A5F3FC" opacity="0.52" />
+          <text x="94" y="75" textAnchor="middle" fill="#FEF08A" fontWeight="900" fontSize="13">7</text>
         </svg>
       );
     case 'lottery-k3':
@@ -155,25 +314,25 @@ export const LotteryArtwork: React.FC<{ artKey: string }> = ({ artKey }) => {
               <stop offset="100%" stopColor="#B45309" />
             </linearGradient>
             <linearGradient id="diceFace" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#FFFFFF" />
-              <stop offset="60%" stopColor="#FFF3D6" />
-              <stop offset="100%" stopColor="#E6C38A" />
+              <stop offset="0%" stopColor="#FFF08A" />
+              <stop offset="55%" stopColor="#FBBF24" />
+              <stop offset="100%" stopColor="#EA580C" />
             </linearGradient>
           </defs>
-          <ellipse cx="64" cy="81" rx="39" ry="9" fill="#78350F" opacity="0.32" />
-          <ellipse cx="64" cy="77" rx="36" ry="11" fill="url(#pedestal)" stroke="#FFFBEB" strokeWidth="1.2" opacity="0.92" />
+          <ellipse cx="64" cy="81" rx="39" ry="9" fill="#78350F" opacity="0.34" />
+          <ellipse cx="64" cy="77" rx="36" ry="11" fill="url(#pedestal)" stroke="#FDE047" strokeWidth="1.2" opacity="0.95" />
           <g transform="translate(39, 19) rotate(-11)">
-            <rect x="2" y="4" width="38" height="38" rx="10" fill="#B45309" opacity="0.45" />
-            <rect x="0" y="0" width="38" height="38" rx="10" fill="url(#diceFace)" stroke="#F59E0B" strokeWidth="1.8" />
-            <path d="M5 4H33" stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round" opacity="0.85" />
+            <rect x="2" y="4" width="38" height="38" rx="10" fill="#9A3412" opacity="0.52" />
+            <rect x="0" y="0" width="38" height="38" rx="10" fill="url(#diceFace)" stroke="#FDE047" strokeWidth="1.8" />
+            <path d="M5 4H33" stroke="#FEF08A" strokeWidth="2.5" strokeLinecap="round" opacity="0.85" />
             <circle cx="19" cy="19" r="5.5" fill="#E11D48" />
-            <circle cx="10" cy="10" r="3" fill="#312E81" />
-            <circle cx="28" cy="28" r="3" fill="#312E81" />
+            <circle cx="10" cy="10" r="3" fill="#4C1D95" />
+            <circle cx="28" cy="28" r="3" fill="#4C1D95" />
           </g>
           <g transform="translate(69, 34) rotate(13)">
-            <rect x="2" y="3" width="30" height="30" rx="8" fill="#92400E" opacity="0.4" />
-            <rect x="0" y="0" width="30" height="30" rx="8" fill="url(#diceFace)" stroke="#F59E0B" strokeWidth="1.6" />
-            <path d="M4 3.5H26" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" opacity="0.85" />
+            <rect x="2" y="3" width="30" height="30" rx="8" fill="#92400E" opacity="0.48" />
+            <rect x="0" y="0" width="30" height="30" rx="8" fill="url(#diceFace)" stroke="#FDE047" strokeWidth="1.6" />
+            <path d="M4 3.5H26" stroke="#FEF08A" strokeWidth="2" strokeLinecap="round" opacity="0.85" />
             <circle cx="9.5" cy="9.5" r="3" fill="#E11D48" />
             <circle cx="20.5" cy="9.5" r="3" fill="#E11D48" />
             <circle cx="9.5" cy="20.5" r="3" fill="#E11D48" />
@@ -186,32 +345,32 @@ export const LotteryArtwork: React.FC<{ artKey: string }> = ({ artKey }) => {
         <svg viewBox="0 0 110 92" className="w-full h-full" aria-hidden="true">
           <defs>
             <radialGradient id="purpleBall" cx="32%" cy="26%" r="70%">
-              <stop offset="0%" stopColor="#FAF5FF" />
+              <stop offset="0%" stopColor="#F5D0FE" />
               <stop offset="32%" stopColor="#C084FC" />
               <stop offset="72%" stopColor="#9333EA" />
               <stop offset="100%" stopColor="#4C1D95" />
             </radialGradient>
             <radialGradient id="fiveDGreen" cx="32%" cy="26%" r="68%">
-              <stop offset="0%" stopColor="#DCFCE7" />
+              <stop offset="0%" stopColor="#A7F3D0" />
               <stop offset="40%" stopColor="#4ADE80" />
               <stop offset="100%" stopColor="#15803D" />
             </radialGradient>
             <radialGradient id="fiveDCoral" cx="32%" cy="26%" r="68%">
-              <stop offset="0%" stopColor="#FFE4E6" />
+              <stop offset="0%" stopColor="#FECDD3" />
               <stop offset="40%" stopColor="#FB7185" />
               <stop offset="100%" stopColor="#BE123C" />
             </radialGradient>
           </defs>
           <ellipse cx="66" cy="79" rx="35" ry="9" fill="#4C1D95" opacity="0.34" />
           <circle cx="68" cy="46" r="27.5" fill="url(#purpleBall)" />
-          <ellipse cx="57" cy="31" rx="11" ry="5" transform="rotate(-24 57 31)" fill="#FFFFFF" opacity="0.45" />
-          <text x="68" y="54" textAnchor="middle" fill="#FFFFFF" fontWeight="900" fontSize="22" fontFamily="Barlow Condensed">5D</text>
+          <ellipse cx="57" cy="31" rx="11" ry="5" transform="rotate(-24 57 31)" fill="#F5D0FE" opacity="0.48" />
+          <text x="68" y="54" textAnchor="middle" fill="#FEF08A" fontWeight="900" fontSize="22" fontFamily="Barlow Condensed">5D</text>
           <circle cx="38" cy="66" r="13.5" fill="url(#fiveDGreen)" />
-          <ellipse cx="33" cy="59" rx="5" ry="2.5" transform="rotate(-24 33 59)" fill="#FFFFFF" opacity="0.5" />
-          <text x="38" y="71" textAnchor="middle" fill="#FFFFFF" fontWeight="900" fontSize="13.5">9</text>
+          <ellipse cx="33" cy="59" rx="5" ry="2.5" transform="rotate(-24 33 59)" fill="#D9F99D" opacity="0.52" />
+          <text x="38" y="71" textAnchor="middle" fill="#FEF08A" fontWeight="900" fontSize="13.5">9</text>
           <circle cx="93" cy="68" r="12.5" fill="url(#fiveDCoral)" />
-          <ellipse cx="89" cy="61" rx="4.5" ry="2.2" transform="rotate(-24 89 61)" fill="#FFFFFF" opacity="0.5" />
-          <text x="93" y="73" textAnchor="middle" fill="#FFFFFF" fontWeight="900" fontSize="12.5">8</text>
+          <ellipse cx="89" cy="61" rx="4.5" ry="2.2" transform="rotate(-24 89 61)" fill="#FBCFE8" opacity="0.52" />
+          <text x="93" y="73" textAnchor="middle" fill="#FEF08A" fontWeight="900" fontSize="12.5">8</text>
         </svg>
       );
     case 'lottery-trx':
@@ -219,32 +378,32 @@ export const LotteryArtwork: React.FC<{ artKey: string }> = ({ artKey }) => {
         <svg viewBox="0 0 110 92" className="w-full h-full" aria-hidden="true">
           <defs>
             <radialGradient id="trxBlue" cx="32%" cy="26%" r="68%">
-              <stop offset="0%" stopColor="#E0F2FE" />
+              <stop offset="0%" stopColor="#A5F3FC" />
               <stop offset="32%" stopColor="#38BDF8" />
               <stop offset="72%" stopColor="#2563EB" />
               <stop offset="100%" stopColor="#1E3A8A" />
             </radialGradient>
             <radialGradient id="trxAmber" cx="32%" cy="26%" r="68%">
-              <stop offset="0%" stopColor="#FEF3C7" />
+              <stop offset="0%" stopColor="#FDE68A" />
               <stop offset="40%" stopColor="#FBBF24" />
               <stop offset="100%" stopColor="#B45309" />
             </radialGradient>
             <radialGradient id="trxViolet" cx="32%" cy="26%" r="68%">
-              <stop offset="0%" stopColor="#F3E8FF" />
+              <stop offset="0%" stopColor="#E9D5FF" />
               <stop offset="40%" stopColor="#C084FC" />
               <stop offset="100%" stopColor="#6B21A8" />
             </radialGradient>
           </defs>
-          <ellipse cx="68" cy="79" rx="34" ry="8.5" fill="#1E3A8A" opacity="0.32" />
+          <ellipse cx="68" cy="79" rx="34" ry="8.5" fill="#1E3A8A" opacity="0.34" />
           <circle cx="70" cy="48" r="26.5" fill="url(#trxBlue)" />
-          <ellipse cx="59" cy="33" rx="10.5" ry="4.8" transform="rotate(-24 59 33)" fill="#FFFFFF" opacity="0.46" />
-          <text x="70" y="55" textAnchor="middle" fill="#FFFFFF" fontWeight="900" fontSize="21" fontFamily="Barlow Condensed">Trx</text>
+          <ellipse cx="59" cy="33" rx="10.5" ry="4.8" transform="rotate(-24 59 33)" fill="#BAE6FD" opacity="0.48" />
+          <text x="70" y="55" textAnchor="middle" fill="#FEF08A" fontWeight="900" fontSize="21" fontFamily="Barlow Condensed">Trx</text>
           <circle cx="38" cy="64" r="13.5" fill="url(#trxAmber)" />
-          <ellipse cx="33" cy="57" rx="5" ry="2.4" transform="rotate(-24 33 57)" fill="#FFFFFF" opacity="0.5" />
-          <path d="M38 56L45 65L38 72L31 65Z" fill="#FFFBEB" />
+          <ellipse cx="33" cy="57" rx="5" ry="2.4" transform="rotate(-24 33 57)" fill="#FEF08A" opacity="0.52" />
+          <path d="M38 56L45 65L38 72L31 65Z" fill="#FFF078" />
           <circle cx="94" cy="68" r="12.5" fill="url(#trxViolet)" />
-          <ellipse cx="90" cy="61" rx="4.5" ry="2.2" transform="rotate(-24 90 61)" fill="#FFFFFF" opacity="0.5" />
-          <text x="94" y="73" textAnchor="middle" fill="#FFFFFF" fontWeight="900" fontSize="12.5">0</text>
+          <ellipse cx="90" cy="61" rx="4.5" ry="2.2" transform="rotate(-24 90 61)" fill="#F5D0FE" opacity="0.52" />
+          <text x="94" y="73" textAnchor="middle" fill="#FEF08A" fontWeight="900" fontSize="12.5">0</text>
         </svg>
       );
     default:
