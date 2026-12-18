@@ -197,23 +197,23 @@ export const DrakonMaxLogo: React.FC<{ compact?: boolean; variant?: 'default' | 
   if (variant === 'header' || variant === 'banner') {
     const isBanner = variant === 'banner';
     return (
-      <div className={`${isBanner ? 'drakon-banner-brand' : 'drakon-header-brand'} flex items-center gap-2 shrink-0 select-none`}>
+      <div className={`${isBanner ? 'drakon-banner-brand' : 'drakon-header-brand'} flex items-center shrink-0 select-none`}>
         <span
           className={`${isBanner ? 'drakon-banner-emblem' : 'drakon-header-emblem'} relative flex items-center justify-center shrink-0 overflow-visible ${
-            compact ? 'w-[54px] h-[38px]' : 'w-[64px] h-[44px]'
+            compact
+              ? isBanner
+                ? 'w-[78px] h-[52px]'
+                : 'w-[72px] h-[48px]'
+              : 'w-[106px] h-[72px]'
           }`}
         >
           <img
             src={logoSrc}
-            alt="Drakon Max dragon emblem"
+            alt="Drakon Max"
             className={`drakon-crest-img w-full h-full object-contain transition-opacity duration-150 ${
               cutoutReady ? 'opacity-100' : 'opacity-0'
             }`}
           />
-        </span>
-        <span className="drakon-header-wordmark flex items-baseline gap-1 font-display italic font-extrabold tracking-tight leading-none">
-          <span className={`${isBanner ? 'drakon-banner-word-main' : 'drakon-word-main'} text-[18px] sm:text-[20px]`}>DRAKON</span>
-          <span className={`${isBanner ? 'drakon-banner-word-max' : 'drakon-word-max'} text-[13px] sm:text-[14px]`}>MAX</span>
         </span>
       </div>
     );
